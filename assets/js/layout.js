@@ -150,7 +150,7 @@
     let height = (canvas.height = window.innerHeight);
 
     const starCount = Math.min(55, Math.floor((width * height) / 24000));
-    const palette = ["rgba(182, 137, 59, ", "rgba(109, 89, 152, "];
+    const palette = ["rgba(207, 163, 85, ", "rgba(185, 176, 200, "];
 
     const stars = Array.from({ length: starCount }, () => ({
       x: Math.random() * width,
