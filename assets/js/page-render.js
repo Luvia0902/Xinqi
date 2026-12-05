@@ -121,9 +121,20 @@
     `;
   }
 
+  function buildMediaBlock(src, className, caption) {
+    if (!src || !String(src).trim()) return "";
+    return `
+      <div class="${className}">
+        <img src="${esc(src)}" alt="${esc(caption || "宇宙之光心靈療癒")}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+        ${caption ? `<span class="hero-media-caption">${esc(caption)}</span>` : ""}
+      </div>
+    `;
+  }
+
   function buildServiceCard(service, index) {
     return `
       <article class="glass-card service-card" data-service-index="${index}" data-edit-target="services.${index}" data-edit-label="服務卡片：${esc(service.title)}">
+        ${buildMediaBlock(service.image, "card-media", "")}
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
           <div class="service-icon">${esc(service.icon)}</div>
           <span class="service-tag">${esc(service.tag)}</span>
@@ -158,6 +169,7 @@
   function buildArticleCard(a, index) {
     return `
       <article class="glass-card article-card js-open-article" data-article-index="${index}" data-edit-target="articles.${index}" data-edit-label="專欄文章：${esc(a.title)}">
+        ${buildMediaBlock(a.image, "card-media", "")}
         <div class="article-meta">
           <span class="service-tag">${esc(a.category)}</span>
           <span>${esc(a.date)} · ${esc(a.readTime)}</span>
@@ -199,6 +211,7 @@
                 )
                 .join("")}
             </div>
+            ${buildMediaBlock(h.image, "hero-media-frame", h.imageCaption)}
           </div>
         </section>
       `;
@@ -332,6 +345,7 @@
                 </div>
               </div>
             </div>
+            ${buildMediaBlock(a.image, "about-room-media", a.imageCaption)}
           </div>
         </section>
       `;
@@ -642,6 +656,7 @@
                   <a class="btn btn-ghost" href="${esc(data.brand.lineUrl)}" target="_blank" rel="noopener">開啟官方 LINE →</a>
                 </div>
                 <div class="copy-feedback" id="copy-feedback"></div>
+                ${buildMediaBlock(data.booking.image, "booking-room-media", data.booking.imageCaption)}
               </div>
             </div>
           </div>

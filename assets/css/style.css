@@ -35,6 +35,7 @@
 
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
 
   --nav-height: 76px;
   --container-max: 1180px;
@@ -182,7 +183,9 @@ main {
 }
 
 .brand-subtitle {
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-gold);
@@ -313,6 +316,77 @@ main {
   z-index: -1;
 }
 
+.hero-media-frame {
+  max-width: 900px;
+  margin: 2.5rem auto 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  position: relative;
+  aspect-ratio: 16 / 7;
+  background: rgba(14, 10, 34, 0.65);
+}
+
+.hero-media-frame img,
+.card-media img,
+.about-room-media img,
+.booking-room-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-media-frame::after,
+.card-media::after,
+.about-room-media::after,
+.booking-room-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 6, 20, 0.08) 0%, rgba(7, 6, 20, 0.52) 100%);
+  pointer-events: none;
+}
+
+.hero-media-caption {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1rem;
+  z-index: 2;
+  font-size: 0.84rem;
+  color: var(--accent-gold-soft);
+  letter-spacing: 0.08em;
+}
+
+.card-media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(235, 200, 134, 0.24);
+  margin-bottom: 0.25rem;
+}
+
+.about-room-media {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border-gold);
+  margin-top: 1.6rem;
+  box-shadow: var(--shadow-card);
+}
+
+.booking-room-media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border-gold);
+  margin-top: 1.25rem;
+}
+
 .hero-title {
   font-family: var(--font-serif);
   font-size: clamp(2.35rem, 5vw, 4rem);
@@ -359,8 +433,8 @@ main {
 }
 
 .stat-value {
-  font-family: var(--font-serif);
-  font-size: 1.7rem;
+  font-family: var(--font-display);
+  font-size: 1.95rem;
   font-weight: 700;
   color: var(--accent-gold-soft);
 }
@@ -579,8 +653,8 @@ main {
 }
 
 .price-amount {
-  font-family: var(--font-serif);
-  font-size: 2.15rem;
+  font-family: var(--font-display);
+  font-size: 2.35rem;
   font-weight: 700;
   color: var(--accent-gold-soft);
 }

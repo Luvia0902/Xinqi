@@ -20,6 +20,10 @@ universe-light-soul-multi-page/
 ├── assets/
 │   ├── css/
 │   │   └── style.css               # 主題樣式、星塵/光暈效果、分割視窗佈局、選取框線樣式
+│   ├── images/
+│   │   ├── sanctuary-hero.jpg      # 聖殿頌缽與天然水晶空間照
+│   │   ├── healing-room.jpg        # 靜心冥想與能量療癒室空間照
+│   │   └── akashic-sacred-light.jpg # 阿卡西紀錄與金色神聖幾何意象圖
 │   ├── js/
 │   │   ├── site-data.js            # 預設資料（品牌、各頁區塊、八大服務、價目、見證、專欄、Q&A）
 │   │   ├── layout.js               # 共用 Header / Footer / 跨頁導覽 / 分割視窗容器控制

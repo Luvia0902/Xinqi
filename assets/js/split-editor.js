@@ -24,7 +24,9 @@
       { key: "title", label: "主標題", type: "textarea" },
       { key: "subtitle", label: "副標題說明", type: "textarea" },
       { key: "primaryCta", label: "主按鈕文字", type: "text" },
-      { key: "secondaryCta", label: "次按鈕文字", type: "text" }
+      { key: "secondaryCta", label: "次按鈕文字", type: "text" },
+      { key: "image", label: "主視覺配圖路徑 (image)", type: "text" },
+      { key: "imageCaption", label: "配圖說明文字", type: "text" }
     ],
     ctaBanner: [
       { key: "kicker", label: "上方標籤", type: "text" },
@@ -36,6 +38,8 @@
       { key: "kicker", label: "上方標籤", type: "text" },
       { key: "title", label: "頁面標題", type: "text" },
       { key: "subtitle", label: "副標題", type: "textarea" },
+      { key: "image", label: "療癒室配圖路徑 (image)", type: "text" },
+      { key: "imageCaption", label: "配圖說明文字", type: "text" },
       { key: "notice", label: "預約注意事項", type: "textarea" }
     ],
     about: [
@@ -44,6 +48,8 @@
       { key: "healerName", label: "療癒師名稱", type: "text" },
       { key: "healerTitle", label: "療癒師頭銜", type: "text" },
       { key: "healerSymbol", label: "象徵符號 / Emoji", type: "text" },
+      { key: "image", label: "空間配圖路徑 (image)", type: "text" },
+      { key: "imageCaption", label: "空間配圖說明", type: "text" },
       { key: "bio1", label: "介紹段落 1", type: "textarea" },
       { key: "bio2", label: "介紹段落 2", type: "textarea" }
     ],
@@ -61,6 +67,7 @@
     ],
     serviceItem: [
       { key: "icon", label: "圖示 / Emoji", type: "text" },
+      { key: "image", label: "配圖路徑 (image，可留空)", type: "text" },
       { key: "tag", label: "分類標籤", type: "text" },
       { key: "title", label: "服務名稱", type: "text" },
       { key: "shortDesc", label: "卡片摘要", type: "textarea" },
@@ -86,6 +93,7 @@
     ],
     articleItem: [
       { key: "category", label: "專欄分類", type: "text" },
+      { key: "image", label: "配圖路徑 (image，可留空)", type: "text" },
       { key: "date", label: "發佈日期", type: "text" },
       { key: "readTime", label: "閱讀時間", type: "text" },
       { key: "title", label: "文章標題", type: "text" },
@@ -216,7 +224,7 @@
     fab.id = "le-fab";
     fab.className = "le-fab";
     fab.type = "button";
-    fab.innerHTML = "✎ 開啟左窗編輯";
+    fab.innerHTML = "✎ 視覺化編輯";
     document.body.appendChild(fab);
 
     const currentPage = global.SiteUtils ? global.SiteUtils.getCurrentPage() : "index";
@@ -226,8 +234,8 @@
     panel.className = "le-panel";
     panel.innerHTML = `
       <div class="le-header">
-        <div class="le-title">✦ 左窗操作 × 右預覽連動</div>
-        <button class="le-mini-btn" id="le-close-btn" type="button">收合預覽</button>
+        <div class="le-title">✦ 視覺化編輯面板</div>
+        <button class="le-mini-btn" id="le-close-btn" type="button">完成並關閉</button>
       </div>
       <div class="le-page-bar">
         <span>目前編輯分頁：</span>
@@ -246,7 +254,7 @@
       <div class="le-body" id="le-body"></div>
       <div class="le-footer">
         <button class="le-mini-btn" id="le-reset-btn" type="button">↺ 還原預設值</button>
-        <span style="font-size:0.74rem; color:var(--text-muted); margin-left:auto;">變更即時同步至右側預覽</span>
+        <span style="font-size:0.74rem; color:var(--text-muted); margin-left:auto;">變更即時儲存於瀏覽器</span>
       </div>
     `;
     document.body.appendChild(panel);
