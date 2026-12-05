@@ -5,29 +5,29 @@
 ## 專案結構
 
 ```text
-universe-light-soul-site/
+universe-light-soul-multi-page/
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml          # GitHub Pages 自動部署設定
-├── index.html                  # 首頁
-├── about.html                  # 關於我們
-├── services.html               # 八大靈性療癒服務
-├── pricing.html                # 服務價目表
-├── testimonials.html           # 客戶見證反饋
-├── articles.html               # 廟宇傳訊與身心靈專欄
-├── faq.html                    # 療癒常見 Q&A
-├── booking.html                # 預約諮詢表單（LINE 訊息一鍵複製）
+│       └── deploy.yml              # GitHub Pages 自動部署設定
+├── index.html                      # 首頁
+├── about.html                      # 關於我們
+├── services.html                   # 八大靈性服務
+├── pricing.html                    # 服務價目表
+├── testimonials.html               # 客戶見證
+├── articles.html                   # 廟宇傳訊與專欄
+├── faq.html                        # 療癒 Q&A
+├── booking.html                    # 預約諮詢
 ├── assets/
 │   ├── css/
-│   │   └── style.css           # 主題變數、玻璃擬態卡片、左窗右預覽雙欄與高亮框線樣式
+│   │   └── style.css               # 主題樣式、星塵/光暈效果、分割視窗佈局、選取框線樣式
 │   ├── js/
-│   │   ├── site-data.js        # 全站預設資料（品牌、八大服務、價目、見證、專欄、Q&A）
-│   │   ├── layout.js           # 共用 Header / Footer / 星塵粒子 / 跨頁導覽狀態
-│   │   ├── page-render.js      # 各分頁區塊渲染與互動（Modal、價目切換、FAQ、LINE 預約複製）
-│   │   └── left-editor.js      # 「左功能操作窗 × 右對應預覽位置」雙向連動、增刪改、排序與 JSON 匯出匯入
+│   │   ├── site-data.js            # 預設資料（品牌、各頁區塊、八大服務、價目、見證、專欄、Q&A）
+│   │   ├── layout.js               # 共用 Header / Footer / 跨頁導覽 / 分割視窗容器控制
+│   │   ├── page-render.js          # 各分頁內容渲染、詳情 Modal、FAQ 手風琴、LINE 預約摘要複製
+│   │   └── split-editor.js         # 左側視覺化編輯面板（選取編輯、區塊排序、品牌外觀、匯入匯出、還原預設值）
 │   └── data/
-│       └── default-config.json # 外部化預設設定檔備份
-└── README.md                   # 專案說明與 GitHub Pages 上線步驟
+│       └── default-config.json     # 預設設定 JSON 備份檔
+└── README.md                       # 專案說明與 GitHub 上線步驟
 ```
 
 ## 核心功能亮點

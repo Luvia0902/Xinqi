@@ -1,10 +1,8 @@
 /* ==========================================================================
-   「左功能操作窗 × 右對應預覽位置」雙向連動編輯器
-   功能：左窗右預覽雙欄、雙向定位高亮、增刪改卡片、區塊排序開關、JSON 匯出匯入
+   左側視覺化編輯面板（選取編輯、區塊排序、品牌外觀、匯入匯出、還原預設值）
+   搭配 layout.js 的 SplitView 分割視窗容器控制，實現左窗右預覽雙向連動
    ========================================================================== */
 (function (global) {
-  const SESSION_OPEN_KEY = "universe_light_soul_le_open";
-  let isOpen = false;
   let activeTab = "content"; // content | sections | brand | json
   let selectedPath = null;
   let selectedLabel = "";
@@ -109,6 +107,10 @@
     return global.SiteUtils ? global.SiteUtils.escapeHtml(str) : String(str == null ? "" : str);
   }
 
+  function isSplitOpen() {
+    return global.SplitView ? global.SplitView.isOpen() : document.body.classList.contains("le-open");
+  }
+
   function showToast(msg) {
     let toast = document.getElementById("le-toast");
     if (!toast) {
@@ -205,7 +207,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Create Left Editor Panel UI
+     Create Split Editor Panel UI
      ------------------------------------------------------------------------ */
   function createUI() {
     if (document.getElementById("le-panel")) return;
@@ -236,24 +238,28 @@
         </select>
       </div>
       <div class="le-tabs">
-        <button class="le-tab active" data-tab="content" type="button">內容編輯</button>
+        <button class="le-tab active" data-tab="content" type="button">選取編輯</button>
         <button class="le-tab" data-tab="sections" type="button">區塊排序</button>
         <button class="le-tab" data-tab="brand" type="button">品牌外觀</button>
         <button class="le-tab" data-tab="json" type="button">匯入匯出</button>
       </div>
       <div class="le-body" id="le-body"></div>
       <div class="le-footer">
-        <button class="le-mini-btn" id="le-reset-btn" type="button">↺ 還原預設</button>
+        <button class="le-mini-btn" id="le-reset-btn" type="button">↺ 還原預設值</button>
         <span style="font-size:0.74rem; color:var(--text-muted); margin-left:auto;">變更即時同步至右側預覽</span>
       </div>
     `;
     document.body.appendChild(panel);
 
-    fab.addEventListener("click", () => setOpen(true));
-    document.getElementById("le-close-btn").addEventListener("click", () => setOpen(false));
+    fab.addEventListener("click", () => {
+      if (global.SplitView) global.SplitView.setOpen(true);
+    });
+    document.getElementById("le-close-btn").addEventListener("click", () => {
+      if (global.SplitView) global.SplitView.setOpen(false);
+    });
 
     document.getElementById("le-page-select").addEventListener("change", (e) => {
-      sessionStorage.setItem(SESSION_OPEN_KEY, "1");
+      if (global.SplitView) global.SplitView.setOpen(true);
       location.href = e.target.value;
     });
 
@@ -278,7 +284,7 @@
     document.addEventListener(
       "click",
       (e) => {
-        if (!isOpen) return;
+        if (!isSplitOpen()) return;
         if (e.target.closest("#le-panel") || e.target.closest("#le-fab")) return;
 
         const target = e.target.closest("[data-edit-target]");
@@ -295,12 +301,8 @@
     );
   }
 
-  function setOpen(next) {
-    isOpen = next;
-    document.body.classList.toggle("le-open", isOpen);
-    sessionStorage.setItem(SESSION_OPEN_KEY, isOpen ? "1" : "0");
-
-    if (isOpen) {
+  function onSplitStateChange(open) {
+    if (open) {
       const nodes = collectPageEditableNodes();
       if (!selectedPath && nodes.length) {
         selectedPath = nodes[0].path;
@@ -317,7 +319,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Tab 1: Content Editor (左清單 ↔ 右預覽雙向連動 + 增刪改)
+     Tab 1: Content Editor (選取編輯 + 雙向定位 + 增刪改)
      ------------------------------------------------------------------------ */
   function renderContentTab(body, data) {
     const nodes = collectPageEditableNodes();
@@ -399,7 +401,6 @@
       </div>
     `;
 
-    // Left list hover & click → Right preview sync
     body.querySelectorAll(".le-node-item").forEach((btn) => {
       const path = btn.dataset.nodePath;
       const label = btn.dataset.nodeLabel;
@@ -415,7 +416,6 @@
       });
     });
 
-    // Live input sync
     body.querySelectorAll("[data-field-key]").forEach((input) => {
       input.addEventListener("focus", () => {
         if (selectedPath) highlightPreviewByPath(selectedPath, false);
@@ -437,7 +437,6 @@
       });
     });
 
-    // Collection Add / Delete
     const colInfo = getCollectionInfo(selectedPath);
     if (colInfo) {
       const addBtn = document.getElementById("le-add-item");
@@ -681,8 +680,10 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     createUI();
-    if (sessionStorage.getItem(SESSION_OPEN_KEY) === "1") {
-      setOpen(true);
-    }
+    if (isSplitOpen()) onSplitStateChange(true);
+  });
+
+  global.addEventListener("splitViewChanged", (e) => {
+    onSplitStateChange(Boolean(e.detail && e.detail.open));
   });
 })(window);

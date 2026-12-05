@@ -127,7 +127,7 @@
         </div>
         <div class="footer-bottom">
           <span>${escapeHtml(b.copyright)}</span>
-          <span>✦ 支援左下角「左窗編輯」雙向連動修改文案與版面</span>
+          <span>✦ 支援左下角「左窗編輯」分割視窗雙向連動修改文案與版面</span>
         </div>
       </div>
     `;
@@ -200,6 +200,29 @@
     onScroll();
   }
 
+  const SPLIT_STATE_KEY = "universe_light_soul_split_open";
+
+  const SplitView = {
+    isOpen() {
+      return document.body.classList.contains("le-open");
+    },
+    setOpen(next) {
+      const open = Boolean(next);
+      document.body.classList.toggle("le-open", open);
+      sessionStorage.setItem(SPLIT_STATE_KEY, open ? "1" : "0");
+      global.dispatchEvent(new CustomEvent("splitViewChanged", { detail: { open } }));
+      return open;
+    },
+    toggle() {
+      return this.setOpen(!this.isOpen());
+    },
+    restore() {
+      if (sessionStorage.getItem(SPLIT_STATE_KEY) === "1") {
+        this.setOpen(true);
+      }
+    }
+  };
+
   function renderLayout(data) {
     applyTheme(data);
     renderHeader(data);
@@ -211,6 +234,7 @@
     renderLayout(data);
     initStardust();
     initScrollHeader();
+    SplitView.restore();
   });
 
   global.addEventListener("siteDataUpdated", (e) => {
@@ -221,4 +245,5 @@
     escapeHtml,
     getCurrentPage
   };
+  global.SplitView = SplitView;
 })(window);
