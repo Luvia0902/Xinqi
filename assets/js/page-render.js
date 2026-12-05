@@ -236,18 +236,20 @@
             </div>
             <div class="grid-4">
               ${(data.coreDomains || [])
-                .map(
-                  (d, idx) => `
+                .map((d, idx) => {
+                  const tagText = String(d.tag || "").trim();
+                  const showTag = tagText && !/^DOMAIN\s*0?\d+$/i.test(tagText);
+                  return `
                   <article class="glass-card service-card" data-edit-target="coreDomains.${idx}" data-edit-label="核心領域：${esc(d.title)}">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
                       <div class="service-icon" data-edit-field="icon">${esc(d.icon)}</div>
-                      <span class="service-tag" data-edit-field="tag">${esc(d.tag)}</span>
+                      ${showTag ? `<span class="service-tag" data-edit-field="tag">${esc(tagText)}</span>` : ""}
                     </div>
                     <h3 class="card-title" data-edit-field="title">${esc(d.title)}</h3>
                     <p class="card-desc" data-edit-field="desc">${esc(d.desc)}</p>
                   </article>
-                `
-                )
+                `;
+                })
                 .join("")}
             </div>
           </div>
