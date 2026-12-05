@@ -6,6 +6,7 @@
   let activeTab = "content"; // content | sections | brand | json
   let selectedPath = null;
   let selectedLabel = "";
+  let tryLinks = false;
 
   const PAGES = [
     { id: "index", href: "index.html", label: "首頁 (index)" },
@@ -238,12 +239,18 @@
         <button class="le-mini-btn" id="le-close-btn" type="button">完成並關閉</button>
       </div>
       <div class="le-page-bar">
-        <span>目前編輯分頁：</span>
-        <select class="le-page-select" id="le-page-select" aria-label="切換分頁">
-          ${PAGES.map(
-            (p) => `<option value="${p.href}"${p.id === currentPage ? " selected" : ""}>${esc(p.label)}</option>`
-          ).join("")}
-        </select>
+        <div style="display:flex; align-items:center; gap:0.4rem;">
+          <span>分頁：</span>
+          <select class="le-page-select" id="le-page-select" aria-label="切換分頁">
+            ${PAGES.map(
+              (p) => `<option value="${p.href}"${p.id === currentPage ? " selected" : ""}>${esc(p.label)}</option>`
+            ).join("")}
+          </select>
+        </div>
+        <label class="le-try-links-label" id="le-try-links-wrap" title="開啟後可直接點擊右側連結與按鈕測試跳轉">
+          <input type="checkbox" id="le-try-links" />
+          <span>試用連結</span>
+        </label>
       </div>
       <div class="le-tabs">
         <button class="le-tab active" data-tab="content" type="button">選取編輯</button>
@@ -288,12 +295,28 @@
       }
     });
 
+    const tryLinksCheckbox = document.getElementById("le-try-links");
+    const tryLinksWrap = document.getElementById("le-try-links-wrap");
+    if (tryLinksCheckbox && tryLinksWrap) {
+      tryLinksCheckbox.addEventListener("change", () => {
+        tryLinks = tryLinksCheckbox.checked;
+        document.body.classList.toggle("le-try-links", tryLinks);
+        tryLinksWrap.classList.toggle("active", tryLinks);
+        showToast(
+          tryLinks
+            ? "已開啟「試用連結」：可直接點擊右側連結與按鈕測試互動 ✦"
+            : "已關閉「試用連結」：恢復點擊區塊／按鈕選取編輯 ✦"
+        );
+      });
+    }
+
     // Right Preview → Left Panel Sync (點擊右側任一區塊或卡片)
     document.addEventListener(
       "click",
       (e) => {
         if (!isSplitOpen()) return;
         if (e.target.closest("#le-panel") || e.target.closest("#le-fab")) return;
+        if (tryLinks && e.target.closest("a, button, input, select, textarea, label")) return;
 
         const target = e.target.closest("[data-edit-target]");
         if (!target) return;
@@ -320,6 +343,12 @@
       if (selectedPath) highlightPreviewByPath(selectedPath, false);
       showToast("已開啟左窗編輯：左右點擊皆可雙向定位連動 ✦");
     } else {
+      tryLinks = false;
+      document.body.classList.remove("le-try-links");
+      const tryLinksCheckbox = document.getElementById("le-try-links");
+      const tryLinksWrap = document.getElementById("le-try-links-wrap");
+      if (tryLinksCheckbox) tryLinksCheckbox.checked = false;
+      if (tryLinksWrap) tryLinksWrap.classList.remove("active");
       document.querySelectorAll(".le-selected, .le-hover-sync").forEach((el) => {
         el.classList.remove("le-selected", "le-hover-sync");
       });

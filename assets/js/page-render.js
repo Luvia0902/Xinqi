@@ -5,7 +5,8 @@
   const state = {
     pricingCategory: "single",
     testimonialCategory: "全部",
-    articleCategory: "全部"
+    articleCategory: "全部",
+    bookingDraft: null
   };
 
   function esc(str) {
@@ -15,7 +16,10 @@
   }
 
   function isEditMode() {
-    return document.body.classList.contains("le-open");
+    return (
+      document.body.classList.contains("le-open") &&
+      !document.body.classList.contains("le-try-links")
+    );
   }
 
   /* ------------------------------------------------------------------------
@@ -168,7 +172,7 @@
 
   function buildArticleCard(a, index) {
     return `
-      <article class="glass-card article-card js-open-article" data-article-index="${index}" data-edit-target="articles.${index}" data-edit-label="專欄文章：${esc(a.title)}">
+      <article class="glass-card article-card js-article-card" data-article-index="${index}" data-edit-target="articles.${index}" data-edit-label="專欄文章：${esc(a.title)}">
         ${buildMediaBlock(a.image, "card-media", "")}
         <div class="article-meta">
           <span class="service-tag">${esc(a.category)}</span>
@@ -177,8 +181,8 @@
         <h3 class="card-title">${esc(a.title)}</h3>
         <p class="card-desc">${esc(a.excerpt)}</p>
         <div class="card-meta-row">
-          <span>閱讀完整傳訊</span>
-          <span>→</span>
+          <span>神聖傳訊專欄</span>
+          <button class="btn btn-ghost btn-sm js-open-article" type="button" data-article-index="${index}">閱讀完整傳訊 →</button>
         </div>
       </article>
     `;
@@ -562,7 +566,7 @@
                       <span>${esc(f.q)}</span>
                       <span class="faq-icon">+</span>
                     </button>
-                    <div class="faq-answer" style="${idx === 0 ? "max-height:400px;" : ""}">
+                    <div class="faq-answer" style="${idx === 0 ? "max-height:none;" : ""}">
                       <div class="faq-answer-inner">${esc(f.a)}</div>
                     </div>
                   </div>
@@ -603,16 +607,19 @@
         <section class="page-section compact">
           <div class="container">
             <div class="booking-layout">
-              <form class="glass-card" id="booking-form">
+              <form class="glass-card" id="booking-form" novalidate>
                 <h2 class="card-title" style="margin-bottom:1.25rem;">✦ 填寫預約資訊</h2>
+                <div class="form-error-banner" id="bk-form-error" role="alert"></div>
                 <div class="form-grid">
                   <div class="form-group">
                     <label class="form-label" for="bk-name">您的稱呼 *</label>
-                    <input class="form-control" id="bk-name" type="text" placeholder="例如：林小姐 / Amy" required />
+                    <input class="form-control" id="bk-name" type="text" placeholder="例如：林小姐 / Amy" required aria-describedby="err-bk-name" />
+                    <span class="field-error" id="err-bk-name"></span>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="bk-contact">聯絡方式（LINE 名稱 / 手機）*</label>
-                    <input class="form-control" id="bk-contact" type="text" placeholder="方便我們核對訊息" required />
+                    <input class="form-control" id="bk-contact" type="text" placeholder="方便我們核對訊息" required aria-describedby="err-bk-contact" />
+                    <span class="field-error" id="err-bk-contact"></span>
                   </div>
                   <div class="form-group full">
                     <label class="form-label" for="bk-service">想預約的療癒服務 *</label>
@@ -679,10 +686,20 @@
       });
     });
 
-    // Article reader modal
-    document.querySelectorAll(".js-open-article").forEach((card) => {
-      card.addEventListener("click", () => {
+    // Article reader modal (button + card click)
+    document.querySelectorAll(".js-open-article").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
         if (isEditMode()) return;
+        e.stopPropagation();
+        const idx = Number(btn.dataset.articleIndex);
+        if (data.articles[idx]) openArticleModal(data.articles[idx]);
+      });
+    });
+
+    document.querySelectorAll(".js-article-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (isEditMode()) return;
+        if (e.target.closest(".js-open-article")) return;
         const idx = Number(card.dataset.articleIndex);
         if (data.articles[idx]) openArticleModal(data.articles[idx]);
       });
@@ -712,7 +729,7 @@
       });
     });
 
-    // FAQ accordion
+    // FAQ accordion (full dynamic height without 400px cap)
     document.querySelectorAll(".js-faq-toggle").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (isEditMode()) return;
@@ -720,25 +737,90 @@
         const answer = item && item.querySelector(".faq-answer");
         if (!item || !answer) return;
         const willOpen = !item.classList.contains("open");
-        item.classList.toggle("open", willOpen);
-        answer.style.maxHeight = willOpen ? `${answer.scrollHeight + 24}px` : "0px";
+        if (willOpen) {
+          item.classList.add("open");
+          answer.style.maxHeight = `${answer.scrollHeight + 24}px`;
+          const onEnd = () => {
+            if (item.classList.contains("open")) {
+              answer.style.maxHeight = "none";
+            }
+            answer.removeEventListener("transitionend", onEnd);
+          };
+          answer.addEventListener("transitionend", onEnd);
+        } else {
+          answer.style.maxHeight = `${answer.scrollHeight}px`;
+          void answer.offsetHeight;
+          item.classList.remove("open");
+          answer.style.maxHeight = "0px";
+        }
       });
     });
 
-    // Booking live preview & clipboard copy
+    // Booking live preview, draft preservation & required validation
     const form = document.getElementById("booking-form");
     const preview = document.getElementById("line-preview-box");
     const copyBtn = document.getElementById("btn-copy-line");
     const feedback = document.getElementById("copy-feedback");
 
     if (form && preview) {
+      const nameInput = document.getElementById("bk-name");
+      const contactInput = document.getElementById("bk-contact");
+      const serviceSelect = document.getElementById("bk-service");
+      const modeSelect = document.getElementById("bk-mode");
+      const timeInput = document.getElementById("bk-time");
+      const topicInput = document.getElementById("bk-topic");
+      const formErrorBanner = document.getElementById("bk-form-error");
+
+      // Restore draft if re-rendered while editing
+      if (state.bookingDraft) {
+        if (nameInput && state.bookingDraft.name !== undefined) nameInput.value = state.bookingDraft.name;
+        if (contactInput && state.bookingDraft.contact !== undefined) contactInput.value = state.bookingDraft.contact;
+        if (serviceSelect && state.bookingDraft.service) serviceSelect.value = state.bookingDraft.service;
+        if (modeSelect && state.bookingDraft.mode) modeSelect.value = state.bookingDraft.mode;
+        if (timeInput && state.bookingDraft.time !== undefined) timeInput.value = state.bookingDraft.time;
+        if (topicInput && state.bookingDraft.topic !== undefined) topicInput.value = state.bookingDraft.topic;
+      }
+
+      const saveDraft = () => {
+        state.bookingDraft = {
+          name: nameInput ? nameInput.value : "",
+          contact: contactInput ? contactInput.value : "",
+          service: serviceSelect ? serviceSelect.value : "",
+          mode: modeSelect ? modeSelect.value : "",
+          time: timeInput ? timeInput.value : "",
+          topic: topicInput ? topicInput.value : ""
+        };
+      };
+
+      const clearFieldError = (input, errId) => {
+        if (!input) return;
+        input.classList.remove("is-invalid");
+        input.removeAttribute("aria-invalid");
+        const errEl = document.getElementById(errId);
+        if (errEl) errEl.textContent = "";
+      };
+
+      const updateFormBanner = () => {
+        if (!formErrorBanner) return;
+        const stillInvalid = form.querySelector(".is-invalid");
+        if (!stillInvalid) {
+          formErrorBanner.classList.remove("show");
+          formErrorBanner.textContent = "";
+          if (feedback && feedback.classList.contains("is-error")) {
+            feedback.textContent = "";
+            feedback.classList.remove("is-error");
+          }
+        }
+      };
+
       const updatePreview = () => {
-        const name = (document.getElementById("bk-name")?.value || "").trim() || "（尚未填寫）";
-        const contact = (document.getElementById("bk-contact")?.value || "").trim() || "（尚未填寫）";
-        const service = document.getElementById("bk-service")?.value || "";
-        const mode = document.getElementById("bk-mode")?.value || "";
-        const time = (document.getElementById("bk-time")?.value || "").trim() || "皆可彈性安排";
-        const topic = (document.getElementById("bk-topic")?.value || "").trim() || "預約確認後於個案中詳談";
+        saveDraft();
+        const name = (nameInput?.value || "").trim() || "（尚未填寫）";
+        const contact = (contactInput?.value || "").trim() || "（尚未填寫）";
+        const service = serviceSelect?.value || "";
+        const mode = modeSelect?.value || "";
+        const time = (timeInput?.value || "").trim() || "皆可彈性安排";
+        const topic = (topicInput?.value || "").trim() || "預約確認後於個案中詳談";
 
         preview.textContent = [
           `✦ 【${data.brand.name} 預約諮詢】`,
@@ -753,13 +835,63 @@
         ].join("\n");
       };
 
+      if (nameInput) {
+        nameInput.addEventListener("input", () => {
+          if (nameInput.value.trim()) {
+            clearFieldError(nameInput, "err-bk-name");
+            updateFormBanner();
+          }
+        });
+      }
+      if (contactInput) {
+        contactInput.addEventListener("input", () => {
+          if (contactInput.value.trim()) {
+            clearFieldError(contactInput, "err-bk-contact");
+            updateFormBanner();
+          }
+        });
+      }
+
       form.addEventListener("input", updatePreview);
       form.addEventListener("change", updatePreview);
       updatePreview();
 
       if (copyBtn) {
         copyBtn.addEventListener("click", async () => {
+          const requiredFields = [
+            { input: nameInput, errId: "err-bk-name", msg: "請填寫您的稱呼" },
+            { input: contactInput, errId: "err-bk-contact", msg: "請填寫聯絡方式（LINE ID 或手機）" }
+          ];
+          const missing = [];
+          requiredFields.forEach((item) => {
+            if (!item.input || !item.input.value.trim()) {
+              missing.push(item);
+              if (item.input) {
+                item.input.classList.add("is-invalid");
+                item.input.setAttribute("aria-invalid", "true");
+              }
+              const errEl = document.getElementById(item.errId);
+              if (errEl) errEl.textContent = item.msg;
+            } else {
+              clearFieldError(item.input, item.errId);
+            }
+          });
+
+          if (missing.length > 0) {
+            if (formErrorBanner) {
+              formErrorBanner.textContent = "請先填寫必填欄位：「您的稱呼」與「聯絡方式（LINE ID 或手機）」後再進行複製。";
+              formErrorBanner.classList.add("show");
+            }
+            if (feedback) {
+              feedback.textContent = "⚠ 尚有必填欄位未填寫，已標記於表單中。";
+              feedback.classList.add("is-error");
+            }
+            if (missing[0].input) missing[0].input.focus();
+            return;
+          }
+
           const text = preview.textContent;
+          if (feedback) feedback.classList.remove("is-error");
           try {
             await navigator.clipboard.writeText(text);
             if (feedback) feedback.textContent = "✓ 已複製預約訊息！請點選「開啟官方 LINE」直接貼上傳送。";
