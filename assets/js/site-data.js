@@ -2,7 +2,7 @@
    全站預設資料（心錡靈性與道醫養生美學空間：品牌、各頁區塊、六大服務、三大價目分類、反饋、專欄、Q&A）
    ========================================================================== */
 (function (global) {
-  const STORAGE_KEY = "xinqi_sanctuary_config_v2";
+  const STORAGE_KEY = "xinqi_sanctuary_warm_v3";
 
   const DEFAULT_SITE_DATA = {
     brand: {
@@ -21,9 +21,9 @@
       copyright: "© 2026 心錡靈性與道醫養生美學空間 Xinqi Spiritual Sanctuary. All Rights Reserved."
     },
     theme: {
-      bgDeep: "#141024",
-      accentGold: "#C8A464",
-      accentViolet: "#a78bfa"
+      bgDeep: "#FAF7F0",
+      accentGold: "#B6893B",
+      accentViolet: "#6D5998"
     },
     homeHero: {
       kicker: "✦ COSMIC LIGHT × EASTERN TAOIST WELLNESS",

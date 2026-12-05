@@ -400,15 +400,15 @@
         ? `
           <div style="display:flex; gap:0.45rem; margin-top:0.45rem;">
             <button class="le-mini-btn" id="le-add-item" type="button">+ 複製新增一筆</button>
-            <button class="le-mini-btn" id="le-del-item" type="button" style="color:#fca5a5;">× 刪除此卡片</button>
+            <button class="le-mini-btn" id="le-del-item" type="button" style="color:#B91C1C;">× 刪除此卡片</button>
           </div>
         `
         : "";
 
       formHtml = `
-        <div style="padding:0.7rem 0.85rem; border-radius:10px; background:rgba(167,139,250,0.12); border:1px solid rgba(167,139,250,0.35);">
+        <div style="padding:0.7rem 0.85rem; border-radius:10px; background:rgba(182,137,59,0.12); border:1px solid rgba(182,137,59,0.38);">
           <div style="font-size:0.74rem; color:var(--text-muted);">✦ 右側對應預覽正在編輯</div>
-          <div style="font-size:0.94rem; color:#ffffff; font-weight:600; margin-top:0.15rem;">${esc(selectedLabel)}</div>
+          <div style="font-size:0.94rem; color:var(--text-primary); font-weight:700; margin-top:0.15rem;">${esc(selectedLabel)}</div>
           ${colActions}
         </div>
         ${schema
@@ -608,16 +608,16 @@
     body.innerHTML = `
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.55rem;">
         <div class="le-field">
-          <label>深空背景</label>
-          <input type="color" id="le-color-bg" value="${esc(t.bgDeep || "#141024")}" style="height:36px; padding:2px;" />
+          <label>象牙白背景</label>
+          <input type="color" id="le-color-bg" value="${esc(t.bgDeep || "#FAF7F0")}" style="height:36px; padding:2px;" />
         </div>
         <div class="le-field">
-          <label>聖金主色</label>
-          <input type="color" id="le-color-gold" value="${esc(t.accentGold || "#C8A464")}" style="height:36px; padding:2px;" />
+          <label>暖金強調色</label>
+          <input type="color" id="le-color-gold" value="${esc(t.accentGold || "#B6893B")}" style="height:36px; padding:2px;" />
         </div>
         <div class="le-field">
-          <label>星紫輔色</label>
-          <input type="color" id="le-color-violet" value="${esc(t.accentViolet || "#a78bfa")}" style="height:36px; padding:2px;" />
+          <label>沉穩紫輔色</label>
+          <input type="color" id="le-color-violet" value="${esc(t.accentViolet || "#6D5998")}" style="height:36px; padding:2px;" />
         </div>
       </div>
       ${FIELD_SCHEMAS.brand

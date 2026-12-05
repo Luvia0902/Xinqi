@@ -33,7 +33,10 @@
   function applyTheme(data) {
     if (!data || !data.theme) return;
     const root = document.documentElement;
-    if (data.theme.bgDeep) root.style.setProperty("--bg-deep", data.theme.bgDeep);
+    if (data.theme.bgDeep) {
+      root.style.setProperty("--bg-page", data.theme.bgDeep);
+      root.style.setProperty("--bg-deep", data.theme.bgDeep);
+    }
     if (data.theme.accentGold) root.style.setProperty("--accent-gold", data.theme.accentGold);
     if (data.theme.accentViolet) root.style.setProperty("--accent-violet", data.theme.accentViolet);
   }
@@ -146,16 +149,16 @@
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const starCount = Math.min(95, Math.floor((width * height) / 14500));
-    const palette = ["rgba(246, 224, 181, ", "rgba(196, 181, 253, ", "rgba(255, 255, 255, "];
+    const starCount = Math.min(55, Math.floor((width * height) / 24000));
+    const palette = ["rgba(182, 137, 59, ", "rgba(109, 89, 152, "];
 
     const stars = Array.from({ length: starCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 1.7 + 0.4,
-      speedY: Math.random() * 0.22 + 0.05,
-      speedX: (Math.random() - 0.5) * 0.12,
-      alpha: Math.random() * 0.65 + 0.2,
+      r: Math.random() * 1.6 + 0.5,
+      speedY: Math.random() * 0.16 + 0.04,
+      speedX: (Math.random() - 0.5) * 0.08,
+      alpha: Math.random() * 0.16 + 0.08,
       pulse: Math.random() * Math.PI * 2,
       color: palette[Math.floor(Math.random() * palette.length)]
     }));
@@ -178,7 +181,7 @@
         if (s.x < -5) s.x = width + 5;
         if (s.x > width + 5) s.x = -5;
 
-        const currentAlpha = Math.max(0.1, Math.min(0.95, s.alpha + Math.sin(s.pulse) * 0.25));
+        const currentAlpha = Math.max(0.05, Math.min(0.28, s.alpha + Math.sin(s.pulse) * 0.08));
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fillStyle = `${s.color}${currentAlpha.toFixed(2)})`;
