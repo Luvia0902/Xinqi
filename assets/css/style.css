@@ -1436,6 +1436,44 @@ body.le-open.le-try-links [data-edit-target] button {
   resize: vertical;
 }
 
+.le-field.le-field-highlight {
+  padding: 0.55rem;
+  border-radius: 10px;
+  background: rgba(207, 163, 85, 0.14);
+  border: 1px solid var(--accent-gold);
+}
+
+.le-img-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-soft);
+}
+
+.le-img-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-page);
+}
+
+.le-img-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.le-img-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 .le-section-row {
   display: flex;
   align-items: center;

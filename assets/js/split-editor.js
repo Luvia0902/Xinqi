@@ -26,7 +26,7 @@
       { key: "subtitle", label: "副標題說明", type: "textarea" },
       { key: "primaryCta", label: "主按鈕文字", type: "text" },
       { key: "secondaryCta", label: "次按鈕文字", type: "text" },
-      { key: "image", label: "主視覺配圖路徑 (image)", type: "text" },
+      { key: "image", label: "主視覺配圖 (image)", type: "image" },
       { key: "imageCaption", label: "配圖說明文字", type: "text" }
     ],
     ctaBanner: [
@@ -39,7 +39,7 @@
       { key: "kicker", label: "上方標籤", type: "text" },
       { key: "title", label: "頁面標題", type: "text" },
       { key: "subtitle", label: "副標題", type: "textarea" },
-      { key: "image", label: "療癒室配圖路徑 (image)", type: "text" },
+      { key: "image", label: "療癒室配圖 (image)", type: "image" },
       { key: "imageCaption", label: "配圖說明文字", type: "text" },
       { key: "notice", label: "預約注意事項", type: "textarea" }
     ],
@@ -49,7 +49,7 @@
       { key: "healerName", label: "療癒師名稱", type: "text" },
       { key: "healerTitle", label: "療癒師頭銜", type: "text" },
       { key: "healerSymbol", label: "象徵符號 / Emoji", type: "text" },
-      { key: "image", label: "空間配圖路徑 (image)", type: "text" },
+      { key: "image", label: "空間配圖 (image)", type: "image" },
       { key: "imageCaption", label: "空間配圖說明", type: "text" },
       { key: "bio1", label: "介紹段落 1", type: "textarea" },
       { key: "bio2", label: "介紹段落 2", type: "textarea" }
@@ -68,7 +68,7 @@
     ],
     serviceItem: [
       { key: "icon", label: "圖示 / Emoji", type: "text" },
-      { key: "image", label: "配圖路徑 (image，可留空)", type: "text" },
+      { key: "image", label: "卡片配圖 (image，可留空)", type: "image" },
       { key: "tag", label: "分類標籤", type: "text" },
       { key: "title", label: "服務名稱", type: "text" },
       { key: "shortDesc", label: "卡片摘要", type: "textarea" },
@@ -95,7 +95,7 @@
     ],
     articleItem: [
       { key: "category", label: "專欄分類", type: "text" },
-      { key: "image", label: "配圖路徑 (image，可留空)", type: "text" },
+      { key: "image", label: "文章配圖 (image，可留空)", type: "image" },
       { key: "date", label: "發佈日期", type: "text" },
       { key: "readTime", label: "閱讀時間", type: "text" },
       { key: "title", label: "文章標題", type: "text" },
@@ -217,7 +217,35 @@
     }
   }
 
-  function selectTarget(path, label, scrollPreview) {
+  const PRESET_IMAGES = [
+    { label: "聖殿頌缽", path: "./assets/images/sanctuary-hero.jpg" },
+    { label: "靜心療癒室", path: "./assets/images/healing-room.jpg" },
+    { label: "神聖幾何", path: "./assets/images/akashic-sacred-light.jpg" }
+  ];
+
+  function detectClickedField(el) {
+    const explicit = el.closest("[data-edit-field]");
+    if (explicit) return explicit.dataset.editField;
+    if (el.closest("img, .hero-media-frame, .card-media, .about-room-media, .booking-room-media")) return "image";
+    if (el.closest("h1, h2, h3")) return "title";
+    if (el.closest("p")) return "shortDesc";
+    return null;
+  }
+
+  function focusFieldInPanel(fieldKey) {
+    if (!fieldKey) return;
+    const input = document.querySelector(`#le-body [data-field-key="${CSS.escape(fieldKey)}"]`);
+    if (!input) return;
+    document.querySelectorAll(".le-field-highlight").forEach((el) => el.classList.remove("le-field-highlight"));
+    const fieldWrap = input.closest(".le-field");
+    if (fieldWrap) {
+      fieldWrap.classList.add("le-field-highlight");
+      fieldWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    input.focus();
+  }
+
+  function selectTarget(path, label, scrollPreview, focusField) {
     selectedPath = path;
     selectedLabel = label || path;
     activeTab = "content";
@@ -227,6 +255,9 @@
     }
     renderPanelBody();
     highlightPreviewByPath(path, scrollPreview);
+    if (focusField) {
+      requestAnimationFrame(() => focusFieldInPanel(focusField));
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -338,7 +369,8 @@
         e.preventDefault();
         e.stopPropagation();
 
-        selectTarget(target.dataset.editTarget, target.dataset.editLabel || target.dataset.editTarget, false);
+        const clickedField = detectClickedField(e.target);
+        selectTarget(target.dataset.editTarget, target.dataset.editLabel || target.dataset.editTarget, false, clickedField);
         const activeBtn = document.querySelector(`.le-node-item[data-node-path="${CSS.escape(target.dataset.editTarget)}"]`);
         if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
       },
@@ -414,6 +446,35 @@
         ${schema
           .map((field) => {
             const val = obj[field.key];
+            if (field.type === "image") {
+              const imgVal = String(val || "");
+              return `
+                <div class="le-field">
+                  <label>${esc(field.label)}</label>
+                  <div class="le-img-box">
+                    ${
+                      imgVal
+                        ? `<img class="le-img-thumb" src="${esc(imgVal)}" alt="配圖預覽" onerror="this.style.display='none'" />`
+                        : ""
+                    }
+                    <input type="text" data-field-key="${esc(field.key)}" value="${esc(imgVal)}" placeholder="輸入相對路徑（如 ./assets/images/sanctuary-hero.jpg）" />
+                    <div class="le-img-presets">
+                      ${PRESET_IMAGES.map(
+                        (p) =>
+                          `<button class="le-mini-btn js-img-preset" type="button" data-img-key="${esc(field.key)}" data-img-path="${esc(p.path)}">${esc(p.label)}</button>`
+                      ).join("")}
+                      <label class="le-mini-btn" style="cursor:pointer;">
+                        ⬆ 上傳本機圖片
+                        <input class="js-img-upload" type="file" accept="image/*" data-img-key="${esc(field.key)}" style="display:none;" />
+                      </label>
+                      <button class="le-mini-btn js-img-clear" type="button" data-img-key="${esc(field.key)}">✕ 清除圖片</button>
+                      <button class="le-mini-btn js-img-reset" type="button" data-img-key="${esc(field.key)}">↺ 還原預設配圖</button>
+                    </div>
+                    <div class="le-img-hint">※ 建議將圖片放進 assets/images/ 並填寫相對路徑以利 GitHub Pages 公開發佈；本機上傳會轉為 Data URL 供即時預覽。</div>
+                  </div>
+                </div>
+              `;
+            }
             if (field.type === "lines") {
               const textVal = Array.isArray(val) ? val.join("\n") : String(val || "");
               return `
@@ -464,6 +525,62 @@
       btn.addEventListener("mouseleave", clearHoverSync);
       btn.addEventListener("click", () => {
         selectTarget(path, label, true);
+      });
+    });
+
+    body.querySelectorAll(".js-img-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const fresh = global.SiteStore.load();
+        const targetObj = global.SiteStore.getByPath(fresh, selectedPath);
+        if (!targetObj) return;
+        targetObj[btn.dataset.imgKey] = btn.dataset.imgPath;
+        global.SiteStore.save(fresh);
+        renderPanelBody();
+        showToast("已套用專案配圖 ✦");
+      });
+    });
+
+    body.querySelectorAll(".js-img-upload").forEach((fileInput) => {
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const fresh = global.SiteStore.load();
+          const targetObj = global.SiteStore.getByPath(fresh, selectedPath);
+          if (!targetObj) return;
+          targetObj[fileInput.dataset.imgKey] = String(reader.result || "");
+          global.SiteStore.save(fresh);
+          renderPanelBody();
+          showToast("已置入本機圖片（Data URL 即時預覽）✦");
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    body.querySelectorAll(".js-img-clear").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const fresh = global.SiteStore.load();
+        const targetObj = global.SiteStore.getByPath(fresh, selectedPath);
+        if (!targetObj) return;
+        targetObj[btn.dataset.imgKey] = "";
+        global.SiteStore.save(fresh);
+        renderPanelBody();
+        showToast("已清除／隱藏圖片");
+      });
+    });
+
+    body.querySelectorAll(".js-img-reset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const defaults = global.SiteStore.getDefaults();
+        const defObj = global.SiteStore.getByPath(defaults, selectedPath);
+        const fresh = global.SiteStore.load();
+        const targetObj = global.SiteStore.getByPath(fresh, selectedPath);
+        if (!targetObj) return;
+        targetObj[btn.dataset.imgKey] = defObj ? defObj[btn.dataset.imgKey] || "" : "";
+        global.SiteStore.save(fresh);
+        renderPanelBody();
+        showToast("已還原預設配圖 ✦");
       });
     });
 

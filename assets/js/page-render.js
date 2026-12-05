@@ -128,8 +128,8 @@
   function buildMediaBlock(src, className, caption) {
     if (!src || !String(src).trim()) return "";
     return `
-      <div class="${className}">
-        <img src="${esc(src)}" alt="${esc(caption || "宇宙之光心靈療癒")}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+      <div class="${className}" data-edit-field="image">
+        <img src="${esc(src)}" alt="${esc(caption || "心錡靈性與道醫養生美學空間")}" loading="lazy" onerror="this.parentElement.style.display='none'" />
         ${caption ? `<span class="hero-media-caption">${esc(caption)}</span>` : ""}
       </div>
     `;
@@ -140,11 +140,11 @@
       <article class="glass-card service-card" data-service-index="${index}" data-edit-target="services.${index}" data-edit-label="服務卡片：${esc(service.title)}">
         ${buildMediaBlock(service.image, "card-media", "")}
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
-          <div class="service-icon">${esc(service.icon)}</div>
-          <span class="service-tag">${esc(service.tag)}</span>
+          <div class="service-icon" data-edit-field="icon">${esc(service.icon)}</div>
+          <span class="service-tag" data-edit-field="tag">${esc(service.tag)}</span>
         </div>
-        <h3 class="card-title">${esc(service.title)}</h3>
-        <p class="card-desc">${esc(service.shortDesc)}</p>
+        <h3 class="card-title" data-edit-field="title">${esc(service.title)}</h3>
+        <p class="card-desc" data-edit-field="shortDesc">${esc(service.shortDesc)}</p>
         <div class="card-meta-row">
           <span>${esc(service.duration)}・${esc(service.price)}</span>
           <button class="btn btn-ghost btn-sm js-open-service" type="button" data-service-index="${index}">詳情 ✦</button>
@@ -178,8 +178,8 @@
           <span class="service-tag">${esc(a.category)}</span>
           <span>${esc(a.date)} · ${esc(a.readTime)}</span>
         </div>
-        <h3 class="card-title">${esc(a.title)}</h3>
-        <p class="card-desc">${esc(a.excerpt)}</p>
+        <h3 class="card-title" data-edit-field="title">${esc(a.title)}</h3>
+        <p class="card-desc" data-edit-field="excerpt">${esc(a.excerpt)}</p>
         <div class="card-meta-row">
           <span>神聖傳訊專欄</span>
           <button class="btn btn-ghost btn-sm js-open-article" type="button" data-article-index="${index}">閱讀完整傳訊 →</button>
