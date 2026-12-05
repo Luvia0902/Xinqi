@@ -149,16 +149,16 @@
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const starCount = Math.min(55, Math.floor((width * height) / 24000));
-    const palette = ["rgba(207, 163, 85, ", "rgba(185, 176, 200, "];
+    const starCount = Math.min(48, Math.floor((width * height) / 26000));
+    const palette = ["rgba(182, 137, 59, ", "rgba(109, 89, 152, "];
 
     const stars = Array.from({ length: starCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 1.6 + 0.5,
-      speedY: Math.random() * 0.16 + 0.04,
-      speedX: (Math.random() - 0.5) * 0.08,
-      alpha: Math.random() * 0.16 + 0.08,
+      r: Math.random() * 1.5 + 0.5,
+      speedY: Math.random() * 0.14 + 0.04,
+      speedX: (Math.random() - 0.5) * 0.07,
+      alpha: Math.random() * 0.14 + 0.06,
       pulse: Math.random() * Math.PI * 2,
       color: palette[Math.floor(Math.random() * palette.length)]
     }));
@@ -241,7 +241,10 @@
   });
 
   global.addEventListener("siteDataUpdated", (e) => {
-    renderLayout(e.detail || global.SiteStore.load());
+    const detail = e.detail;
+    if (detail && detail.source === "inline") return;
+    const data = (detail && detail.data) || detail || global.SiteStore.load();
+    renderLayout(data);
   });
 
   global.SiteUtils = {

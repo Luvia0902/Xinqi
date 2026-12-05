@@ -355,12 +355,162 @@
       });
     }
 
-    // Right Preview → Left Panel Sync (點擊右側任一區塊或卡片)
+  function openInlineImageModal(path, fieldKey) {
+    let backdrop = document.getElementById("le-img-modal");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "le-img-modal";
+      backdrop.className = "modal-backdrop";
+      document.body.appendChild(backdrop);
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop || e.target.closest(".js-le-img-close")) {
+          backdrop.classList.remove("open");
+        }
+      });
+    }
+
+    const data = global.SiteStore.load();
+    const obj = global.SiteStore.getByPath(data, path);
+    if (!obj) return;
+    const currentVal = String(obj[fieldKey] || "");
+
+    backdrop.innerHTML = `
+      <div class="modal-dialog" style="width:min(520px, 100%);" role="dialog" aria-modal="true">
+        <button class="modal-close js-le-img-close" type="button" aria-label="關閉">✕</button>
+        <h3 class="card-title" style="margin-bottom:0.75rem;">✦ 直接置入／更換圖片</h3>
+        <div class="le-img-box">
+          ${
+            currentVal
+              ? `<img class="le-img-thumb" id="le-modal-thumb" src="${esc(currentVal)}" alt="圖片預覽" onerror="this.style.display='none'" />`
+              : `<img class="le-img-thumb" id="le-modal-thumb" style="display:none;" alt="圖片預覽" />`
+          }
+          <label style="font-size:0.8rem; font-weight:600;">圖片路徑或網址</label>
+          <input type="text" id="le-modal-img-input" class="form-control" value="${esc(currentVal)}" placeholder="./assets/images/sanctuary-hero.jpg" />
+          <div class="le-img-presets" style="margin-top:0.25rem;">
+            ${PRESET_IMAGES.map(
+              (p) =>
+                `<button class="le-mini-btn js-modal-preset" type="button" data-img-path="${esc(p.path)}">${esc(p.label)}</button>`
+            ).join("")}
+            <label class="le-mini-btn" style="cursor:pointer;">
+              ⬆ 本機上傳圖片
+              <input id="le-modal-file" type="file" accept="image/*" style="display:none;" />
+            </label>
+            <button class="le-mini-btn" id="le-modal-clear" type="button">✕ 清除／隱藏圖片</button>
+            <button class="le-mini-btn" id="le-modal-reset" type="button">↺ 還原預設配圖</button>
+          </div>
+          <div class="le-img-hint">※ 上傳本機圖片會轉為 Data URL 即時預覽；正式發佈至 GitHub Pages 建議將圖片放進 assets/images/ 並填寫相對路徑。</div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
+          <button class="btn btn-primary btn-sm js-le-img-close" type="button">完成</button>
+        </div>
+      </div>
+    `;
+    backdrop.classList.add("open");
+
+    const applyModalImage = (nextVal) => {
+      const fresh = global.SiteStore.load();
+      const targetObj = global.SiteStore.getByPath(fresh, path);
+      if (!targetObj) return;
+      targetObj[fieldKey] = nextVal;
+      global.SiteStore.save(fresh);
+      renderPanelBody();
+      highlightPreviewByPath(path, false);
+      const thumb = document.getElementById("le-modal-thumb");
+      const textInput = document.getElementById("le-modal-img-input");
+      if (textInput && textInput.value !== nextVal) textInput.value = nextVal;
+      if (thumb) {
+        if (nextVal) {
+          thumb.src = nextVal;
+          thumb.style.display = "block";
+        } else {
+          thumb.style.display = "none";
+        }
+      }
+    };
+
+    document.getElementById("le-modal-img-input").addEventListener("input", (e) => {
+      applyModalImage(e.target.value);
+    });
+    backdrop.querySelectorAll(".js-modal-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyModalImage(btn.dataset.imgPath);
+        showToast("已套用專案配圖 ✦");
+      });
+    });
+    document.getElementById("le-modal-file").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        applyModalImage(String(reader.result || ""));
+        showToast("已置入本機圖片（Data URL 即時預覽）✦");
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("le-modal-clear").addEventListener("click", () => {
+      applyModalImage("");
+      showToast("已清除／隱藏圖片");
+    });
+    document.getElementById("le-modal-reset").addEventListener("click", () => {
+      const defaults = global.SiteStore.getDefaults();
+      const defObj = global.SiteStore.getByPath(defaults, path);
+      applyModalImage(defObj ? defObj[fieldKey] || "" : "");
+      showToast("已還原預設配圖 ✦");
+    });
+  }
+
+  function startInlineTextEdit(el, path, fieldKey) {
+    if (!el || !path || !fieldKey) return;
+    if (el.getAttribute("contenteditable") === "true") return;
+
+    const fresh = global.SiteStore.load();
+    const obj = global.SiteStore.getByPath(fresh, path);
+    if (!obj || typeof obj[fieldKey] !== "string") return;
+
+    el.setAttribute("contenteditable", "true");
+    el.classList.add("le-inline-editing");
+    el.focus();
+
+    const onInput = () => {
+      const cur = global.SiteStore.load();
+      const targetObj = global.SiteStore.getByPath(cur, path);
+      if (!targetObj) return;
+      targetObj[fieldKey] = el.textContent;
+      global.SiteStore.save(cur, { source: "inline" });
+
+      const leftInput = document.querySelector(`#le-body [data-field-key="${CSS.escape(fieldKey)}"]`);
+      if (leftInput && leftInput.value !== el.textContent) {
+        leftInput.value = el.textContent;
+      }
+    };
+
+    const onBlur = () => {
+      el.removeAttribute("contenteditable");
+      el.classList.remove("le-inline-editing");
+      el.removeEventListener("input", onInput);
+      el.removeEventListener("blur", onBlur);
+      el.removeEventListener("keydown", onKeydown);
+      showToast("已儲存原地修改 ✦");
+    };
+
+    const onKeydown = (ev) => {
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        el.blur();
+      }
+    };
+
+    el.addEventListener("input", onInput);
+    el.addEventListener("blur", onBlur);
+    el.addEventListener("keydown", onKeydown);
+  }
+
+  // Right Preview → Left Panel Sync & Inline Editing
     document.addEventListener(
       "click",
       (e) => {
         if (!isSplitOpen()) return;
-        if (e.target.closest("#le-panel") || e.target.closest("#le-fab")) return;
+        if (e.target.closest("#le-panel") || e.target.closest("#le-fab") || e.target.closest("#le-img-modal")) return;
         if (tryLinks && e.target.closest("a, button, input, select, textarea, label")) return;
 
         const target = e.target.closest("[data-edit-target]");
@@ -369,10 +519,25 @@
         e.preventDefault();
         e.stopPropagation();
 
+        const path = target.dataset.editTarget;
+        const label = target.dataset.editLabel || path;
         const clickedField = detectClickedField(e.target);
-        selectTarget(target.dataset.editTarget, target.dataset.editLabel || target.dataset.editTarget, false, clickedField);
-        const activeBtn = document.querySelector(`.le-node-item[data-node-path="${CSS.escape(target.dataset.editTarget)}"]`);
+
+        selectTarget(path, label, false, clickedField);
+        const activeBtn = document.querySelector(`.le-node-item[data-node-path="${CSS.escape(path)}"]`);
         if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        // 1. Direct Image Placement / Replacement
+        if (clickedField === "image") {
+          openInlineImageModal(path, "image");
+          return;
+        }
+
+        // 2. Direct Inline Text Editing on the Right
+        const textEl = e.target.closest("[data-edit-field]");
+        if (textEl && textEl.dataset.editField && textEl.dataset.editField !== "image") {
+          startInlineTextEdit(textEl, path, textEl.dataset.editField);
+        }
       },
       true
     );
@@ -432,15 +597,15 @@
         ? `
           <div style="display:flex; gap:0.45rem; margin-top:0.45rem;">
             <button class="le-mini-btn" id="le-add-item" type="button">+ 複製新增一筆</button>
-            <button class="le-mini-btn" id="le-del-item" type="button" style="color:#FCA5A5;">× 刪除此卡片</button>
+            <button class="le-mini-btn" id="le-del-item" type="button" style="color:#B91C1C;">× 刪除此卡片</button>
           </div>
         `
         : "";
 
       formHtml = `
-        <div style="padding:0.7rem 0.85rem; border-radius:10px; background:rgba(207,163,85,0.14); border:1px solid rgba(207,163,85,0.4);">
+        <div style="padding:0.7rem 0.85rem; border-radius:10px; background:rgba(182,137,59,0.14); border:1px solid rgba(182,137,59,0.42);">
           <div style="font-size:0.74rem; color:var(--text-muted);">✦ 右側對應預覽正在編輯</div>
-          <div style="font-size:0.94rem; color:var(--accent-gold-soft); font-weight:700; margin-top:0.15rem;">${esc(selectedLabel)}</div>
+          <div style="font-size:0.94rem; color:var(--text-primary); font-weight:700; margin-top:0.15rem;">${esc(selectedLabel)}</div>
           ${colActions}
         </div>
         ${schema
@@ -725,16 +890,16 @@
     body.innerHTML = `
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.55rem;">
         <div class="le-field">
-          <label>暮光紫檀背景</label>
-          <input type="color" id="le-color-bg" value="${esc(t.bgDeep || "#2A2336")}" style="height:36px; padding:2px;" />
+          <label>宣紙暖米背景</label>
+          <input type="color" id="le-color-bg" value="${esc(t.bgDeep || "#F5EFE4")}" style="height:36px; padding:2px;" />
         </div>
         <div class="le-field">
-          <label>琥珀暖金主色</label>
-          <input type="color" id="le-color-gold" value="${esc(t.accentGold || "#CFA355")}" style="height:36px; padding:2px;" />
+          <label>暖金強調色</label>
+          <input type="color" id="le-color-gold" value="${esc(t.accentGold || "#B6893B")}" style="height:36px; padding:2px;" />
         </div>
         <div class="le-field">
-          <label>柔霧紫輔色</label>
-          <input type="color" id="le-color-violet" value="${esc(t.accentViolet || "#A78BFA")}" style="height:36px; padding:2px;" />
+          <label>道韻紫輔色</label>
+          <input type="color" id="le-color-violet" value="${esc(t.accentViolet || "#6D5998")}" style="height:36px; padding:2px;" />
         </div>
       </div>
       ${FIELD_SCHEMAS.brand

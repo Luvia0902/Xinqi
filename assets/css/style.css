@@ -1,35 +1,34 @@
 /* ==========================================================================
-   心錡靈性與道醫養生美學空間 — 溫潤紫檀・暮光茶韻護眼版
-   （暮光紫檀灰 #2A2336 ＋ 暖韻深茶紫 #352D44 ＋ 琥珀暖金 #CFA355 ＋ 柔霧月光米 #EAE4D7）
+   心錡靈性與道醫養生美學空間 — 道醫清心暖陽風（溫潤宣紙米 #F5EFE4 ＋ 暖杏陶 #EBE2D1 ＋ 沉穩道韻紫 #2E2344 ＋ 暖金 #B6893B）
    ========================================================================== */
 
 :root {
-  --bg-page: #2A2336;
-  --bg-surface: #352D44;
-  --bg-surface-elevated: #413753;
+  --bg-page: #F5EFE4;
+  --bg-surface: #EBE2D1;
+  --bg-surface-elevated: #FAF6EE;
 
-  --text-primary: #EAE4D7;
-  --text-secondary: #B9B0C8;
-  --text-muted: #9389A6;
+  --text-primary: #2E2344;
+  --text-secondary: #5C526E;
+  --text-muted: #7C728F;
 
-  --accent-gold: #CFA355;
-  --accent-gold-hover: #B5893C;
-  --accent-gold-soft: #E5C88E;
-  --accent-violet: #A78BFA;
-  --border-soft: rgba(207, 163, 85, 0.28);
+  --accent-gold: #B6893B;
+  --accent-gold-hover: #966D26;
+  --accent-gold-soft: #855F1F;
+  --accent-violet: #6D5998;
+  --border-soft: rgba(182, 137, 59, 0.32);
 
   /* Compatibility aliases for theme editor */
   --bg-deep: var(--bg-page);
   --border-glass: var(--border-soft);
-  --border-gold: rgba(207, 163, 85, 0.45);
+  --border-gold: rgba(182, 137, 59, 0.55);
 
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 24px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 14px 36px rgba(15, 11, 24, 0.34);
-  --shadow-glow: 0 10px 30px rgba(207, 163, 85, 0.14);
+  --shadow-card: 0 10px 28px rgba(46, 35, 68, 0.07);
+  --shadow-glow: 0 12px 30px rgba(182, 137, 59, 0.16);
 
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
@@ -58,9 +57,9 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-page);
   background-image:
-    radial-gradient(circle at 14% 12%, rgba(207, 163, 85, 0.08), transparent 44%),
-    radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.06), transparent 42%),
-    radial-gradient(circle at 50% 88%, rgba(65, 55, 83, 0.45), transparent 50%);
+    radial-gradient(circle at 12% 10%, rgba(182, 137, 59, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 16%, rgba(109, 89, 152, 0.05), transparent 40%),
+    radial-gradient(circle at 50% 88%, rgba(235, 226, 209, 0.65), transparent 48%);
   background-attachment: fixed;
   line-height: 1.82;
   min-height: 100vh;
@@ -95,7 +94,7 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
-/* Soft Warm Amber Stardust Motes Canvas */
+/* Soft Warm Gold & Lavender Motes Canvas */
 #stardust-canvas {
   position: fixed;
   inset: 0;
@@ -103,7 +102,7 @@ textarea:focus-visible {
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.52;
+  opacity: 0.45;
 }
 
 .site-shell {
@@ -134,7 +133,7 @@ main {
   right: 0;
   height: var(--nav-height);
   z-index: 900;
-  background: rgba(42, 35, 54, 0.86);
+  background: rgba(245, 239, 228, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-soft);
@@ -142,8 +141,8 @@ main {
 }
 
 .site-header.scrolled {
-  background: rgba(42, 35, 54, 0.96);
-  box-shadow: 0 8px 26px rgba(15, 11, 24, 0.32);
+  background: rgba(245, 239, 228, 0.96);
+  box-shadow: 0 8px 24px rgba(46, 35, 68, 0.08);
 }
 
 .header-inner {
@@ -165,11 +164,11 @@ main {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-gold-soft) 0%, var(--accent-gold) 65%, var(--accent-gold-hover) 100%);
-  box-shadow: 0 4px 16px rgba(207, 163, 85, 0.3);
+  background: linear-gradient(135deg, #D5B06B 0%, var(--accent-gold) 65%, var(--accent-gold-hover) 100%);
+  box-shadow: 0 4px 14px rgba(182, 137, 59, 0.25);
   display: grid;
   place-items: center;
-  color: #241D30;
+  color: #FAF6EE;
   font-size: 1.1rem;
   font-weight: 700;
 }
@@ -215,23 +214,23 @@ main {
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--accent-gold-soft);
-  background: rgba(207, 163, 85, 0.14);
+  color: var(--text-primary);
+  background: rgba(182, 137, 59, 0.15);
 }
 
 .nav-link.nav-cta {
   margin-left: 0.4rem;
   background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-hover) 100%);
-  color: #241D30;
-  font-weight: 700;
+  color: #FAF6EE;
+  font-weight: 600;
   padding: 0.5rem 1.15rem;
-  box-shadow: 0 6px 18px rgba(207, 163, 85, 0.24);
+  box-shadow: 0 6px 18px rgba(182, 137, 59, 0.24);
 }
 
 .nav-link.nav-cta:hover,
 .nav-link.nav-cta.active {
-  background: var(--accent-gold-soft);
-  color: #1F182A;
+  background: var(--accent-gold-hover);
+  color: #FFFFFF;
   transform: translateY(-1px);
 }
 
@@ -274,8 +273,8 @@ main {
   padding: 0.34rem 0.95rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-gold);
-  background: rgba(207, 163, 85, 0.1);
-  color: var(--accent-gold-soft);
+  background: rgba(182, 137, 59, 0.1);
+  color: var(--accent-gold-hover);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -315,7 +314,7 @@ main {
   width: min(680px, 92vw);
   height: min(680px, 92vw);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(207, 163, 85, 0.12) 0%, rgba(167, 139, 250, 0.06) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(182, 137, 59, 0.12) 0%, rgba(109, 89, 152, 0.06) 45%, transparent 72%);
   filter: blur(22px);
   pointer-events: none;
   z-index: -1;
@@ -350,7 +349,7 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(42, 35, 54, 0.06) 30%, rgba(28, 22, 38, 0.62) 100%);
+  background: linear-gradient(180deg, rgba(46, 35, 68, 0.02) 35%, rgba(46, 35, 68, 0.56) 100%);
   pointer-events: none;
 }
 
@@ -360,7 +359,7 @@ main {
   bottom: 1rem;
   z-index: 2;
   font-size: 0.85rem;
-  color: var(--accent-gold-soft);
+  color: #FAF6EE;
   letter-spacing: 0.08em;
 }
 
@@ -371,6 +370,49 @@ main {
   aspect-ratio: 16 / 9;
   border: 1px solid var(--border-soft);
   margin-bottom: 0.25rem;
+}
+
+.media-placeholder {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--accent-gold);
+  background: rgba(182, 137, 59, 0.08);
+  color: var(--accent-gold-hover);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 0.35rem;
+}
+
+body.le-open .media-placeholder {
+  display: flex;
+}
+
+body.le-open [data-edit-field="image"] {
+  cursor: pointer !important;
+}
+
+body.le-open .hero-media-frame:hover::before,
+body.le-open .card-media:hover::before,
+body.le-open .about-room-media:hover::before,
+body.le-open .booking-room-media:hover::before {
+  content: "✎ 點擊置入／更換圖片";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(46, 35, 68, 0.88);
+  color: #FAF6EE;
+  border: 1px solid var(--accent-gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+  pointer-events: none;
 }
 
 .about-room-media {
@@ -408,7 +450,7 @@ main {
   border-radius: 50%;
   background: var(--bg-page);
   border: 1px solid var(--accent-gold);
-  color: var(--accent-gold-soft);
+  color: var(--accent-gold);
   font-size: 0.72rem;
   display: grid;
   place-items: center;
@@ -427,10 +469,10 @@ main {
   margin-top: 0.4rem;
   padding: 0.68rem 0.9rem;
   border-radius: var(--radius-sm);
-  background: rgba(207, 163, 85, 0.1);
+  background: rgba(182, 137, 59, 0.11);
   border: 1px solid var(--border-soft);
   font-size: 0.82rem;
-  color: var(--accent-gold-soft);
+  color: var(--text-primary);
 }
 
 .booking-room-media {
@@ -488,7 +530,7 @@ main {
   font-family: var(--font-display);
   font-size: 1.95rem;
   font-weight: 700;
-  color: var(--accent-gold-soft);
+  color: var(--accent-gold);
 }
 
 .stat-label {
@@ -521,16 +563,15 @@ main {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-hover) 100%);
-  color: #241D30;
-  font-weight: 700;
-  box-shadow: 0 8px 22px rgba(207, 163, 85, 0.22);
+  color: #FAF6EE;
+  box-shadow: 0 8px 22px rgba(182, 137, 59, 0.24);
 }
 
 .btn-primary:hover {
-  background: var(--accent-gold-soft);
-  color: #1F182A;
+  background: var(--accent-gold-hover);
+  color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(207, 163, 85, 0.34);
+  box-shadow: 0 12px 26px rgba(150, 109, 38, 0.34);
 }
 
 .btn-ghost {
@@ -540,9 +581,9 @@ main {
 }
 
 .btn-ghost:hover {
-  background: #4C4161;
+  background: #FFFFFF;
   border-color: var(--accent-gold);
-  color: var(--accent-gold-soft);
+  color: var(--accent-gold-hover);
   transform: translateY(-2px);
 }
 
@@ -552,7 +593,7 @@ main {
 }
 
 /* ==========================================================================
-   Twilight Sandalwood & Tea-Purple Cards & Grids
+   Warm Paper & Apricot-Clay Cards & Grids
    ========================================================================== */
 .glass-card {
   background: var(--bg-surface);
@@ -604,7 +645,7 @@ main {
   display: grid;
   place-items: center;
   font-size: 1.55rem;
-  background: rgba(207, 163, 85, 0.14);
+  background: var(--bg-surface-elevated);
   border: 1px solid var(--border-gold);
 }
 
@@ -615,9 +656,9 @@ main {
   font-weight: 600;
   padding: 0.22rem 0.7rem;
   border-radius: var(--radius-pill);
-  background: rgba(207, 163, 85, 0.14);
-  color: var(--accent-gold-soft);
-  border: 1px solid var(--border-soft);
+  background: rgba(182, 137, 59, 0.14);
+  color: var(--accent-gold-hover);
+  border: 1px solid rgba(182, 137, 59, 0.35);
 }
 
 .card-title {
@@ -643,7 +684,7 @@ main {
   border-top: 1px solid var(--border-soft);
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--accent-gold-soft);
+  color: var(--accent-gold-hover);
 }
 
 /* Pricing */
@@ -660,7 +701,7 @@ main {
   padding: 0.6rem 1.25rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-soft);
-  background: var(--bg-surface);
+  background: var(--bg-surface-elevated);
   color: var(--text-secondary);
   font-size: 0.92rem;
   font-weight: 500;
@@ -670,9 +711,9 @@ main {
 
 .tab-btn:hover,
 .tab-btn.active {
-  background: rgba(207, 163, 85, 0.16);
+  background: rgba(182, 137, 59, 0.16);
   border-color: var(--accent-gold);
-  color: var(--accent-gold-soft);
+  color: var(--accent-gold-hover);
   font-weight: 600;
 }
 
@@ -684,7 +725,7 @@ main {
 
 .pricing-card.featured {
   border-color: var(--accent-gold);
-  background: linear-gradient(160deg, #433856 0%, var(--bg-surface) 100%);
+  background: linear-gradient(160deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%);
   box-shadow: var(--shadow-card), var(--shadow-glow);
 }
 
@@ -696,7 +737,7 @@ main {
   padding: 0.25rem 0.72rem;
   border-radius: var(--radius-pill);
   background: var(--accent-gold);
-  color: #241D30;
+  color: #FAF6EE;
   font-weight: 700;
 }
 
@@ -704,7 +745,7 @@ main {
   font-family: var(--font-display);
   font-size: 2.3rem;
   font-weight: 700;
-  color: var(--accent-gold-soft);
+  color: var(--accent-gold-hover);
 }
 
 .price-duration {
@@ -761,7 +802,7 @@ main {
 
 .author-name {
   font-weight: 700;
-  color: var(--accent-gold-soft);
+  color: var(--text-primary);
 }
 
 .author-service {
@@ -867,7 +908,7 @@ main {
   justify-content: center;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 34%, rgba(207, 163, 85, 0.16), transparent 60%),
+    radial-gradient(circle at 50% 34%, rgba(182, 137, 59, 0.16), transparent 60%),
     var(--bg-surface-elevated);
 }
 
@@ -880,9 +921,9 @@ main {
   place-items: center;
   font-size: 3rem;
   margin-bottom: 1.25rem;
-  box-shadow: 0 8px 26px rgba(207, 163, 85, 0.22);
+  box-shadow: 0 8px 26px rgba(182, 137, 59, 0.2);
   background: var(--bg-page);
-  color: var(--accent-gold-soft);
+  color: var(--text-primary);
 }
 
 .credential-tags {
@@ -895,9 +936,9 @@ main {
 .credential-tag {
   padding: 0.35rem 0.8rem;
   border-radius: var(--radius-pill);
-  background: rgba(207, 163, 85, 0.12);
+  background: rgba(182, 137, 59, 0.12);
   border: 1px solid var(--border-soft);
-  color: var(--accent-gold-soft);
+  color: var(--accent-gold-hover);
   font-size: 0.82rem;
   font-weight: 500;
 }
@@ -928,7 +969,7 @@ main {
 
 .form-label {
   font-size: 0.88rem;
-  color: var(--accent-gold-soft);
+  color: var(--text-primary);
   font-weight: 600;
 }
 
@@ -950,17 +991,17 @@ main {
 .form-control:focus {
   outline: none;
   border-color: var(--accent-gold);
-  box-shadow: 0 0 0 3px rgba(207, 163, 85, 0.2);
+  box-shadow: 0 0 0 3px rgba(182, 137, 59, 0.18);
 }
 
 .form-control.is-invalid {
-  border-color: #F87171;
-  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.22);
+  border-color: #DC2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
 }
 
 .field-error {
   font-size: 0.8rem;
-  color: #FCA5A5;
+  color: #B91C1C;
   min-height: 1.1em;
   font-weight: 500;
 }
@@ -970,9 +1011,9 @@ main {
   padding: 0.78rem 1rem;
   margin-bottom: 1.1rem;
   border-radius: var(--radius-sm);
-  background: rgba(239, 68, 68, 0.14);
-  border: 1px solid rgba(248, 113, 113, 0.55);
-  color: #FECACA;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.45);
+  color: #991B1B;
   font-size: 0.88rem;
   font-weight: 500;
 }
@@ -982,7 +1023,7 @@ main {
 }
 
 .line-preview-box {
-  background: #231D2E;
+  background: var(--bg-surface-elevated);
   border: 1px dashed var(--accent-gold);
   border-radius: var(--radius-md);
   padding: 1.2rem;
@@ -995,14 +1036,14 @@ main {
 
 .copy-feedback {
   font-size: 0.86rem;
-  color: #86EFAC;
+  color: #15803D;
   font-weight: 600;
   min-height: 1.4rem;
   margin-top: 0.6rem;
 }
 
 .copy-feedback.is-error {
-  color: #FCA5A5;
+  color: #B91C1C;
 }
 
 /* CTA Banner */
@@ -1010,18 +1051,18 @@ main {
   text-align: center;
   padding: 3.4rem 2rem;
   background:
-    radial-gradient(circle at 20% 20%, rgba(207, 163, 85, 0.14), transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(167, 139, 250, 0.08), transparent 50%),
+    radial-gradient(circle at 20% 20%, rgba(182, 137, 59, 0.14), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(109, 89, 152, 0.08), transparent 50%),
     var(--bg-surface);
 }
 
 /* ==========================================================================
-   Modal
+   Modal & Inline Image Picker Modal
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(20, 16, 30, 0.72);
+  background: rgba(46, 35, 68, 0.52);
   backdrop-filter: blur(8px);
   z-index: 1200;
   display: none;
@@ -1043,7 +1084,7 @@ main {
   border-radius: var(--radius-lg);
   padding: 2.2rem;
   position: relative;
-  box-shadow: 0 24px 64px rgba(10, 7, 18, 0.55);
+  box-shadow: 0 24px 64px rgba(46, 35, 68, 0.25);
 }
 
 .modal-close {
@@ -1062,7 +1103,7 @@ main {
 
 .modal-close:hover {
   border-color: var(--accent-gold);
-  color: var(--accent-gold-soft);
+  color: var(--accent-gold-hover);
 }
 
 .modal-body-content p {
@@ -1076,7 +1117,7 @@ main {
 .site-footer {
   margin-top: auto;
   border-top: 1px solid var(--border-soft);
-  background: #231D2E;
+  background: var(--bg-surface);
   padding: 3.5rem 0 2rem;
 }
 
@@ -1091,7 +1132,7 @@ main {
   font-family: var(--font-serif);
   font-size: 1rem;
   font-weight: 700;
-  color: var(--accent-gold-soft);
+  color: var(--text-primary);
   margin-bottom: 0.9rem;
 }
 
@@ -1105,7 +1146,7 @@ main {
 }
 
 .footer-links a:hover {
-  color: var(--accent-gold-soft);
+  color: var(--accent-gold-hover);
 }
 
 .footer-bottom {
@@ -1120,7 +1161,7 @@ main {
 }
 
 /* ==========================================================================
-   Left-Window × Right-Preview Bidirectional Editor
+   Left-Window × Right-Preview Inline & Bidirectional Editor
    ========================================================================== */
 :root {
   --le-width: 390px;
@@ -1150,18 +1191,18 @@ body.le-open .site-header {
   padding: 0.78rem 1.25rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--accent-gold);
-  background: var(--bg-surface);
-  color: var(--accent-gold-soft);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 12px 30px rgba(15, 11, 24, 0.4);
+  box-shadow: 0 10px 28px rgba(46, 35, 68, 0.16);
   transition: all var(--transition);
 }
 
 .le-fab:hover {
   transform: translateY(-2px);
-  background: var(--bg-surface-elevated);
+  background: var(--bg-surface);
 }
 
 body.le-open .le-fab {
@@ -1170,9 +1211,9 @@ body.le-open .le-fab {
   transform: translateY(16px);
 }
 
-/* Right Preview Highlight Outlines */
+/* Right Preview Highlight Outlines & Inline Editing */
 body.le-open [data-edit-target] {
-  outline: 1.5px dashed rgba(207, 163, 85, 0.55);
+  outline: 1.5px dashed rgba(182, 137, 59, 0.65);
   outline-offset: 4px;
   cursor: pointer !important;
   position: relative;
@@ -1182,24 +1223,24 @@ body.le-open [data-edit-target] {
 body.le-open [data-edit-target]:hover,
 body.le-open [data-edit-target].le-hover-sync {
   outline: 2px solid var(--accent-gold);
-  box-shadow: 0 0 0 4px rgba(207, 163, 85, 0.18);
+  box-shadow: 0 0 0 4px rgba(182, 137, 59, 0.18);
 }
 
 body.le-open [data-edit-target].le-selected {
   outline: 2.5px solid var(--accent-violet);
-  box-shadow: 0 0 0 5px rgba(167, 139, 250, 0.24);
+  box-shadow: 0 0 0 5px rgba(109, 89, 152, 0.22);
 }
 
 body.le-open [data-edit-target]::after {
-  content: "✎ 點擊與左窗連動";
+  content: "✎ 點擊編輯";
   position: absolute;
   top: 8px;
   right: 8px;
   font-size: 0.7rem;
   padding: 0.16rem 0.56rem;
   border-radius: var(--radius-pill);
-  background: var(--bg-page);
-  color: var(--accent-gold-soft);
+  background: var(--bg-surface-elevated);
+  color: var(--accent-gold-hover);
   border: 1px solid var(--accent-gold);
   opacity: 0;
   pointer-events: none;
@@ -1213,18 +1254,26 @@ body.le-open [data-edit-target].le-hover-sync::after {
 }
 
 body.le-open [data-edit-target].le-selected::after {
-  content: "✦ 左窗正在編輯此處";
+  content: "✦ 編輯中（可直接點擊文字改字或點圖片換圖）";
   opacity: 1;
-  background: var(--accent-gold);
-  color: #241D30;
-  font-weight: 700;
-  border-color: var(--accent-gold-soft);
+  background: var(--text-primary);
+  color: #FAF6EE;
+  border-color: var(--text-primary);
+}
+
+[contenteditable="true"].le-inline-editing {
+  outline: 2px solid var(--accent-gold) !important;
+  outline-offset: 3px;
+  background: rgba(250, 246, 238, 0.92) !important;
+  color: var(--text-primary) !important;
+  border-radius: 6px;
+  cursor: text !important;
 }
 
 @keyframes lePulseRing {
-  0% { box-shadow: 0 0 0 2px rgba(207, 163, 85, 0.65); }
-  70% { box-shadow: 0 0 0 14px rgba(207, 163, 85, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(207, 163, 85, 0); }
+  0% { box-shadow: 0 0 0 2px rgba(182, 137, 59, 0.65); }
+  70% { box-shadow: 0 0 0 14px rgba(182, 137, 59, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(182, 137, 59, 0); }
 }
 
 body.le-open [data-edit-target].le-pulse {
@@ -1239,7 +1288,7 @@ body.le-open [data-edit-target].le-pulse {
   width: var(--le-width);
   max-width: 94vw;
   height: 100vh;
-  background: rgba(38, 31, 50, 0.98);
+  background: rgba(245, 239, 228, 0.98);
   backdrop-filter: blur(18px);
   border-right: 1px solid var(--accent-gold);
   z-index: 1150;
@@ -1247,7 +1296,7 @@ body.le-open [data-edit-target].le-pulse {
   transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
-  box-shadow: 14px 0 42px rgba(10, 7, 18, 0.45);
+  box-shadow: 14px 0 40px rgba(46, 35, 68, 0.14);
 }
 
 body.le-open .le-panel {
@@ -1267,7 +1316,7 @@ body.le-open .le-panel {
   font-family: var(--font-serif);
   font-size: 1.04rem;
   font-weight: 700;
-  color: var(--accent-gold-soft);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -1311,8 +1360,8 @@ body.le-open .le-panel {
 
 .le-try-links-label.active {
   border-color: var(--accent-gold);
-  background: rgba(207, 163, 85, 0.16);
-  color: var(--accent-gold-soft);
+  background: rgba(182, 137, 59, 0.16);
+  color: var(--accent-gold-hover);
   font-weight: 600;
 }
 
@@ -1346,10 +1395,10 @@ body.le-open.le-try-links [data-edit-target] button {
 }
 
 .le-tab.active {
-  color: var(--accent-gold-soft);
+  color: var(--text-primary);
   font-weight: 700;
   border-bottom-color: var(--accent-gold);
-  background: rgba(207, 163, 85, 0.12);
+  background: rgba(182, 137, 59, 0.12);
 }
 
 .le-body {
@@ -1376,7 +1425,7 @@ body.le-open.le-try-links [data-edit-target] button {
   padding: 0.52rem 0.75rem;
   border-radius: 8px;
   border: 1px solid var(--border-soft);
-  background: var(--bg-surface);
+  background: var(--bg-surface-elevated);
   color: var(--text-secondary);
   font-size: 0.82rem;
   cursor: pointer;
@@ -1390,12 +1439,12 @@ body.le-open.le-try-links [data-edit-target] button {
 .le-node-item:hover {
   border-color: var(--accent-gold);
   color: var(--text-primary);
-  background: var(--bg-surface-elevated);
+  background: var(--bg-surface);
 }
 
 .le-node-item.active {
   border-color: var(--accent-gold);
-  background: rgba(207, 163, 85, 0.18);
+  background: rgba(182, 137, 59, 0.18);
   color: var(--text-primary);
   font-weight: 700;
 }
@@ -1409,7 +1458,7 @@ body.le-open.le-try-links [data-edit-target] button {
 .le-field label {
   font-size: 0.79rem;
   font-weight: 600;
-  color: var(--accent-gold-soft);
+  color: var(--text-primary);
 }
 
 .le-field input,
@@ -1428,7 +1477,7 @@ body.le-open.le-try-links [data-edit-target] button {
 .le-field textarea:focus {
   outline: none;
   border-color: var(--accent-gold);
-  box-shadow: 0 0 0 2px rgba(207, 163, 85, 0.2);
+  box-shadow: 0 0 0 2px rgba(182, 137, 59, 0.18);
 }
 
 .le-field textarea {
@@ -1439,7 +1488,7 @@ body.le-open.le-try-links [data-edit-target] button {
 .le-field.le-field-highlight {
   padding: 0.55rem;
   border-radius: 10px;
-  background: rgba(207, 163, 85, 0.14);
+  background: rgba(182, 137, 59, 0.14);
   border: 1px solid var(--accent-gold);
 }
 
@@ -1449,7 +1498,7 @@ body.le-open.le-try-links [data-edit-target] button {
   gap: 0.5rem;
   padding: 0.65rem;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-soft);
 }
 
@@ -1481,7 +1530,7 @@ body.le-open.le-try-links [data-edit-target] button {
   gap: 0.5rem;
   padding: 0.65rem 0.8rem;
   border-radius: 10px;
-  background: var(--bg-surface);
+  background: var(--bg-surface-elevated);
   border: 1px solid var(--border-soft);
   font-size: 0.85rem;
   color: var(--text-primary);
@@ -1510,7 +1559,7 @@ body.le-open.le-try-links [data-edit-target] button {
 
 .le-mini-btn:hover {
   border-color: var(--accent-gold);
-  color: var(--accent-gold-soft);
+  color: var(--accent-gold-hover);
 }
 
 .le-footer {
@@ -1527,9 +1576,9 @@ body.le-open.le-try-links [data-edit-target] button {
   left: 50%;
   bottom: 1.5rem;
   transform: translateX(-50%) translateY(20px);
-  background: #231D2E;
+  background: var(--text-primary);
   border: 1px solid var(--accent-gold);
-  color: var(--accent-gold-soft);
+  color: #FAF6EE;
   padding: 0.68rem 1.25rem;
   border-radius: var(--radius-pill);
   font-size: 0.88rem;
@@ -1581,7 +1630,7 @@ body.le-open.le-try-links [data-edit-target] button {
     top: var(--nav-height);
     left: 0;
     right: 0;
-    background: rgba(42, 35, 54, 0.98);
+    background: rgba(245, 239, 228, 0.98);
     backdrop-filter: blur(18px);
     flex-direction: column;
     align-items: stretch;

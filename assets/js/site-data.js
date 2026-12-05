@@ -2,7 +2,7 @@
    全站預設資料（心錡靈性與道醫養生美學空間：品牌、各頁區塊、六大服務、三大價目分類、反饋、專欄、Q&A）
    ========================================================================== */
 (function (global) {
-  const STORAGE_KEY = "xinqi_sanctuary_twilight_v4";
+  const STORAGE_KEY = "xinqi_daoist_warm_v3";
 
   const DEFAULT_SITE_DATA = {
     brand: {
@@ -21,9 +21,9 @@
       copyright: "© 2026 心錡靈性與道醫養生美學空間 Xinqi Spiritual Sanctuary. All Rights Reserved."
     },
     theme: {
-      bgDeep: "#2A2336",
-      accentGold: "#CFA355",
-      accentViolet: "#A78BFA"
+      bgDeep: "#F5EFE4",
+      accentGold: "#B6893B",
+      accentViolet: "#6D5998"
     },
     homeHero: {
       kicker: "✦ COSMIC LIGHT × EASTERN TAOIST WELLNESS",
@@ -577,14 +577,18 @@
         return deepClone(DEFAULT_SITE_DATA);
       }
     },
-    save(data) {
+    save(data, options) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      global.dispatchEvent(new CustomEvent("siteDataUpdated", { detail: data }));
+      global.dispatchEvent(
+        new CustomEvent("siteDataUpdated", {
+          detail: { data, source: (options && options.source) || "panel" }
+        })
+      );
     },
     reset() {
       localStorage.removeItem(STORAGE_KEY);
       const fresh = deepClone(DEFAULT_SITE_DATA);
-      global.dispatchEvent(new CustomEvent("siteDataUpdated", { detail: fresh }));
+      global.dispatchEvent(new CustomEvent("siteDataUpdated", { detail: { data: fresh, source: "reset" } }));
       return fresh;
     },
     getByPath(obj, path) {

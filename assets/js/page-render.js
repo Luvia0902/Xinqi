@@ -112,11 +112,11 @@
       <section class="page-section compact">
         <div class="container">
           <div class="glass-card cta-banner" data-edit-target="ctaBanner" data-edit-label="底部行動呼籲區塊">
-            <span class="section-kicker">${esc(c.kicker)}</span>
-            <h2 class="section-title">${esc(c.title)}</h2>
-            <p class="section-desc" style="max-width:620px; margin:0 auto 1.8rem;">${esc(c.desc)}</p>
+            <span class="section-kicker" data-edit-field="kicker">${esc(c.kicker)}</span>
+            <h2 class="section-title" data-edit-field="title">${esc(c.title)}</h2>
+            <p class="section-desc" data-edit-field="desc" style="max-width:620px; margin:0 auto 1.8rem;">${esc(c.desc)}</p>
             <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:1rem;">
-              <a class="btn btn-primary" href="booking.html">${esc(c.buttonText)}</a>
+              <a class="btn btn-primary" data-edit-field="buttonText" href="booking.html">${esc(c.buttonText)}</a>
               <a class="btn btn-ghost" href="${esc(data.brand.lineUrl)}" target="_blank" rel="noopener">加入官方 LINE 詢問</a>
             </div>
           </div>
@@ -125,8 +125,12 @@
     `;
   }
 
-  function buildMediaBlock(src, className, caption) {
-    if (!src || !String(src).trim()) return "";
+  function buildMediaBlock(src, className, caption, showPlaceholder) {
+    if (!src || !String(src).trim()) {
+      return showPlaceholder
+        ? `<div class="media-placeholder" data-edit-field="image">＋ 點擊置入圖片</div>`
+        : "";
+    }
     return `
       <div class="${className}" data-edit-field="image">
         <img src="${esc(src)}" alt="${esc(caption || "心錡靈性與道醫養生美學空間")}" loading="lazy" onerror="this.parentElement.style.display='none'" />
@@ -138,7 +142,7 @@
   function buildServiceCard(service, index) {
     return `
       <article class="glass-card service-card" data-service-index="${index}" data-edit-target="services.${index}" data-edit-label="服務卡片：${esc(service.title)}">
-        ${buildMediaBlock(service.image, "card-media", "")}
+        ${buildMediaBlock(service.image, "card-media", "", true)}
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
           <div class="service-icon" data-edit-field="icon">${esc(service.icon)}</div>
           <span class="service-tag" data-edit-field="tag">${esc(service.tag)}</span>
@@ -146,7 +150,7 @@
         <h3 class="card-title" data-edit-field="title">${esc(service.title)}</h3>
         <p class="card-desc" data-edit-field="shortDesc">${esc(service.shortDesc)}</p>
         <div class="card-meta-row">
-          <span>${esc(service.duration)}・${esc(service.price)}</span>
+          <span><span data-edit-field="duration">${esc(service.duration)}</span>・<span data-edit-field="price">${esc(service.price)}</span></span>
           <button class="btn btn-ghost btn-sm js-open-service" type="button" data-service-index="${index}">詳情 ✦</button>
         </div>
       </article>
@@ -159,12 +163,12 @@
       <article class="glass-card" data-edit-target="testimonials.${index}" data-edit-label="客戶見證：${esc(t.name)}">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
           <div class="testimonial-stars" style="margin-bottom:0;">${stars}</div>
-          <span class="service-tag">${esc(t.category)}</span>
+          <span class="service-tag" data-edit-field="category">${esc(t.category)}</span>
         </div>
-        <p class="testimonial-quote">「${esc(t.quote)}」</p>
+        <p class="testimonial-quote" data-edit-field="quote">${esc(t.quote)}</p>
         <div class="testimonial-author">
-          <span class="author-name">${esc(t.name)}</span>
-          <span class="author-service">${esc(t.service)}</span>
+          <span class="author-name" data-edit-field="name">${esc(t.name)}</span>
+          <span class="author-service" data-edit-field="service">${esc(t.service)}</span>
         </div>
       </article>
     `;
@@ -173,15 +177,15 @@
   function buildArticleCard(a, index) {
     return `
       <article class="glass-card article-card js-article-card" data-article-index="${index}" data-edit-target="articles.${index}" data-edit-label="專欄文章：${esc(a.title)}">
-        ${buildMediaBlock(a.image, "card-media", "")}
+        ${buildMediaBlock(a.image, "card-media", "", true)}
         <div class="article-meta">
-          <span class="service-tag">${esc(a.category)}</span>
-          <span>${esc(a.date)} · ${esc(a.readTime)}</span>
+          <span class="service-tag" data-edit-field="category">${esc(a.category)}</span>
+          <span><span data-edit-field="date">${esc(a.date)}</span> · <span data-edit-field="readTime">${esc(a.readTime)}</span></span>
         </div>
         <h3 class="card-title" data-edit-field="title">${esc(a.title)}</h3>
         <p class="card-desc" data-edit-field="excerpt">${esc(a.excerpt)}</p>
         <div class="card-meta-row">
-          <span>神聖傳訊專欄</span>
+          <span>道韻與靈性專欄</span>
           <button class="btn btn-ghost btn-sm js-open-article" type="button" data-article-index="${index}">閱讀完整傳訊 →</button>
         </div>
       </article>
@@ -196,12 +200,12 @@
         <section class="hero-section">
           <div class="hero-aura"></div>
           <div class="container" data-edit-target="homeHero" data-edit-label="首頁主視覺 Hero">
-            <span class="section-kicker">${esc(h.kicker)}</span>
-            <h1 class="hero-title">${esc(h.title)}</h1>
-            <p class="hero-subtitle">${esc(h.subtitle)}</p>
+            <span class="section-kicker" data-edit-field="kicker">${esc(h.kicker)}</span>
+            <h1 class="hero-title" data-edit-field="title">${esc(h.title)}</h1>
+            <p class="hero-subtitle" data-edit-field="subtitle">${esc(h.subtitle)}</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="booking.html">${esc(h.primaryCta)}</a>
-              <a class="btn btn-ghost" href="services.html">${esc(h.secondaryCta)}</a>
+              <a class="btn btn-primary" data-edit-field="primaryCta" href="booking.html">${esc(h.primaryCta)}</a>
+              <a class="btn btn-ghost" data-edit-field="secondaryCta" href="services.html">${esc(h.secondaryCta)}</a>
             </div>
             <div class="hero-stats">
               ${(h.stats || [])
@@ -215,7 +219,7 @@
                 )
                 .join("")}
             </div>
-            ${buildMediaBlock(h.image, "hero-media-frame", h.imageCaption)}
+            ${buildMediaBlock(h.image, "hero-media-frame", h.imageCaption, true)}
           </div>
         </section>
       `;
@@ -488,12 +492,12 @@
                     <article class="glass-card pricing-card${featuredClass}" data-edit-target="pricingPlans.${index}" data-edit-label="價目方案：${esc(plan.name)}">
                       ${badgeHtml}
                       <div>
-                        <h3 class="card-title" style="margin-bottom:0.4rem;">${esc(plan.name)}</h3>
-                        <p class="card-desc">${esc(plan.desc)}</p>
+                        <h3 class="card-title" data-edit-field="name" style="margin-bottom:0.4rem;">${esc(plan.name)}</h3>
+                        <p class="card-desc" data-edit-field="desc">${esc(plan.desc)}</p>
                       </div>
                       <div>
-                        <div class="price-amount">${esc(plan.price)}</div>
-                        <div class="price-duration">${esc(plan.duration)}</div>
+                        <div class="price-amount" data-edit-field="price">${esc(plan.price)}</div>
+                        <div class="price-duration" data-edit-field="duration">${esc(plan.duration)}</div>
                       </div>
                       <ul class="feature-list">
                         ${(plan.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}
@@ -993,7 +997,10 @@
   });
 
   global.addEventListener("siteDataUpdated", (e) => {
-    renderPage(e.detail || global.SiteStore.load());
+    const detail = e.detail;
+    if (detail && detail.source === "inline") return;
+    const data = (detail && detail.data) || detail || global.SiteStore.load();
+    renderPage(data);
   });
 
   global.PageRenderer = { renderPage };
