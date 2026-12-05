@@ -232,7 +232,7 @@
     return null;
   }
 
-  function focusFieldInPanel(fieldKey) {
+  function focusFieldInPanel(fieldKey, skipFocus) {
     if (!fieldKey) return;
     const input = document.querySelector(`#le-body [data-field-key="${CSS.escape(fieldKey)}"]`);
     if (!input) return;
@@ -242,10 +242,12 @@
       fieldWrap.classList.add("le-field-highlight");
       fieldWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-    input.focus();
+    if (!skipFocus) {
+      input.focus();
+    }
   }
 
-  function selectTarget(path, label, scrollPreview, focusField) {
+  function selectTarget(path, label, scrollPreview, focusField, skipPanelFocus) {
     selectedPath = path;
     selectedLabel = label || path;
     activeTab = "content";
@@ -256,7 +258,7 @@
     renderPanelBody();
     highlightPreviewByPath(path, scrollPreview);
     if (focusField) {
-      requestAnimationFrame(() => focusFieldInPanel(focusField));
+      requestAnimationFrame(() => focusFieldInPanel(focusField, skipPanelFocus));
     }
   }
 
@@ -459,6 +461,12 @@
     });
   }
 
+  const SINGLE_LINE_FIELDS = new Set([
+    "kicker", "title", "tag", "price", "duration", "name", "buttonText",
+    "primaryCta", "secondaryCta", "step", "icon", "healerSymbol",
+    "healerName", "date", "readTime", "category"
+  ]);
+
   function startInlineTextEdit(el, path, fieldKey) {
     if (!el || !path || !fieldKey) return;
     if (el.getAttribute("contenteditable") === "true") return;
@@ -467,26 +475,43 @@
     const obj = global.SiteStore.getByPath(fresh, path);
     if (!obj || typeof obj[fieldKey] !== "string") return;
 
-    el.setAttribute("contenteditable", "true");
-    el.classList.add("le-inline-editing");
-    el.focus();
+    let isComposing = false;
 
-    const onInput = () => {
+    const syncValue = () => {
+      const val = el.textContent;
       const cur = global.SiteStore.load();
       const targetObj = global.SiteStore.getByPath(cur, path);
       if (!targetObj) return;
-      targetObj[fieldKey] = el.textContent;
+      targetObj[fieldKey] = val;
       global.SiteStore.save(cur, { source: "inline" });
 
       const leftInput = document.querySelector(`#le-body [data-field-key="${CSS.escape(fieldKey)}"]`);
-      if (leftInput && leftInput.value !== el.textContent) {
-        leftInput.value = el.textContent;
+      if (leftInput && leftInput.value !== val) {
+        leftInput.value = val;
       }
     };
 
+    const onCompositionStart = () => {
+      isComposing = true;
+    };
+
+    const onCompositionEnd = () => {
+      isComposing = false;
+      syncValue();
+    };
+
+    const onInput = () => {
+      if (isComposing) return;
+      syncValue();
+    };
+
     const onBlur = () => {
+      isComposing = false;
+      syncValue();
       el.removeAttribute("contenteditable");
       el.classList.remove("le-inline-editing");
+      el.removeEventListener("compositionstart", onCompositionStart);
+      el.removeEventListener("compositionend", onCompositionEnd);
       el.removeEventListener("input", onInput);
       el.removeEventListener("blur", onBlur);
       el.removeEventListener("keydown", onKeydown);
@@ -497,12 +522,20 @@
       if (ev.key === "Escape") {
         ev.preventDefault();
         el.blur();
+      } else if (ev.key === "Enter" && !isComposing && SINGLE_LINE_FIELDS.has(fieldKey)) {
+        ev.preventDefault();
+        el.blur();
       }
     };
 
+    el.setAttribute("contenteditable", "true");
+    el.classList.add("le-inline-editing");
+    el.addEventListener("compositionstart", onCompositionStart);
+    el.addEventListener("compositionend", onCompositionEnd);
     el.addEventListener("input", onInput);
     el.addEventListener("blur", onBlur);
     el.addEventListener("keydown", onKeydown);
+    el.focus();
   }
 
   // Right Preview → Left Panel Sync & Inline Editing
@@ -511,6 +544,7 @@
       (e) => {
         if (!isSplitOpen()) return;
         if (e.target.closest("#le-panel") || e.target.closest("#le-fab") || e.target.closest("#le-img-modal")) return;
+        if (e.target.closest('[contenteditable="true"]')) return;
         if (tryLinks && e.target.closest("a, button, input, select, textarea, label")) return;
 
         const target = e.target.closest("[data-edit-target]");
@@ -522,8 +556,12 @@
         const path = target.dataset.editTarget;
         const label = target.dataset.editLabel || path;
         const clickedField = detectClickedField(e.target);
+        const textEl = e.target.closest("[data-edit-field]");
+        const willInlineText = Boolean(
+          textEl && textEl.dataset.editField && textEl.dataset.editField !== "image"
+        );
 
-        selectTarget(path, label, false, clickedField);
+        selectTarget(path, label, false, clickedField, willInlineText);
         const activeBtn = document.querySelector(`.le-node-item[data-node-path="${CSS.escape(path)}"]`);
         if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
@@ -534,8 +572,7 @@
         }
 
         // 2. Direct Inline Text Editing on the Right
-        const textEl = e.target.closest("[data-edit-field]");
-        if (textEl && textEl.dataset.editField && textEl.dataset.editField !== "image") {
+        if (willInlineText) {
           startInlineTextEdit(textEl, path, textEl.dataset.editField);
         }
       },

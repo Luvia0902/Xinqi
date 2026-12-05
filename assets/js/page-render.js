@@ -240,11 +240,11 @@
                   (d, idx) => `
                   <article class="glass-card service-card" data-edit-target="coreDomains.${idx}" data-edit-label="核心領域：${esc(d.title)}">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
-                      <div class="service-icon">${esc(d.icon)}</div>
-                      <span class="service-tag">${esc(d.tag)}</span>
+                      <div class="service-icon" data-edit-field="icon">${esc(d.icon)}</div>
+                      <span class="service-tag" data-edit-field="tag">${esc(d.tag)}</span>
                     </div>
-                    <h3 class="card-title">${esc(d.title)}</h3>
-                    <p class="card-desc">${esc(d.desc)}</p>
+                    <h3 class="card-title" data-edit-field="title">${esc(d.title)}</h3>
+                    <p class="card-desc" data-edit-field="desc">${esc(d.desc)}</p>
                   </article>
                 `
                 )
@@ -290,9 +290,9 @@
                 .map(
                   (v, idx) => `
                   <div class="glass-card" data-edit-target="about.values.${idx}" data-edit-label="核心理念：${esc(v.title)}">
-                    <div class="service-icon" style="margin-bottom:1rem;">${esc(v.icon)}</div>
-                    <h3 class="card-title" style="margin-bottom:0.6rem;">${esc(v.title)}</h3>
-                    <p class="card-desc">${esc(v.desc)}</p>
+                    <div class="service-icon" data-edit-field="icon" style="margin-bottom:1rem;">${esc(v.icon)}</div>
+                    <h3 class="card-title" data-edit-field="title" style="margin-bottom:0.6rem;">${esc(v.title)}</h3>
+                    <p class="card-desc" data-edit-field="desc">${esc(v.desc)}</p>
                   </div>
                 `
                 )
@@ -355,9 +355,9 @@
       return `
         <section class="page-hero">
           <div class="container" data-edit-target="about" data-edit-label="關於我們主標題">
-            <span class="section-kicker">${esc(a.kicker)}</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">${esc(a.title)}</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">${esc(a.subtitle)}</p>
+            <span class="section-kicker" data-edit-field="kicker">${esc(a.kicker)}</span>
+            <h1 class="hero-title" data-edit-field="title" style="font-size:clamp(2rem,4vw,3.1rem);">${esc(a.title)}</h1>
+            <p class="hero-subtitle" data-edit-field="subtitle" style="margin-bottom:0;">${esc(a.subtitle)}</p>
           </div>
         </section>
       `;
@@ -370,20 +370,22 @@
           <div class="container">
             <div class="about-grid">
               <div class="glass-card healer-portrait" data-edit-target="about" data-edit-label="療癒師資訊">
-                <div class="portrait-sigil">${esc(a.healerSymbol || "☽")}</div>
-                <h2 class="card-title" style="font-size:1.5rem; margin-bottom:0.4rem;">${esc(a.healerName)}</h2>
-                <p style="font-size:0.88rem; color:var(--accent-gold-soft); max-width:340px;">${esc(a.healerTitle)}</p>
+                <div class="portrait-sigil" data-edit-field="healerSymbol">${esc(a.healerSymbol || "☽")}</div>
+                <h2 class="card-title" data-edit-field="healerName" style="font-size:1.5rem; margin-bottom:0.4rem;">${esc(a.healerName)}</h2>
+                <p data-edit-field="healerTitle" style="font-size:0.88rem; color:var(--accent-gold-soft); max-width:340px;">${esc(a.healerTitle)}</p>
               </div>
               <div class="glass-card" data-edit-target="about" data-edit-label="療癒師介紹內文">
                 <span class="section-kicker" style="margin-bottom:1rem;">✦ HEALER STORY</span>
-                <p style="color:var(--text-secondary); margin-bottom:1rem;">${esc(a.bio1)}</p>
-                <p style="color:var(--text-secondary);">${esc(a.bio2)}</p>
+                <p data-edit-field="bio1" style="color:var(--text-secondary); margin-bottom:1rem;">${esc(a.bio1)}</p>
+                <p data-edit-field="bio2" style="color:var(--text-secondary);">${esc(a.bio2)}</p>
                 <div class="credential-tags">
                   ${(a.credentials || []).map((c) => `<span class="credential-tag">✦ ${esc(c)}</span>`).join("")}
                 </div>
               </div>
             </div>
-            ${buildMediaBlock(a.image, "about-room-media", a.imageCaption)}
+            <div data-edit-target="about" data-edit-label="靜謐空間配圖">
+              ${buildMediaBlock(a.image, "about-room-media", a.imageCaption, true)}
+            </div>
           </div>
         </section>
       `;
@@ -403,9 +405,9 @@
                 .map(
                   (item, idx) => `
                   <article class="glass-card timeline-item" data-edit-target="about.timeline.${idx}" data-edit-label="修持歷程：${esc(item.title)}">
-                    <div class="timeline-step">${esc(item.step)}</div>
-                    <h3 class="card-title" style="margin-bottom:0.45rem;">${esc(item.title)}</h3>
-                    <p class="card-desc">${esc(item.desc)}</p>
+                    <div class="timeline-step" data-edit-field="step">${esc(item.step)}</div>
+                    <h3 class="card-title" data-edit-field="title" style="margin-bottom:0.45rem;">${esc(item.title)}</h3>
+                    <p class="card-desc" data-edit-field="desc">${esc(item.desc)}</p>
                   </article>
                 `
                 )
@@ -625,11 +627,11 @@
                   (f, idx) => `
                   <div class="faq-item${idx === 0 ? " open" : ""}" data-edit-target="faqs.${idx}" data-edit-label="常見問題 #${idx + 1}">
                     <button class="faq-question js-faq-toggle" type="button">
-                      <span>${esc(f.q)}</span>
+                      <span data-edit-field="q">${esc(f.q)}</span>
                       <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer" style="${idx === 0 ? "max-height:none;" : ""}">
-                      <div class="faq-answer-inner">${esc(f.a)}</div>
+                      <div class="faq-answer-inner" data-edit-field="a">${esc(f.a)}</div>
                     </div>
                   </div>
                 `
@@ -647,9 +649,9 @@
       return `
         <section class="page-hero">
           <div class="container" data-edit-target="booking" data-edit-label="預約頁標題">
-            <span class="section-kicker">${esc(b.kicker)}</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">${esc(b.title)}</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">${esc(b.subtitle)}</p>
+            <span class="section-kicker" data-edit-field="kicker">${esc(b.kicker)}</span>
+            <h1 class="hero-title" data-edit-field="title" style="font-size:clamp(2rem,4vw,3.1rem);">${esc(b.title)}</h1>
+            <p class="hero-subtitle" data-edit-field="subtitle" style="margin-bottom:0;">${esc(b.subtitle)}</p>
           </div>
         </section>
       `;
@@ -725,7 +727,9 @@
                   <a class="btn btn-ghost" href="${esc(data.brand.lineUrl)}" target="_blank" rel="noopener">開啟官方 LINE →</a>
                 </div>
                 <div class="copy-feedback" id="copy-feedback"></div>
-                ${buildMediaBlock(data.booking.image, "booking-room-media", data.booking.imageCaption)}
+                <div data-edit-target="booking" data-edit-label="療癒室配圖">
+                  ${buildMediaBlock(data.booking.image, "booking-room-media", data.booking.imageCaption, true)}
+                </div>
               </div>
             </div>
           </div>
