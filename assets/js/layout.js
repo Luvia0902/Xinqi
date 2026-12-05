@@ -127,7 +127,7 @@
         </div>
         <div class="footer-bottom">
           <span>${escapeHtml(b.copyright)}</span>
-          <span>✦ 支援右下角「視覺編輯」即時修改文案與版面</span>
+          <span>✦ 支援左下角「左窗編輯」雙向連動修改文案與版面</span>
         </div>
       </div>
     `;

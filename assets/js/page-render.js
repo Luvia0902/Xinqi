@@ -15,7 +15,7 @@
   }
 
   function isEditMode() {
-    return document.body.classList.contains("ve-edit-mode");
+    return document.body.classList.contains("le-open");
   }
 
   /* ------------------------------------------------------------------------
@@ -775,7 +775,8 @@
       .filter((sec) => sec.visible !== false)
       .map((sec) => {
         const renderer = SECTION_RENDERERS[sec.id];
-        return renderer ? renderer(data) : "";
+        if (!renderer) return "";
+        return `<div class="page-section-wrap" data-section-id="${esc(sec.id)}">${renderer(data)}</div>`;
       })
       .join("");
 

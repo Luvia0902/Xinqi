@@ -1,0 +1,688 @@
+/* ==========================================================================
+   「左功能操作窗 × 右對應預覽位置」雙向連動編輯器
+   功能：左窗右預覽雙欄、雙向定位高亮、增刪改卡片、區塊排序開關、JSON 匯出匯入
+   ========================================================================== */
+(function (global) {
+  const SESSION_OPEN_KEY = "universe_light_soul_le_open";
+  let isOpen = false;
+  let activeTab = "content"; // content | sections | brand | json
+  let selectedPath = null;
+  let selectedLabel = "";
+
+  const PAGES = [
+    { id: "index", href: "index.html", label: "首頁 (index)" },
+    { id: "about", href: "about.html", label: "關於我們 (about)" },
+    { id: "services", href: "services.html", label: "八大服務 (services)" },
+    { id: "pricing", href: "pricing.html", label: "服務價目 (pricing)" },
+    { id: "testimonials", href: "testimonials.html", label: "客戶見證 (testimonials)" },
+    { id: "articles", href: "articles.html", label: "廟宇傳訊 (articles)" },
+    { id: "faq", href: "faq.html", label: "常見 Q&A (faq)" },
+    { id: "booking", href: "booking.html", label: "預約表單 (booking)" }
+  ];
+
+  const FIELD_SCHEMAS = {
+    homeHero: [
+      { key: "kicker", label: "上方標籤", type: "text" },
+      { key: "title", label: "主標題", type: "textarea" },
+      { key: "subtitle", label: "副標題說明", type: "textarea" },
+      { key: "primaryCta", label: "主按鈕文字", type: "text" },
+      { key: "secondaryCta", label: "次按鈕文字", type: "text" }
+    ],
+    ctaBanner: [
+      { key: "kicker", label: "上方標籤", type: "text" },
+      { key: "title", label: "區塊標題", type: "text" },
+      { key: "desc", label: "說明文字", type: "textarea" },
+      { key: "buttonText", label: "按鈕文字", type: "text" }
+    ],
+    booking: [
+      { key: "kicker", label: "上方標籤", type: "text" },
+      { key: "title", label: "頁面標題", type: "text" },
+      { key: "subtitle", label: "副標題", type: "textarea" },
+      { key: "notice", label: "預約注意事項", type: "textarea" }
+    ],
+    about: [
+      { key: "title", label: "關於我們標題", type: "text" },
+      { key: "subtitle", label: "副標題", type: "textarea" },
+      { key: "healerName", label: "療癒師名稱", type: "text" },
+      { key: "healerTitle", label: "療癒師頭銜", type: "text" },
+      { key: "healerSymbol", label: "象徵符號 / Emoji", type: "text" },
+      { key: "bio1", label: "介紹段落 1", type: "textarea" },
+      { key: "bio2", label: "介紹段落 2", type: "textarea" }
+    ],
+    brand: [
+      { key: "name", label: "品牌中文名稱", type: "text" },
+      { key: "englishName", label: "品牌英文名稱", type: "text" },
+      { key: "symbol", label: "品牌符號", type: "text" },
+      { key: "description", label: "品牌簡介（頁尾）", type: "textarea" },
+      { key: "lineId", label: "官方 LINE ID", type: "text" },
+      { key: "lineUrl", label: "官方 LINE 連結", type: "text" },
+      { key: "instagram", label: "Instagram 帳號", type: "text" },
+      { key: "email", label: "聯絡信箱", type: "text" },
+      { key: "hours", label: "服務時間", type: "text" },
+      { key: "location", label: "空間地點", type: "text" }
+    ],
+    serviceItem: [
+      { key: "icon", label: "圖示 / Emoji", type: "text" },
+      { key: "tag", label: "分類標籤", type: "text" },
+      { key: "title", label: "服務名稱", type: "text" },
+      { key: "shortDesc", label: "卡片摘要", type: "textarea" },
+      { key: "fullDesc", label: "彈窗詳細介紹", type: "textarea" },
+      { key: "duration", label: "療癒時間", type: "text" },
+      { key: "price", label: "能量交換價格", type: "text" },
+      { key: "suitableFor", label: "適合對象", type: "textarea" }
+    ],
+    pricingItem: [
+      { key: "name", label: "方案名稱", type: "text" },
+      { key: "price", label: "價格顯示", type: "text" },
+      { key: "duration", label: "時長與形式", type: "text" },
+      { key: "badge", label: "推薦徽章（可留空）", type: "text" },
+      { key: "desc", label: "方案簡介", type: "textarea" },
+      { key: "features", label: "包含項目（每行一項）", type: "lines" }
+    ],
+    testimonialItem: [
+      { key: "name", label: "個案稱呼", type: "text" },
+      { key: "service", label: "體驗項目", type: "text" },
+      { key: "category", label: "分類標籤", type: "text" },
+      { key: "rating", label: "星級 (1-5)", type: "number" },
+      { key: "quote", label: "見證內容", type: "textarea" }
+    ],
+    articleItem: [
+      { key: "category", label: "專欄分類", type: "text" },
+      { key: "date", label: "發佈日期", type: "text" },
+      { key: "readTime", label: "閱讀時間", type: "text" },
+      { key: "title", label: "文章標題", type: "text" },
+      { key: "excerpt", label: "列表摘要", type: "textarea" },
+      { key: "content", label: "完整內文（每行一段）", type: "lines" }
+    ],
+    faqItem: [
+      { key: "q", label: "問題標題", type: "text" },
+      { key: "a", label: "解答內容", type: "textarea" }
+    ],
+    valueItem: [
+      { key: "icon", label: "圖示符號", type: "text" },
+      { key: "title", label: "理念標題", type: "text" },
+      { key: "desc", label: "理念說明", type: "textarea" }
+    ]
+  };
+
+  function esc(str) {
+    return global.SiteUtils ? global.SiteUtils.escapeHtml(str) : String(str == null ? "" : str);
+  }
+
+  function showToast(msg) {
+    let toast = document.getElementById("le-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "le-toast";
+      toast.className = "le-toast";
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove("show"), 2500);
+  }
+
+  function getSchemaForPath(path) {
+    if (!path) return null;
+    if (FIELD_SCHEMAS[path]) return FIELD_SCHEMAS[path];
+    if (path.startsWith("services.")) return FIELD_SCHEMAS.serviceItem;
+    if (path.startsWith("pricingPlans.")) return FIELD_SCHEMAS.pricingItem;
+    if (path.startsWith("testimonials.")) return FIELD_SCHEMAS.testimonialItem;
+    if (path.startsWith("articles.")) return FIELD_SCHEMAS.articleItem;
+    if (path.startsWith("faqs.")) return FIELD_SCHEMAS.faqItem;
+    if (path.startsWith("about.values.")) return FIELD_SCHEMAS.valueItem;
+    return null;
+  }
+
+  function getCollectionInfo(path) {
+    if (!path) return null;
+    const match = path.match(/^(services|pricingPlans|testimonials|articles|faqs)\.(\d+)$/);
+    if (!match) return null;
+    return { collection: match[1], index: Number(match[2]) };
+  }
+
+  /* ------------------------------------------------------------------------
+     Bidirectional Sync Helpers (左窗 ↔ 右預覽)
+     ------------------------------------------------------------------------ */
+  function collectPageEditableNodes() {
+    const seen = new Set();
+    const list = [];
+    document.querySelectorAll("[data-edit-target]").forEach((el) => {
+      const path = el.dataset.editTarget;
+      if (!path || seen.has(path)) return;
+      seen.add(path);
+      list.push({
+        path,
+        label: el.dataset.editLabel || path
+      });
+    });
+    return list;
+  }
+
+  function clearHoverSync() {
+    document.querySelectorAll(".le-hover-sync").forEach((el) => el.classList.remove("le-hover-sync"));
+  }
+
+  function highlightPreviewByPath(path, shouldScroll) {
+    document.querySelectorAll(".le-selected").forEach((el) => el.classList.remove("le-selected"));
+    if (!path) return;
+    const targets = document.querySelectorAll(`[data-edit-target="${CSS.escape(path)}"]`);
+    if (!targets.length) return;
+    targets.forEach((el) => {
+      el.classList.add("le-selected");
+      el.classList.remove("le-pulse");
+      void el.offsetWidth;
+      el.classList.add("le-pulse");
+    });
+    if (shouldScroll) {
+      targets[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function scrollPreviewToSection(sectionId) {
+    const wrap = document.querySelector(`[data-section-id="${CSS.escape(sectionId)}"]`);
+    if (!wrap) return;
+    wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    const firstTarget = wrap.querySelector("[data-edit-target]");
+    if (firstTarget) {
+      firstTarget.classList.remove("le-pulse");
+      void firstTarget.offsetWidth;
+      firstTarget.classList.add("le-pulse");
+    }
+  }
+
+  function selectTarget(path, label, scrollPreview) {
+    selectedPath = path;
+    selectedLabel = label || path;
+    activeTab = "content";
+    const panel = document.getElementById("le-panel");
+    if (panel) {
+      panel.querySelectorAll(".le-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === "content"));
+    }
+    renderPanelBody();
+    highlightPreviewByPath(path, scrollPreview);
+  }
+
+  /* ------------------------------------------------------------------------
+     Create Left Editor Panel UI
+     ------------------------------------------------------------------------ */
+  function createUI() {
+    if (document.getElementById("le-panel")) return;
+
+    const fab = document.createElement("button");
+    fab.id = "le-fab";
+    fab.className = "le-fab";
+    fab.type = "button";
+    fab.innerHTML = "✎ 開啟左窗編輯";
+    document.body.appendChild(fab);
+
+    const currentPage = global.SiteUtils ? global.SiteUtils.getCurrentPage() : "index";
+
+    const panel = document.createElement("aside");
+    panel.id = "le-panel";
+    panel.className = "le-panel";
+    panel.innerHTML = `
+      <div class="le-header">
+        <div class="le-title">✦ 左窗操作 × 右預覽連動</div>
+        <button class="le-mini-btn" id="le-close-btn" type="button">收合預覽</button>
+      </div>
+      <div class="le-page-bar">
+        <span>目前編輯分頁：</span>
+        <select class="le-page-select" id="le-page-select" aria-label="切換分頁">
+          ${PAGES.map(
+            (p) => `<option value="${p.href}"${p.id === currentPage ? " selected" : ""}>${esc(p.label)}</option>`
+          ).join("")}
+        </select>
+      </div>
+      <div class="le-tabs">
+        <button class="le-tab active" data-tab="content" type="button">內容編輯</button>
+        <button class="le-tab" data-tab="sections" type="button">區塊排序</button>
+        <button class="le-tab" data-tab="brand" type="button">品牌外觀</button>
+        <button class="le-tab" data-tab="json" type="button">匯入匯出</button>
+      </div>
+      <div class="le-body" id="le-body"></div>
+      <div class="le-footer">
+        <button class="le-mini-btn" id="le-reset-btn" type="button">↺ 還原預設</button>
+        <span style="font-size:0.74rem; color:var(--text-muted); margin-left:auto;">變更即時同步至右側預覽</span>
+      </div>
+    `;
+    document.body.appendChild(panel);
+
+    fab.addEventListener("click", () => setOpen(true));
+    document.getElementById("le-close-btn").addEventListener("click", () => setOpen(false));
+
+    document.getElementById("le-page-select").addEventListener("change", (e) => {
+      sessionStorage.setItem(SESSION_OPEN_KEY, "1");
+      location.href = e.target.value;
+    });
+
+    panel.querySelectorAll(".le-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        panel.querySelectorAll(".le-tab").forEach((t) => t.classList.toggle("active", t === btn));
+        renderPanelBody();
+      });
+    });
+
+    document.getElementById("le-reset-btn").addEventListener("click", () => {
+      if (confirm("確定要清除所有自訂修改並還原為出廠預設文案嗎？")) {
+        global.SiteStore.reset();
+        selectedPath = null;
+        renderPanelBody();
+        showToast("已還原全站預設資料 ✦");
+      }
+    });
+
+    // Right Preview → Left Panel Sync (點擊右側任一區塊或卡片)
+    document.addEventListener(
+      "click",
+      (e) => {
+        if (!isOpen) return;
+        if (e.target.closest("#le-panel") || e.target.closest("#le-fab")) return;
+
+        const target = e.target.closest("[data-edit-target]");
+        if (!target) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        selectTarget(target.dataset.editTarget, target.dataset.editLabel || target.dataset.editTarget, false);
+        const activeBtn = document.querySelector(`.le-node-item[data-node-path="${CSS.escape(target.dataset.editTarget)}"]`);
+        if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      },
+      true
+    );
+  }
+
+  function setOpen(next) {
+    isOpen = next;
+    document.body.classList.toggle("le-open", isOpen);
+    sessionStorage.setItem(SESSION_OPEN_KEY, isOpen ? "1" : "0");
+
+    if (isOpen) {
+      const nodes = collectPageEditableNodes();
+      if (!selectedPath && nodes.length) {
+        selectedPath = nodes[0].path;
+        selectedLabel = nodes[0].label;
+      }
+      renderPanelBody();
+      if (selectedPath) highlightPreviewByPath(selectedPath, false);
+      showToast("已開啟左窗編輯：左右點擊皆可雙向定位連動 ✦");
+    } else {
+      document.querySelectorAll(".le-selected, .le-hover-sync").forEach((el) => {
+        el.classList.remove("le-selected", "le-hover-sync");
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Tab 1: Content Editor (左清單 ↔ 右預覽雙向連動 + 增刪改)
+     ------------------------------------------------------------------------ */
+  function renderContentTab(body, data) {
+    const nodes = collectPageEditableNodes();
+    if (!selectedPath && nodes.length) {
+      selectedPath = nodes[0].path;
+      selectedLabel = nodes[0].label;
+    }
+
+    const nodeListHtml = nodes
+      .map(
+        (n) => `
+        <button class="le-node-item${n.path === selectedPath ? " active" : ""}" type="button" data-node-path="${esc(n.path)}" data-node-label="${esc(n.label)}">
+          <span>${esc(n.label)}</span>
+          <span style="font-size:0.72rem; opacity:0.7;">定位 →</span>
+        </button>
+      `
+      )
+      .join("");
+
+    let formHtml = `<p style="font-size:0.86rem; color:var(--text-muted);">請從上方清單或右側預覽點選任一區塊開始編輯。</p>`;
+    const obj = selectedPath ? global.SiteStore.getByPath(data, selectedPath) : null;
+    const schema = getSchemaForPath(selectedPath);
+
+    if (obj && schema) {
+      const colInfo = getCollectionInfo(selectedPath);
+      const colActions = colInfo
+        ? `
+          <div style="display:flex; gap:0.45rem; margin-top:0.45rem;">
+            <button class="le-mini-btn" id="le-add-item" type="button">＋ 複製新增</button>
+            <button class="le-mini-btn" id="le-del-item" type="button" style="color:#fca5a5;">✕ 刪除此項</button>
+          </div>
+        `
+        : "";
+
+      formHtml = `
+        <div style="padding:0.7rem 0.85rem; border-radius:10px; background:rgba(167,139,250,0.12); border:1px solid rgba(167,139,250,0.35);">
+          <div style="font-size:0.74rem; color:var(--text-muted);">✦ 右側對應預覽正在編輯</div>
+          <div style="font-size:0.94rem; color:#ffffff; font-weight:600; margin-top:0.15rem;">${esc(selectedLabel)}</div>
+          ${colActions}
+        </div>
+        ${schema
+          .map((field) => {
+            const val = obj[field.key];
+            if (field.type === "lines") {
+              const textVal = Array.isArray(val) ? val.join("\n") : String(val || "");
+              return `
+                <div class="le-field">
+                  <label>${esc(field.label)}</label>
+                  <textarea data-field-key="${esc(field.key)}" data-field-type="lines">${esc(textVal)}</textarea>
+                </div>
+              `;
+            }
+            if (field.type === "textarea") {
+              return `
+                <div class="le-field">
+                  <label>${esc(field.label)}</label>
+                  <textarea data-field-key="${esc(field.key)}">${esc(val || "")}</textarea>
+                </div>
+              `;
+            }
+            return `
+              <div class="le-field">
+                <label>${esc(field.label)}</label>
+                <input type="${field.type === "number" ? "number" : "text"}" data-field-key="${esc(field.key)}" value="${esc(val == null ? "" : val)}" />
+              </div>
+            `;
+          })
+          .join("")}
+      `;
+    }
+
+    body.innerHTML = `
+      <div>
+        <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:0.45rem;">本頁可編輯區塊（懸停預覽高亮，點擊自動捲動定位）：</div>
+        <div class="le-node-list">${nodeListHtml}</div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:0.9rem; display:flex; flex-direction:column; gap:0.85rem;">
+        ${formHtml}
+      </div>
+    `;
+
+    // Left list hover & click → Right preview sync
+    body.querySelectorAll(".le-node-item").forEach((btn) => {
+      const path = btn.dataset.nodePath;
+      const label = btn.dataset.nodeLabel;
+      btn.addEventListener("mouseenter", () => {
+        clearHoverSync();
+        document.querySelectorAll(`[data-edit-target="${CSS.escape(path)}"]`).forEach((el) => {
+          el.classList.add("le-hover-sync");
+        });
+      });
+      btn.addEventListener("mouseleave", clearHoverSync);
+      btn.addEventListener("click", () => {
+        selectTarget(path, label, true);
+      });
+    });
+
+    // Live input sync
+    body.querySelectorAll("[data-field-key]").forEach((input) => {
+      input.addEventListener("focus", () => {
+        if (selectedPath) highlightPreviewByPath(selectedPath, false);
+      });
+      input.addEventListener("input", () => {
+        const fresh = global.SiteStore.load();
+        const targetObj = global.SiteStore.getByPath(fresh, selectedPath);
+        if (!targetObj) return;
+        const key = input.dataset.fieldKey;
+        if (input.dataset.fieldType === "lines") {
+          targetObj[key] = input.value.split("\n").map((s) => s.trim()).filter(Boolean);
+        } else if (input.type === "number") {
+          targetObj[key] = Number(input.value) || 5;
+        } else {
+          targetObj[key] = input.value;
+        }
+        global.SiteStore.save(fresh);
+        requestAnimationFrame(() => highlightPreviewByPath(selectedPath, false));
+      });
+    });
+
+    // Collection Add / Delete
+    const colInfo = getCollectionInfo(selectedPath);
+    if (colInfo) {
+      const addBtn = document.getElementById("le-add-item");
+      const delBtn = document.getElementById("le-del-item");
+      if (addBtn) {
+        addBtn.addEventListener("click", () => {
+          const fresh = global.SiteStore.load();
+          const list = fresh[colInfo.collection];
+          if (!Array.isArray(list)) return;
+          const copy = JSON.parse(JSON.stringify(list[colInfo.index]));
+          copy.id = `${colInfo.collection}_${Date.now()}`;
+          if (copy.title) copy.title += "（新項目）";
+          if (copy.name) copy.name += "（新項目）";
+          list.splice(colInfo.index + 1, 0, copy);
+          global.SiteStore.save(fresh);
+          const nextPath = `${colInfo.collection}.${colInfo.index + 1}`;
+          selectTarget(nextPath, copy.title || copy.name || nextPath, true);
+          showToast("已新增一筆卡片並定位至右側預覽 ✦");
+        });
+      }
+      if (delBtn) {
+        delBtn.addEventListener("click", () => {
+          const fresh = global.SiteStore.load();
+          const list = fresh[colInfo.collection];
+          if (!Array.isArray(list) || list.length <= 1) {
+            showToast("至少需保留一筆項目");
+            return;
+          }
+          if (!confirm("確定要刪除此卡片嗎？")) return;
+          list.splice(colInfo.index, 1);
+          global.SiteStore.save(fresh);
+          selectedPath = null;
+          renderPanelBody();
+          showToast("已刪除卡片");
+        });
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Tab 2: Section Reorder & Visibility
+     ------------------------------------------------------------------------ */
+  function renderSectionsTab(body, data) {
+    const page = global.SiteUtils ? global.SiteUtils.getCurrentPage() : "index";
+    const sections = (data.pageSections && data.pageSections[page]) || [];
+
+    body.innerHTML = `
+      <div style="font-size:0.82rem; color:var(--text-secondary);">
+        點擊區塊名稱可自動捲動至右側對應位置；使用箭頭調整上下順序或隱藏顯示：
+      </div>
+      ${sections
+        .map(
+          (sec, idx) => `
+          <div class="le-section-row" data-jump-sec="${esc(sec.id)}">
+            <span style="${sec.visible === false ? "opacity:0.45; text-decoration:line-through;" : ""}">${esc(sec.label)}</span>
+            <div class="le-section-actions">
+              <button class="le-mini-btn js-sec-up" data-idx="${idx}" type="button" title="上移">↑</button>
+              <button class="le-mini-btn js-sec-down" data-idx="${idx}" type="button" title="下移">↓</button>
+              <button class="le-mini-btn js-sec-toggle" data-idx="${idx}" type="button">${sec.visible === false ? "顯示" : "隱藏"}</button>
+            </div>
+          </div>
+        `
+        )
+        .join("")}
+    `;
+
+    body.querySelectorAll(".le-section-row").forEach((row) => {
+      row.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        scrollPreviewToSection(row.dataset.jumpSec);
+      });
+    });
+
+    body.querySelectorAll(".js-sec-up").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.idx);
+        if (idx <= 0) return;
+        const fresh = global.SiteStore.load();
+        const arr = fresh.pageSections[page];
+        [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+        global.SiteStore.save(fresh);
+        renderPanelBody();
+        scrollPreviewToSection(arr[idx - 1].id);
+      });
+    });
+
+    body.querySelectorAll(".js-sec-down").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.idx);
+        const fresh = global.SiteStore.load();
+        const arr = fresh.pageSections[page];
+        if (idx >= arr.length - 1) return;
+        [arr[idx], arr[idx + 1]] = [arr[idx + 1], arr[idx]];
+        global.SiteStore.save(fresh);
+        renderPanelBody();
+        scrollPreviewToSection(arr[idx + 1].id);
+      });
+    });
+
+    body.querySelectorAll(".js-sec-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.idx);
+        const fresh = global.SiteStore.load();
+        const item = fresh.pageSections[page][idx];
+        item.visible = item.visible === false;
+        global.SiteStore.save(fresh);
+        renderPanelBody();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Tab 3: Brand & Theme
+     ------------------------------------------------------------------------ */
+  function renderBrandTab(body, data) {
+    const b = data.brand;
+    const t = data.theme;
+    body.innerHTML = `
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.55rem;">
+        <div class="le-field">
+          <label>深空背景</label>
+          <input type="color" id="le-color-bg" value="${esc(t.bgDeep || "#070614")}" style="height:36px; padding:2px;" />
+        </div>
+        <div class="le-field">
+          <label>聖金主色</label>
+          <input type="color" id="le-color-gold" value="${esc(t.accentGold || "#ebc886")}" style="height:36px; padding:2px;" />
+        </div>
+        <div class="le-field">
+          <label>星紫輔色</label>
+          <input type="color" id="le-color-violet" value="${esc(t.accentViolet || "#a78bfa")}" style="height:36px; padding:2px;" />
+        </div>
+      </div>
+      ${FIELD_SCHEMAS.brand
+        .map(
+          (f) => `
+          <div class="le-field">
+            <label>${esc(f.label)}</label>
+            ${
+              f.type === "textarea"
+                ? `<textarea data-brand-key="${esc(f.key)}">${esc(b[f.key] || "")}</textarea>`
+                : `<input type="text" data-brand-key="${esc(f.key)}" value="${esc(b[f.key] || "")}" />`
+            }
+          </div>
+        `
+        )
+        .join("")}
+    `;
+
+    const bindColor = (id, key) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", () => {
+        const fresh = global.SiteStore.load();
+        fresh.theme[key] = el.value;
+        global.SiteStore.save(fresh);
+      });
+    };
+    bindColor("le-color-bg", "bgDeep");
+    bindColor("le-color-gold", "accentGold");
+    bindColor("le-color-violet", "accentViolet");
+
+    body.querySelectorAll("[data-brand-key]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const fresh = global.SiteStore.load();
+        fresh.brand[el.dataset.brandKey] = el.value;
+        global.SiteStore.save(fresh);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Tab 4: JSON Export / Import
+     ------------------------------------------------------------------------ */
+  function renderJsonTab(body, data) {
+    const jsonText = JSON.stringify(data, null, 2);
+    body.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <button class="btn btn-primary btn-sm" id="le-export-json" type="button">⬇ 下載 JSON 設定檔</button>
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+          ⬆ 匯入 JSON 檔案
+          <input id="le-import-file" type="file" accept="application/json,.json" style="display:none;" />
+        </label>
+      </div>
+      <div class="le-field">
+        <label>即時設定 JSON（可直接貼上後套用）</label>
+        <textarea id="le-json-textarea" style="min-height:260px; font-family:monospace; font-size:0.78rem;">${esc(jsonText)}</textarea>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="le-apply-json" type="button">✓ 套用上方 JSON 內容</button>
+    `;
+
+    document.getElementById("le-export-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(global.SiteStore.load(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "universe-light-soul-config.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("已匯出全站 JSON 設定檔 ✦");
+    });
+
+    document.getElementById("le-import-file").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          global.SiteStore.save(parsed);
+          renderPanelBody();
+          showToast("已成功匯入 JSON 設定 ✦");
+        } catch {
+          showToast("JSON 格式錯誤，請確認檔案內容");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("le-apply-json").addEventListener("click", () => {
+      const raw = document.getElementById("le-json-textarea").value;
+      try {
+        const parsed = JSON.parse(raw);
+        global.SiteStore.save(parsed);
+        showToast("已套用自訂 JSON 設定 ✦");
+      } catch {
+        showToast("JSON 語法有誤，請檢查括號與引號");
+      }
+    });
+  }
+
+  function renderPanelBody() {
+    const body = document.getElementById("le-body");
+    if (!body) return;
+    const data = global.SiteStore.load();
+
+    if (activeTab === "content") renderContentTab(body, data);
+    else if (activeTab === "sections") renderSectionsTab(body, data);
+    else if (activeTab === "brand") renderBrandTab(body, data);
+    else if (activeTab === "json") renderJsonTab(body, data);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    createUI();
+    if (sessionStorage.getItem(SESSION_OPEN_KEY) === "1") {
+      setOpen(true);
+    }
+  });
+})(window);
