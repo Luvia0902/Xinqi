@@ -47,10 +47,11 @@
     const currentPage = getCurrentPage();
     const b = data.brand;
 
-    const navLinksHtml = NAV_ITEMS.map((item) => {
+    const navItems = (data.navigation && data.navigation.items) || NAV_ITEMS;
+    const navLinksHtml = navItems.map((item) => {
       const activeClass = item.page === currentPage ? " active" : "";
       const ctaClass = item.isCta ? " nav-cta" : "";
-      return `<a class="nav-link${activeClass}${ctaClass}" href="${item.href}">${escapeHtml(item.label)}</a>`;
+      return `<a class="nav-link${activeClass}${ctaClass}" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`;
     }).join("");
 
     headerEl.className = "site-header";
@@ -85,6 +86,20 @@
     if (!footerEl) return;
     const b = data.brand;
 
+    const nav = data.navigation || {};
+    const col1Links = nav.footerCol1Links || [
+      { label: "首頁", href: "index.html" },
+      { label: "關於與理念", href: "about.html" },
+      { label: "療癒服務", href: "services.html" },
+      { label: "價目與課程", href: "pricing.html" }
+    ];
+    const col2Links = nav.footerCol2Links || [
+      { label: "療癒反饋", href: "testimonials.html" },
+      { label: "道韻與靈性專欄", href: "articles.html" },
+      { label: "常見 Q&A", href: "faq.html" },
+      { label: "預約諮詢", href: "booking.html" }
+    ];
+
     footerEl.className = "site-footer";
     footerEl.innerHTML = `
       <div class="container">
@@ -99,22 +114,16 @@
             </div>
             <p style="font-size:0.9rem; color: var(--text-secondary);">${escapeHtml(b.description)}</p>
           </div>
-          <div>
-            <h4 class="footer-heading">空間導覽</h4>
+          <div data-edit-target="navigation" data-edit-label="導覽與頁尾連結設定">
+            <h4 class="footer-heading" data-edit-field="footerCol1Title">${escapeHtml(nav.footerCol1Title || "空間導覽")}</h4>
             <ul class="footer-links">
-              <li><a href="index.html">首頁</a></li>
-              <li><a href="about.html">關於與理念</a></li>
-              <li><a href="services.html">療癒服務</a></li>
-              <li><a href="pricing.html">價目與課程</a></li>
+              ${col1Links.map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a></li>`).join("")}
             </ul>
           </div>
-          <div>
-            <h4 class="footer-heading">道韻資源</h4>
+          <div data-edit-target="navigation" data-edit-label="導覽與頁尾連結設定">
+            <h4 class="footer-heading" data-edit-field="footerCol2Title">${escapeHtml(nav.footerCol2Title || "道韻資源")}</h4>
             <ul class="footer-links">
-              <li><a href="testimonials.html">療癒反饋</a></li>
-              <li><a href="articles.html">道韻與靈性專欄</a></li>
-              <li><a href="faq.html">常見 Q&A</a></li>
-              <li><a href="booking.html">預約諮詢</a></li>
+              ${col2Links.map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a></li>`).join("")}
             </ul>
           </div>
           <div data-edit-target="brand" data-edit-label="聯絡資訊">
@@ -129,7 +138,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span>${escapeHtml(b.copyright)}</span>
+          <span data-edit-target="brand" data-edit-label="版權文字" data-edit-field="copyright">${escapeHtml(b.copyright)}</span>
           <span>✦ 支援左下角「左窗編輯」分割視窗雙向連動修改文案與版面</span>
         </div>
       </div>

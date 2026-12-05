@@ -26,8 +26,30 @@
       { key: "subtitle", label: "副標題說明", type: "textarea" },
       { key: "primaryCta", label: "主按鈕文字", type: "text" },
       { key: "secondaryCta", label: "次按鈕文字", type: "text" },
+      { key: "stat1Value", label: "統計數字 1", type: "text" },
+      { key: "stat1Label", label: "統計說明 1", type: "text" },
+      { key: "stat2Value", label: "統計數字 2", type: "text" },
+      { key: "stat2Label", label: "統計說明 2", type: "text" },
+      { key: "stat3Value", label: "統計數字 3", type: "text" },
+      { key: "stat3Label", label: "統計說明 3", type: "text" },
       { key: "image", label: "主視覺配圖 (image)", type: "image" },
       { key: "imageCaption", label: "配圖說明文字", type: "text" }
+    ],
+    sectionHeader: [
+      { key: "kicker", label: "英文小標", type: "text" },
+      { key: "title", label: "區塊標題", type: "text" },
+      { key: "desc", label: "區塊說明", type: "textarea" },
+      { key: "ctaText", label: "「查看更多」按鈕文字（可留空）", type: "text" }
+    ],
+    aboutSectionHeader: [
+      { key: "kicker", label: "英文小標", type: "text" },
+      { key: "title", label: "區塊標題", type: "text" },
+      { key: "desc", label: "區塊說明", type: "textarea" }
+    ],
+    pageHeader: [
+      { key: "kicker", label: "頁首英文小標", type: "text" },
+      { key: "title", label: "頁首主標", type: "text" },
+      { key: "subtitle", label: "頁首簡介說明", type: "textarea" }
     ],
     ctaBanner: [
       { key: "kicker", label: "上方標籤", type: "text" },
@@ -36,14 +58,31 @@
       { key: "buttonText", label: "按鈕文字", type: "text" }
     ],
     booking: [
-      { key: "kicker", label: "上方標籤", type: "text" },
-      { key: "title", label: "頁面標題", type: "text" },
-      { key: "subtitle", label: "副標題", type: "textarea" },
+      { key: "kicker", label: "頁首英文小標", type: "text" },
+      { key: "title", label: "頁首標題", type: "text" },
+      { key: "subtitle", label: "頁首副標題", type: "textarea" },
+      { key: "formTitle", label: "表單區塊標題", type: "text" },
+      { key: "labelName", label: "稱呼欄位名稱", type: "text" },
+      { key: "placeholderName", label: "稱呼輸入提示 (placeholder)", type: "text" },
+      { key: "labelContact", label: "聯絡方式欄位名稱", type: "text" },
+      { key: "placeholderContact", label: "聯絡方式輸入提示", type: "text" },
+      { key: "labelService", label: "預約項目欄位名稱", type: "text" },
+      { key: "labelMode", label: "進行方式欄位名稱", type: "text" },
+      { key: "modeOptions", label: "進行方式選項（每行一項）", type: "lines" },
+      { key: "labelTime", label: "希望時段欄位名稱", type: "text" },
+      { key: "placeholderTime", label: "希望時段輸入提示", type: "text" },
+      { key: "labelTopic", label: "課題備註欄位名稱", type: "text" },
+      { key: "placeholderTopic", label: "課題備註輸入提示", type: "textarea" },
+      { key: "notice", label: "預約注意事項", type: "textarea" },
+      { key: "previewTitle", label: "LINE 預覽區塊標題", type: "text" },
+      { key: "previewDesc", label: "LINE 預覽說明文字", type: "textarea" },
+      { key: "copyBtnText", label: "複製預約訊息按鈕文字", type: "text" },
+      { key: "lineBtnText", label: "開啟 LINE 按鈕文字", type: "text" },
       { key: "image", label: "療癒室配圖 (image)", type: "image" },
-      { key: "imageCaption", label: "配圖說明文字", type: "text" },
-      { key: "notice", label: "預約注意事項", type: "textarea" }
+      { key: "imageCaption", label: "配圖說明文字", type: "text" }
     ],
     about: [
+      { key: "kicker", label: "頁首英文小標", type: "text" },
       { key: "title", label: "關於我們標題", type: "text" },
       { key: "subtitle", label: "副標題", type: "textarea" },
       { key: "healerName", label: "療癒師名稱", type: "text" },
@@ -64,7 +103,12 @@
       { key: "instagram", label: "Instagram 帳號", type: "text" },
       { key: "email", label: "聯絡信箱", type: "text" },
       { key: "hours", label: "服務時間", type: "text" },
-      { key: "location", label: "空間地點", type: "text" }
+      { key: "location", label: "空間地點", type: "text" },
+      { key: "copyright", label: "頁尾版權文字", type: "text" }
+    ],
+    navigation: [
+      { key: "footerCol1Title", label: "頁尾第 1 欄標題", type: "text" },
+      { key: "footerCol2Title", label: "頁尾第 2 欄標題", type: "text" }
     ],
     serviceItem: [
       { key: "icon", label: "圖示 / Emoji", type: "text" },
@@ -149,6 +193,9 @@
   function getSchemaForPath(path) {
     if (!path) return null;
     if (FIELD_SCHEMAS[path]) return FIELD_SCHEMAS[path];
+    if (path.startsWith("homeSections.")) return FIELD_SCHEMAS.sectionHeader;
+    if (path.startsWith("aboutSections.")) return FIELD_SCHEMAS.aboutSectionHeader;
+    if (path.startsWith("pageHeaders.")) return FIELD_SCHEMAS.pageHeader;
     if (path.startsWith("services.")) return FIELD_SCHEMAS.serviceItem;
     if (path.startsWith("pricingPlans.")) return FIELD_SCHEMAS.pricingItem;
     if (path.startsWith("testimonials.")) return FIELD_SCHEMAS.testimonialItem;
@@ -463,8 +510,12 @@
 
   const SINGLE_LINE_FIELDS = new Set([
     "kicker", "title", "tag", "price", "duration", "name", "buttonText",
-    "primaryCta", "secondaryCta", "step", "icon", "healerSymbol",
-    "healerName", "date", "readTime", "category"
+    "primaryCta", "secondaryCta", "ctaText", "step", "icon", "healerSymbol",
+    "healerName", "date", "readTime", "category", "stat1Value", "stat1Label",
+    "stat2Value", "stat2Label", "stat3Value", "stat3Label", "formTitle",
+    "previewTitle", "labelName", "labelContact", "labelService", "labelMode",
+    "labelTime", "labelTopic", "copyBtnText", "lineBtnText", "copyright",
+    "footerCol1Title", "footerCol2Title"
   ]);
 
   function startInlineTextEdit(el, path, fieldKey) {
@@ -953,6 +1004,29 @@
         `
         )
         .join("")}
+      <div style="border-top:1px solid var(--border-soft); padding-top:0.85rem; margin-top:0.25rem; display:flex; flex-direction:column; gap:0.7rem;">
+        <div style="font-size:0.84rem; font-weight:700; color:var(--text-primary);">✦ 頂部導覽與頁尾連結</div>
+        <div class="le-field">
+          <label>頂部導覽項目（每行：名稱 | 連結）</label>
+          <textarea id="le-nav-items" style="min-height:110px;">${esc(((data.navigation && data.navigation.items) || []).map((i) => `${i.label} | ${i.href}`).join("\n"))}</textarea>
+        </div>
+        <div class="le-field">
+          <label>頁尾第 1 欄標題</label>
+          <input type="text" data-nav-key="footerCol1Title" value="${esc((data.navigation && data.navigation.footerCol1Title) || "空間導覽")}" />
+        </div>
+        <div class="le-field">
+          <label>頁尾第 1 欄連結（每行：名稱 | 連結）</label>
+          <textarea id="le-footer-col1" style="min-height:86px;">${esc(((data.navigation && data.navigation.footerCol1Links) || []).map((i) => `${i.label} | ${i.href}`).join("\n"))}</textarea>
+        </div>
+        <div class="le-field">
+          <label>頁尾第 2 欄標題</label>
+          <input type="text" data-nav-key="footerCol2Title" value="${esc((data.navigation && data.navigation.footerCol2Title) || "道韻資源")}" />
+        </div>
+        <div class="le-field">
+          <label>頁尾第 2 欄連結（每行：名稱 | 連結）</label>
+          <textarea id="le-footer-col2" style="min-height:86px;">${esc(((data.navigation && data.navigation.footerCol2Links) || []).map((i) => `${i.label} | ${i.href}`).join("\n"))}</textarea>
+        </div>
+      </div>
     `;
 
     const bindColor = (id, key) => {
@@ -975,6 +1049,63 @@
         global.SiteStore.save(fresh);
       });
     });
+
+    body.querySelectorAll("[data-nav-key]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const fresh = global.SiteStore.load();
+        if (!fresh.navigation) fresh.navigation = {};
+        fresh.navigation[el.dataset.navKey] = el.value;
+        global.SiteStore.save(fresh);
+      });
+    });
+
+    const parseNavLines = (raw, existing) =>
+      raw
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line, idx) => {
+          const [labelPart, hrefPart] = line.split("|").map((s) => s.trim());
+          const prev = (existing && existing[idx]) || {};
+          const href = hrefPart || prev.href || "index.html";
+          const page = prev.page || href.replace(".html", "") || "index";
+          return {
+            page,
+            href,
+            label: labelPart || prev.label || "連結",
+            isCta: Boolean(prev.isCta)
+          };
+        });
+
+    const navItemsEl = document.getElementById("le-nav-items");
+    if (navItemsEl) {
+      navItemsEl.addEventListener("input", () => {
+        const fresh = global.SiteStore.load();
+        if (!fresh.navigation) fresh.navigation = {};
+        fresh.navigation.items = parseNavLines(navItemsEl.value, fresh.navigation.items);
+        global.SiteStore.save(fresh);
+      });
+    }
+
+    const col1El = document.getElementById("le-footer-col1");
+    if (col1El) {
+      col1El.addEventListener("input", () => {
+        const fresh = global.SiteStore.load();
+        if (!fresh.navigation) fresh.navigation = {};
+        fresh.navigation.footerCol1Links = parseNavLines(col1El.value, fresh.navigation.footerCol1Links);
+        global.SiteStore.save(fresh);
+      });
+    }
+
+    const col2El = document.getElementById("le-footer-col2");
+    if (col2El) {
+      col2El.addEventListener("input", () => {
+        const fresh = global.SiteStore.load();
+        if (!fresh.navigation) fresh.navigation = {};
+        fresh.navigation.footerCol2Links = parseNavLines(col2El.value, fresh.navigation.footerCol2Links);
+        global.SiteStore.save(fresh);
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1055,5 +1186,19 @@
 
   global.addEventListener("splitViewChanged", (e) => {
     onSplitStateChange(Boolean(e.detail && e.detail.open));
+  });
+
+  // Sync left panel list & selection when pricing category tabs or filters re-render the page
+  global.addEventListener("pageRendered", () => {
+    if (!isSplitOpen()) return;
+    const nodes = collectPageEditableNodes();
+    const stillExists = selectedPath && nodes.some((n) => n.path === selectedPath);
+    if (!stillExists) {
+      const firstPlan = nodes.find((n) => n.path.startsWith("pricingPlans.")) || nodes[0];
+      selectedPath = firstPlan ? firstPlan.path : null;
+      selectedLabel = firstPlan ? firstPlan.label : "";
+    }
+    renderPanelBody();
+    if (selectedPath) highlightPreviewByPath(selectedPath, false);
   });
 })(window);

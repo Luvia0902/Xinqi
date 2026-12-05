@@ -208,16 +208,18 @@
               <a class="btn btn-ghost" data-edit-field="secondaryCta" href="services.html">${esc(h.secondaryCta)}</a>
             </div>
             <div class="hero-stats">
-              ${(h.stats || [])
-                .map(
-                  (s) => `
-                  <div class="stat-pill">
-                    <div class="stat-value">${esc(s.value)}</div>
-                    <div class="stat-label">${esc(s.label)}</div>
-                  </div>
-                `
-                )
-                .join("")}
+              <div class="stat-pill">
+                <div class="stat-value" data-edit-field="stat1Value">${esc(h.stat1Value || "2,800+")}</div>
+                <div class="stat-label" data-edit-field="stat1Label">${esc(h.stat1Label || "一對一能量與覺察陪伴")}</div>
+              </div>
+              <div class="stat-pill">
+                <div class="stat-value" data-edit-field="stat2Value">${esc(h.stat2Value || "4 大領域")}</div>
+                <div class="stat-label" data-edit-field="stat2Label">${esc(h.stat2Label || "宇宙光能 × 東方道醫整合")}</div>
+              </div>
+              <div class="stat-pill">
+                <div class="stat-value" data-edit-field="stat3Value">${esc(h.stat3Value || "100% 預約制")}</div>
+                <div class="stat-label" data-edit-field="stat3Label">${esc(h.stat3Label || "純淨安全結界與隱私守護")}</div>
+              </div>
             </div>
             ${buildMediaBlock(h.image, "hero-media-frame", h.imageCaption, true)}
           </div>
@@ -226,13 +228,14 @@
     },
 
     coreDomains(data) {
+      const hs = (data.homeSections && data.homeSections.coreDomains) || {};
       return `
         <section class="page-section compact">
           <div class="container">
-            <div class="section-header">
-              <span class="section-kicker">✦ FOUR CORE DOMAINS</span>
-              <h2 class="section-title">四大核心療癒與養生領域</h2>
-              <p class="section-desc">融合宇宙高維光能與東方道家生命哲學，陪伴身心回到清明、踏實的平衡狀態。</p>
+            <div class="section-header" data-edit-target="homeSections.coreDomains" data-edit-label="首頁區塊：四大核心領域">
+              <span class="section-kicker" data-edit-field="kicker">${esc(hs.kicker || "✦ FOUR CORE DOMAINS")}</span>
+              <h2 class="section-title" data-edit-field="title">${esc(hs.title || "四大核心療癒與養生領域")}</h2>
+              <p class="section-desc" data-edit-field="desc">${esc(hs.desc || "")}</p>
             </div>
             <div class="grid-4">
               ${(data.coreDomains || [])
@@ -252,26 +255,32 @@
                 })
                 .join("")}
             </div>
+            ${
+              hs.ctaText
+                ? `<div style="text-align:center; margin-top:2rem;"><a class="btn btn-ghost" data-edit-target="homeSections.coreDomains" data-edit-label="首頁區塊：四大核心領域" data-edit-field="ctaText" href="services.html">${esc(hs.ctaText)}</a></div>`
+                : ""
+            }
           </div>
         </section>
       `;
     },
 
     featuredServices(data) {
+      const hs = (data.homeSections && data.homeSections.featuredServices) || {};
       const list = (data.services || []).slice(0, 3);
       return `
         <section class="page-section">
           <div class="container">
-            <div class="section-header">
-              <span class="section-kicker">✦ SACRED HEALING SERVICES</span>
-              <h2 class="section-title">精選療癒與身心靈調理</h2>
-              <p class="section-desc">從靈氣 Scan、觀元辰、阿卡西解讀到水晶金字塔防護，提供清明而踏實的一對一陪伴。</p>
+            <div class="section-header" data-edit-target="homeSections.featuredServices" data-edit-label="首頁區塊：精選療癒服務">
+              <span class="section-kicker" data-edit-field="kicker">${esc(hs.kicker || "✦ SACRED HEALING SERVICES")}</span>
+              <h2 class="section-title" data-edit-field="title">${esc(hs.title || "精選療癒與身心靈調理")}</h2>
+              <p class="section-desc" data-edit-field="desc">${esc(hs.desc || "")}</p>
             </div>
             <div class="grid-3">
               ${list.map((s, idx) => buildServiceCard(s, idx)).join("")}
             </div>
             <div style="text-align:center; margin-top:2.4rem;">
-              <a class="btn btn-ghost" href="services.html">探索完整療癒服務與課程 →</a>
+              <a class="btn btn-ghost" data-edit-target="homeSections.featuredServices" data-edit-label="首頁區塊：精選療癒服務" data-edit-field="ctaText" href="services.html">${esc(hs.ctaText || "探索完整療癒服務與課程 →")}</a>
             </div>
           </div>
         </section>
@@ -279,13 +288,17 @@
     },
 
     philosophy(data) {
+      const page = global.SiteUtils ? global.SiteUtils.getCurrentPage() : "index";
+      const isAbout = page === "about";
+      const targetPath = isAbout ? "aboutSections.values" : "homeSections.philosophy";
+      const hs = (isAbout ? data.aboutSections?.values : data.homeSections?.philosophy) || {};
       return `
         <section class="page-section compact">
           <div class="container">
-            <div class="section-header">
-              <span class="section-kicker">✦ OUR PHILOSOPHY</span>
-              <h2 class="section-title">正念引導・不製造恐懼的靜心聖殿</h2>
-              <p class="section-desc">摒除浮誇與焦慮話術，讓宇宙光能與東方道韻成為你回歸自我覺察的穩定力量。</p>
+            <div class="section-header" data-edit-target="${targetPath}" data-edit-label="理念區塊標題">
+              <span class="section-kicker" data-edit-field="kicker">${esc(hs.kicker || "✦ OUR PHILOSOPHY")}</span>
+              <h2 class="section-title" data-edit-field="title">${esc(hs.title || "正念引導・不製造恐懼的靜心聖殿")}</h2>
+              <p class="section-desc" data-edit-field="desc">${esc(hs.desc || "")}</p>
             </div>
             <div class="grid-3">
               ${(data.about.values || [])
@@ -300,26 +313,32 @@
                 )
                 .join("")}
             </div>
+            ${
+              hs.ctaText
+                ? `<div style="text-align:center; margin-top:2.2rem;"><a class="btn btn-ghost" data-edit-target="${targetPath}" data-edit-label="理念區塊標題" data-edit-field="ctaText" href="about.html">${esc(hs.ctaText)}</a></div>`
+                : ""
+            }
           </div>
         </section>
       `;
     },
 
     featuredTestimonials(data) {
+      const hs = (data.homeSections && data.homeSections.featuredTestimonials) || {};
       const list = (data.testimonials || []).slice(0, 3);
       return `
         <section class="page-section">
           <div class="container">
-            <div class="section-header">
-              <span class="section-kicker">✦ SOUL TESTIMONIALS</span>
-              <h2 class="section-title">來自靈魂的真實見證</h2>
-              <p class="section-desc">每一次真實的淚水與釋放，都是生命重新展開的起點。</p>
+            <div class="section-header" data-edit-target="homeSections.featuredTestimonials" data-edit-label="首頁區塊：來自靈魂的真實見證">
+              <span class="section-kicker" data-edit-field="kicker">${esc(hs.kicker || "✦ SOUL TESTIMONIALS")}</span>
+              <h2 class="section-title" data-edit-field="title">${esc(hs.title || "來自靈魂的真實見證")}</h2>
+              <p class="section-desc" data-edit-field="desc">${esc(hs.desc || "")}</p>
             </div>
             <div class="grid-3">
               ${list.map((t, idx) => buildTestimonialCard(t, idx)).join("")}
             </div>
             <div style="text-align:center; margin-top:2.2rem;">
-              <a class="btn btn-ghost" href="testimonials.html">閱讀更多客戶反饋 →</a>
+              <a class="btn btn-ghost" data-edit-target="homeSections.featuredTestimonials" data-edit-label="首頁區塊：來自靈魂的真實見證" data-edit-field="ctaText" href="testimonials.html">${esc(hs.ctaText || "閱讀更多客戶反饋 →")}</a>
             </div>
           </div>
         </section>
@@ -327,20 +346,21 @@
     },
 
     featuredArticles(data) {
+      const hs = (data.homeSections && data.homeSections.featuredArticles) || {};
       const list = (data.articles || []).slice(0, 2);
       return `
         <section class="page-section compact">
           <div class="container">
-            <div class="section-header">
-              <span class="section-kicker">✦ TAOIST & SPIRITUAL JOURNAL</span>
-              <h2 class="section-title">最新道韻與靈性專欄</h2>
-              <p class="section-desc">結合日常感知練習、銅鑼音波靜心與道醫生活養生智慧。</p>
+            <div class="section-header" data-edit-target="homeSections.featuredArticles" data-edit-label="首頁區塊：最新道韻與靈性專欄">
+              <span class="section-kicker" data-edit-field="kicker">${esc(hs.kicker || "✦ TAOIST & SPIRITUAL JOURNAL")}</span>
+              <h2 class="section-title" data-edit-field="title">${esc(hs.title || "最新道韻與靈性專欄")}</h2>
+              <p class="section-desc" data-edit-field="desc">${esc(hs.desc || "")}</p>
             </div>
             <div class="grid-2">
               ${list.map((a, idx) => buildArticleCard(a, idx)).join("")}
             </div>
             <div style="text-align:center; margin-top:2.2rem;">
-              <a class="btn btn-ghost" href="articles.html">瀏覽全部傳訊與專欄 →</a>
+              <a class="btn btn-ghost" data-edit-target="homeSections.featuredArticles" data-edit-label="首頁區塊：最新道韻與靈性專欄" data-edit-field="ctaText" href="articles.html">${esc(hs.ctaText || "瀏覽全部傳訊與專欄 →")}</a>
             </div>
           </div>
         </section>
@@ -394,13 +414,14 @@
     },
 
     timeline(data) {
+      const ts = (data.aboutSections && data.aboutSections.timeline) || {};
       return `
         <section class="page-section compact">
           <div class="container">
-            <div class="section-header">
-              <span class="section-kicker">✦ PRACTICE & LINEAGE TIMELINE</span>
-              <h2 class="section-title">修持與學習歷程時間軸</h2>
-              <p class="section-desc">從能量掃描實務到東方道醫典籍研習，一步一腳印積累沉靜而穩定的陪伴力量。</p>
+            <div class="section-header" data-edit-target="aboutSections.timeline" data-edit-label="修持歷程區塊標題">
+              <span class="section-kicker" data-edit-field="kicker">${esc(ts.kicker || "✦ PRACTICE & LINEAGE TIMELINE")}</span>
+              <h2 class="section-title" data-edit-field="title">${esc(ts.title || "修持與學習歷程時間軸")}</h2>
+              <p class="section-desc" data-edit-field="desc">${esc(ts.desc || "")}</p>
             </div>
             <div class="timeline-list">
               ${(data.about.timeline || [])
@@ -425,13 +446,14 @@
     },
 
     // SERVICES
-    servicesHero() {
+    servicesHero(data) {
+      const ph = (data.pageHeaders && data.pageHeaders.services) || {};
       return `
         <section class="page-hero">
-          <div class="container">
-            <span class="section-kicker">✦ SIX CORE HEALING MODALITIES</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">六大核心療癒服務</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">點擊任一卡片可展開完整介紹與適合對象；開啟左側「視覺化編輯」即可自由增刪改項目。</p>
+          <div class="container" data-edit-target="pageHeaders.services" data-edit-label="療癒服務頁首">
+            <span class="section-kicker" data-edit-field="kicker">${esc(ph.kicker || "✦ SIX CORE HEALING MODALITIES")}</span>
+            <h1 class="hero-title" data-edit-field="title" style="font-size:clamp(2rem,4vw,3.1rem);">${esc(ph.title || "六大核心療癒服務")}</h1>
+            <p class="hero-subtitle" data-edit-field="subtitle" style="margin-bottom:0;">${esc(ph.subtitle || "")}</p>
           </div>
         </section>
       `;
@@ -450,13 +472,14 @@
     },
 
     // PRICING
-    pricingHero() {
+    pricingHero(data) {
+      const ph = (data.pageHeaders && data.pageHeaders.pricing) || {};
       return `
         <section class="page-hero">
-          <div class="container">
-            <span class="section-kicker">✦ ENERGY EXCHANGE & COURSES</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">價目與課程</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">支援「一對一能量療癒」、「工作坊與團體共修」與「道醫養生與文化講座」三大分類切換。</p>
+          <div class="container" data-edit-target="pageHeaders.pricing" data-edit-label="價目與課程頁首">
+            <span class="section-kicker" data-edit-field="kicker">${esc(ph.kicker || "✦ ENERGY EXCHANGE & COURSES")}</span>
+            <h1 class="hero-title" data-edit-field="title" style="font-size:clamp(2rem,4vw,3.1rem);">${esc(ph.title || "價目與課程")}</h1>
+            <p class="hero-subtitle" data-edit-field="subtitle" style="margin-bottom:0;">${esc(ph.subtitle || "")}</p>
           </div>
         </section>
       `;
@@ -519,13 +542,14 @@
     },
 
     // TESTIMONIALS
-    testimonialsHero() {
+    testimonialsHero(data) {
+      const ph = (data.pageHeaders && data.pageHeaders.testimonials) || {};
       return `
         <section class="page-hero">
-          <div class="container">
-            <span class="section-kicker">✦ CLIENT FEEDBACK</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">療癒反饋</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">依服務類別篩選真實體驗心得，見證靈氣、觀元辰與銅鑼浴帶來的正向轉化。</p>
+          <div class="container" data-edit-target="pageHeaders.testimonials" data-edit-label="療癒反饋頁首">
+            <span class="section-kicker" data-edit-field="kicker">${esc(ph.kicker || "✦ CLIENT FEEDBACK")}</span>
+            <h1 class="hero-title" data-edit-field="title" style="font-size:clamp(2rem,4vw,3.1rem);">${esc(ph.title || "療癒反饋")}</h1>
+            <p class="hero-subtitle" data-edit-field="subtitle" style="margin-bottom:0;">${esc(ph.subtitle || "")}</p>
           </div>
         </section>
       `;
@@ -563,13 +587,14 @@
     },
 
     // ARTICLES
-    articlesHero() {
+    articlesHero(data) {
+      const ph = (data.pageHeaders && data.pageHeaders.articles) || {};
       return `
         <section class="page-hero">
-          <div class="container">
-            <span class="section-kicker">✦ TAOIST WELLNESS & SPIRITUAL JOURNAL</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">道韻與靈性專欄</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">精選日常感知練習、音波與靜心、道醫與生活養生專文，支援鍵盤 Tab 聚焦閱讀完整內文。</p>
+          <div class="container" data-edit-target="pageHeaders.articles" data-edit-label="道韻專欄頁首">
+            <span class="section-kicker" data-edit-field="kicker">${esc(ph.kicker || "✦ TAOIST WELLNESS & SPIRITUAL JOURNAL")}</span>
+            <h1 class="hero-title" data-edit-field="title" style="font-size:clamp(2rem,4vw,3.1rem);">${esc(ph.title || "道韻與靈性專欄")}</h1>
+            <p class="hero-subtitle" data-edit-field="subtitle" style="margin-bottom:0;">${esc(ph.subtitle || "")}</p>
           </div>
         </section>
       `;
@@ -607,13 +632,14 @@
     },
 
     // FAQ
-    faqHero() {
+    faqHero(data) {
+      const ph = (data.pageHeaders && data.pageHeaders.faq) || {};
       return `
         <section class="page-hero">
-          <div class="container">
-            <span class="section-kicker">✦ FREQUENTLY ASKED QUESTIONS</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">常見 Q&A</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">關於初次體驗、遠距能量掃描、銅鑼浴健康注意事項與預約改期的完整說明。</p>
+          <div class="container" data-edit-target="pageHeaders.faq" data-edit-label="常見 Q&A 頁首">
+            <span class="section-kicker" data-edit-field="kicker">${esc(ph.kicker || "✦ FREQUENTLY ASKED QUESTIONS")}</span>
+            <h1 class="hero-title" data-edit-field="title" style="font-size:clamp(2rem,4vw,3.1rem);">${esc(ph.title || "常見 Q&A")}</h1>
+            <p class="hero-subtitle" data-edit-field="subtitle" style="margin-bottom:0;">${esc(ph.subtitle || "")}</p>
           </div>
         </section>
       `;
@@ -660,6 +686,7 @@
     },
 
     bookingForm(data) {
+      const b = data.booking || {};
       const params = new URLSearchParams(location.search);
       const preselected = params.get("service") || "";
       const options = [
@@ -668,27 +695,30 @@
         ...(data.pricingPlans || []).map((p) => p.name)
       ];
       const uniqueOptions = Array.from(new Set(options));
+      const modeOptions = Array.isArray(b.modeOptions) && b.modeOptions.length
+        ? b.modeOptions
+        : ["線上語音 / 視訊（LINE / Zoom）", "台北大安區實體光頻空間", "遠距純能量傳送（免通話）"];
 
       return `
         <section class="page-section compact">
           <div class="container">
             <div class="booking-layout">
-              <form class="glass-card" id="booking-form" novalidate>
-                <h2 class="card-title" style="margin-bottom:1.25rem;">✦ 填寫預約資訊</h2>
+              <form class="glass-card" id="booking-form" novalidate data-edit-target="booking" data-edit-label="預約表單與預覽文案">
+                <h2 class="card-title" data-edit-field="formTitle" style="margin-bottom:1.25rem;">${esc(b.formTitle || "✦ 填寫預約資訊")}</h2>
                 <div class="form-error-banner" id="bk-form-error" role="alert"></div>
                 <div class="form-grid">
                   <div class="form-group">
-                    <label class="form-label" for="bk-name">您的稱呼 *</label>
-                    <input class="form-control" id="bk-name" type="text" placeholder="例如：林小姐 / Amy" required aria-describedby="err-bk-name" />
+                    <label class="form-label" data-edit-field="labelName" for="bk-name">${esc(b.labelName || "您的稱呼 *")}</label>
+                    <input class="form-control" id="bk-name" type="text" placeholder="${esc(b.placeholderName || "例如：林小姐 / Amy")}" required aria-describedby="err-bk-name" />
                     <span class="field-error" id="err-bk-name"></span>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="bk-contact">聯絡方式（LINE 名稱 / 手機）*</label>
-                    <input class="form-control" id="bk-contact" type="text" placeholder="方便我們核對訊息" required aria-describedby="err-bk-contact" />
+                    <label class="form-label" data-edit-field="labelContact" for="bk-contact">${esc(b.labelContact || "聯絡方式（LINE 名稱 / 手機）*")}</label>
+                    <input class="form-control" id="bk-contact" type="text" placeholder="${esc(b.placeholderContact || "方便我們核對訊息")}" required aria-describedby="err-bk-contact" />
                     <span class="field-error" id="err-bk-contact"></span>
                   </div>
                   <div class="form-group full">
-                    <label class="form-label" for="bk-service">想預約的療癒服務 *</label>
+                    <label class="form-label" data-edit-field="labelService" for="bk-service">${esc(b.labelService || "想預約的療癒服務 *")}</label>
                     <select class="form-control" id="bk-service">
                       ${uniqueOptions
                         .map(
@@ -699,39 +729,35 @@
                     </select>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="bk-mode">進行方式</label>
+                    <label class="form-label" data-edit-field="labelMode" for="bk-mode">${esc(b.labelMode || "進行方式")}</label>
                     <select class="form-control" id="bk-mode">
-                      <option value="線上語音 / 視訊（LINE / Zoom）">線上語音 / 視訊（LINE / Zoom）</option>
-                      <option value="台北大安區實體光頻空間">台北大安區實體光頻空間</option>
-                      <option value="遠距純能量傳送（免通話）">遠距純能量傳送（免通話）</option>
+                      ${modeOptions.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("")}
                     </select>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="bk-time">希望預約時段</label>
-                    <input class="form-control" id="bk-time" type="text" placeholder="例如：平日晚上 19:30 後 / 週六下午" />
+                    <label class="form-label" data-edit-field="labelTime" for="bk-time">${esc(b.labelTime || "希望預約時段")}</label>
+                    <input class="form-control" id="bk-time" type="text" placeholder="${esc(b.placeholderTime || "例如：平日晚上 19:30 後 / 週六下午")}" />
                   </div>
                   <div class="form-group full">
-                    <label class="form-label" for="bk-topic">目前想釐清的課題或備註</label>
-                    <textarea class="form-control" id="bk-topic" rows="4" placeholder="可簡述目前在感情、事業、金錢或身心上的狀態（皆嚴格保密）"></textarea>
+                    <label class="form-label" data-edit-field="labelTopic" for="bk-topic">${esc(b.labelTopic || "目前想釐清的課題或備註")}</label>
+                    <textarea class="form-control" id="bk-topic" rows="4" placeholder="${esc(b.placeholderTopic || "可簡述目前在感情、事業、金錢或身心上的狀態（皆嚴格保密）")}"></textarea>
                   </div>
                 </div>
-                <p style="font-size:0.84rem; color:var(--text-muted); margin-top:1rem;">${esc(data.booking.notice)}</p>
+                <p data-edit-field="notice" style="font-size:0.84rem; color:var(--text-muted); margin-top:1rem;">${esc(b.notice)}</p>
               </form>
 
-              <div class="glass-card">
-                <h2 class="card-title">✦ LINE 預約訊息預覽</h2>
-                <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:0.4rem;">
-                  填寫左側表單後會即時生成，點選下方按鈕一鍵複製並貼上至官方 LINE（${esc(data.brand.lineId)}）：
+              <div class="glass-card" data-edit-target="booking" data-edit-label="預約表單與預覽文案">
+                <h2 class="card-title" data-edit-field="previewTitle">${esc(b.previewTitle || "✦ LINE 預約訊息預覽")}</h2>
+                <p data-edit-field="previewDesc" style="font-size:0.88rem; color:var(--text-secondary); margin-top:0.4rem;">
+                  ${esc(b.previewDesc || "填寫左側表單後會即時生成，點選下方按鈕一鍵複製並貼上至官方 LINE：")}
                 </p>
                 <div class="line-preview-box" id="line-preview-box"></div>
                 <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-                  <button class="btn btn-primary" type="button" id="btn-copy-line">📋 一鍵複製預約訊息</button>
-                  <a class="btn btn-ghost" href="${esc(data.brand.lineUrl)}" target="_blank" rel="noopener">開啟官方 LINE →</a>
+                  <button class="btn btn-primary" type="button" id="btn-copy-line" data-edit-field="copyBtnText">${esc(b.copyBtnText || "📋 一鍵複製預約訊息")}</button>
+                  <a class="btn btn-ghost" data-edit-field="lineBtnText" href="${esc(data.brand.lineUrl)}" target="_blank" rel="noopener">${esc(b.lineBtnText || "開啟官方 LINE →")}</a>
                 </div>
                 <div class="copy-feedback" id="copy-feedback"></div>
-                <div data-edit-target="booking" data-edit-label="療癒室配圖">
-                  ${buildMediaBlock(data.booking.image, "booking-room-media", data.booking.imageCaption, true)}
-                </div>
+                ${buildMediaBlock(b.image, "booking-room-media", b.imageCaption, true)}
               </div>
             </div>
           </div>
@@ -996,6 +1022,7 @@
       .join("");
 
     bindInteractions(data);
+    global.dispatchEvent(new CustomEvent("pageRendered", { detail: { page } }));
   }
 
   document.addEventListener("DOMContentLoaded", () => {

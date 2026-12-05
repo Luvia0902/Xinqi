@@ -34,10 +34,96 @@
       secondaryCta: "探索療癒與課程",
       image: "./assets/images/sanctuary-hero.jpg",
       imageCaption: "✦ 聖殿頌缽、天然水晶與靜心養生空間",
-      stats: [
-        { value: "2,800+", label: "一對一能量與覺察陪伴" },
-        { value: "4 大領域", label: "宇宙光能 × 東方道醫整合" },
-        { value: "100% 預約制", label: "純淨安全結界與隱私守護" }
+      stat1Value: "2,800+",
+      stat1Label: "一對一能量與覺察陪伴",
+      stat2Value: "4 大領域",
+      stat2Label: "宇宙光能 × 東方道醫整合",
+      stat3Value: "100% 預約制",
+      stat3Label: "純淨安全結界與隱私守護"
+    },
+    homeSections: {
+      coreDomains: {
+        kicker: "✦ FOUR CORE DOMAINS",
+        title: "四大核心療癒與養生領域",
+        desc: "融合宇宙高維光能與東方道家生命哲學，陪伴身心回到清明、踏實的平衡狀態。",
+        ctaText: ""
+      },
+      featuredServices: {
+        kicker: "✦ SACRED HEALING SERVICES",
+        title: "精選療癒與身心靈調理",
+        desc: "從靈氣 Scan、觀元辰、阿卡西解讀到水晶金字塔防護，提供清明而踏實的一對一陪伴。",
+        ctaText: "探索完整療癒服務與課程 →"
+      },
+      philosophy: {
+        kicker: "✦ OUR PHILOSOPHY",
+        title: "正念引導・不製造恐懼的靜心聖殿",
+        desc: "摒除浮誇與焦慮話術，讓宇宙光能與東方道韻成為你回歸自我覺察的穩定力量。",
+        ctaText: ""
+      },
+      featuredTestimonials: {
+        kicker: "✦ SOUL TESTIMONIALS",
+        title: "來自靈魂的真實見證",
+        desc: "每一次真實的淚水與釋放，都是生命重新展開的起點。",
+        ctaText: "閱讀更多客戶反饋 →"
+      },
+      featuredArticles: {
+        kicker: "✦ TAOIST & SPIRITUAL JOURNAL",
+        title: "最新道韻與靈性專欄",
+        desc: "結合日常感知練習、銅鑼音波靜心與道醫生活養生智慧。",
+        ctaText: "瀏覽全部傳訊與專欄 →"
+      }
+    },
+    pageHeaders: {
+      services: {
+        kicker: "✦ SIX CORE HEALING MODALITIES",
+        title: "六大核心療癒服務",
+        subtitle: "點擊任一卡片可展開完整介紹與適合對象；開啟左側「視覺化編輯」即可自由增刪改項目。"
+      },
+      pricing: {
+        kicker: "✦ ENERGY EXCHANGE & COURSES",
+        title: "價目與課程",
+        subtitle: "支援「一對一能量療癒」、「工作坊與團體共修」與「道醫養生與文化講座」三大分類切換。"
+      },
+      testimonials: {
+        kicker: "✦ CLIENT FEEDBACK",
+        title: "療癒反饋",
+        subtitle: "依服務類別篩選真實體驗心得，見證靈氣、觀元辰與銅鑼浴帶來的正向轉化。"
+      },
+      articles: {
+        kicker: "✦ TAOIST WELLNESS & SPIRITUAL JOURNAL",
+        title: "道韻與靈性專欄",
+        subtitle: "精選日常感知練習、音波與靜心、道醫與生活養生專文，支援鍵盤 Tab 聚焦閱讀完整內文。"
+      },
+      faq: {
+        kicker: "✦ FREQUENTLY ASKED QUESTIONS",
+        title: "常見 Q&A",
+        subtitle: "關於初次體驗、遠距能量掃描、銅鑼浴健康注意事項與預約改期的完整說明。"
+      }
+    },
+    navigation: {
+      items: [
+        { page: "index", href: "index.html", label: "首頁" },
+        { page: "about", href: "about.html", label: "關於與理念" },
+        { page: "services", href: "services.html", label: "療癒服務" },
+        { page: "pricing", href: "pricing.html", label: "價目與課程" },
+        { page: "testimonials", href: "testimonials.html", label: "療癒反饋" },
+        { page: "articles", href: "articles.html", label: "道韻專欄" },
+        { page: "faq", href: "faq.html", label: "常見 Q&A" },
+        { page: "booking", href: "booking.html", label: "預約諮詢", isCta: true }
+      ],
+      footerCol1Title: "空間導覽",
+      footerCol1Links: [
+        { label: "首頁", href: "index.html" },
+        { label: "關於與理念", href: "about.html" },
+        { label: "療癒服務", href: "services.html" },
+        { label: "價目與課程", href: "pricing.html" }
+      ],
+      footerCol2Title: "道韻資源",
+      footerCol2Links: [
+        { label: "療癒反饋", href: "testimonials.html" },
+        { label: "道韻與靈性專欄", href: "articles.html" },
+        { label: "常見 Q&A", href: "faq.html" },
+        { label: "預約諮詢", href: "booking.html" }
       ]
     },
     coreDomains: [
@@ -115,6 +201,18 @@
         { id: "bookingHero", label: "預約諮詢頁首", visible: true },
         { id: "bookingForm", label: "預約表單與 LINE 複製", visible: true }
       ]
+    },
+    aboutSections: {
+      timeline: {
+        kicker: "✦ PRACTICE & LINEAGE TIMELINE",
+        title: "修持與學習歷程時間軸",
+        desc: "從能量掃描實務到東方道醫典籍研習，一步一腳印積累沉靜而穩定的陪伴力量。"
+      },
+      values: {
+        kicker: "✦ OUR PHILOSOPHY",
+        title: "正念引導・不製造恐懼的靜心聖殿",
+        desc: "摒除浮誇與焦慮話術，讓宇宙光能與東方道韻成為你回歸自我覺察的穩定力量。"
+      }
     },
     about: {
       kicker: "✦ ABOUT XINQI SANCTUARY",
@@ -531,7 +629,27 @@
       subtitle: "填寫稱呼、聯絡方式與想預約的項目後，系統會自動產生格式化預約摘要，一鍵複製即可貼至官方 LINE 確認時段。",
       image: "./assets/images/healing-room.jpg",
       imageCaption: "台北大安區靜心空間（預約制） / 全球線上同步進行",
-      notice: "※ 預約制提醒：送出 LINE 訊息後，將於 24 小時內回覆可預約時段與匯款資訊；若有懷孕或特殊健康狀況，請於備註欄主動說明。"
+      notice: "※ 預約制提醒：送出 LINE 訊息後，將於 24 小時內回覆可預約時段與匯款資訊；若有懷孕或特殊健康狀況，請於備註欄主動說明。",
+      formTitle: "✦ 填寫預約資訊",
+      previewTitle: "✦ LINE 預約訊息預覽",
+      previewDesc: "填寫左側表單後會即時生成，點選下方按鈕一鍵複製並貼上至官方 LINE：",
+      labelName: "您的稱呼 *",
+      placeholderName: "例如：林小姐 / Amy",
+      labelContact: "聯絡方式（LINE 名稱 / 手機）*",
+      placeholderContact: "方便我們核對訊息",
+      labelService: "想預約的療癒服務 *",
+      labelMode: "進行方式",
+      modeOptions: [
+        "線上語音 / 視訊（LINE / Zoom）",
+        "台北大安區實體光頻空間",
+        "遠距純能量傳送（免通話）"
+      ],
+      labelTime: "希望預約時段",
+      placeholderTime: "例如：平日晚上 19:30 後 / 週六下午",
+      labelTopic: "目前想釐清的課題或備註",
+      placeholderTopic: "可簡述目前在感情、事業、金錢或身心上的狀態（皆嚴格保密）",
+      copyBtnText: "📋 一鍵複製預約訊息",
+      lineBtnText: "開啟官方 LINE →"
     }
   };
 
