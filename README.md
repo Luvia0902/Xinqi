@@ -1,0 +1,68 @@
+# 宇宙之光心靈療癒網站（Universe Light Soul）
+
+一個無需後端、純靜態即可直接部署於 **GitHub Pages** 的身心靈療癒品牌官方網站，內建**玻璃擬態宇宙星空視覺**、**星塵粒子動畫**與**「點擊區塊／卡片即編輯」視覺化編輯器**。
+
+## 專案結構
+
+```text
+universe-light-soul-site/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml          # GitHub Pages 自動部署設定
+├── index.html                  # 首頁
+├── about.html                  # 關於我們
+├── services.html               # 八大靈性療癒服務
+├── pricing.html                # 服務價目表
+├── testimonials.html           # 客戶見證反饋
+├── articles.html               # 廟宇傳訊與身心靈專欄
+├── faq.html                    # 療癒常見 Q&A
+├── booking.html                # 預約諮詢表單（LINE 訊息一鍵複製）
+├── assets/
+│   ├── css/
+│   │   └── style.css           # 主題變數、玻璃擬態卡片、視覺編輯器樣式
+│   ├── js/
+│   │   ├── site-data.js        # 全站預設資料（八大服務、價目、見證、專欄、Q&A、品牌設定）
+│   │   ├── layout.js           # 共用 Header / Footer / 星塵粒子 / 導覽高亮邏輯
+│   │   ├── page-render.js      # 各分頁區塊渲染與互動（Modal、價目切換、FAQ、LINE 預約複製）
+│   │   └── visual-editor.js    # 「點擊區塊/卡片即編輯」側邊面板、區塊排序/開關、JSON 匯出匯入
+│   └── data/
+│       └── default-config.json # 外部化預設設定檔備份
+└── README.md                   # 專案說明與 GitHub Pages 上線步驟
+```
+
+## 核心功能亮點
+
+- **八大靈性療癒服務**：支援點擊卡片展開詳細彈窗，並可直接帶著服務項目跳轉至預約表單。
+- **價目切換與篩選**：價目表支援「單次深度療癒／靈魂蛻變套組／遠距空間專案」切換；見證與專欄支援分類篩選與全文閱讀彈窗。
+- **LINE 預約訊息一鍵複製**：填寫預約表單後即時預覽格式化訊息，一鍵複製並跳轉官方 LINE。
+- **內建視覺化編輯器（右下角「✎ 視覺編輯」）**：
+  - **選取編輯**：進入編輯模式後，直接點擊頁面上的虛線區塊或卡片即可即時修改文案，支援複製新增與刪除卡片。
+  - **區塊排序與開關**：可針對當前頁面調整各區塊上下順序或隱藏顯示。
+  - **品牌與主題色**：即時修改品牌名稱、LINE ID、聯絡方式與深空／聖金／星紫主題配色。
+  - **JSON 匯出／匯入**：可將修改後的設定下載為 `.json` 備份或匯入還原，也能直接更新回 `assets/js/site-data.js` 作為全站永久預設值。
+
+## 本機預覽
+
+直接用瀏覽器開啟 `index.html`，或透過任一靜態伺服器啟動：
+
+```bash
+npx serve .
+# 或 Python
+python -m http.server 8080
+```
+
+## GitHub Pages 上線步驟
+
+1. 在 GitHub 建立新的 Repository（例如 `universe-light-soul-site`）。
+2. 將本資料夾內容推送到 `main` 分支：
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit: Universe Light Soul site"
+   git branch -M main
+   git remote add origin https://github.com/<你的帳號>/universe-light-soul-site.git
+   git push -u origin main
+   ```
+3. 前往 GitHub Repository 的 **Settings → Pages**。
+4. 在 **Build and deployment → Source** 選擇 **GitHub Actions**。
+5. 推送後 `.github/workflows/deploy.yml` 會自動部署網站，約 1～2 分鐘即可透過 `https://<你的帳號>.github.io/universe-light-soul-site/` 存取。

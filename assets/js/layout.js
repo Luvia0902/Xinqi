@@ -1,0 +1,224 @@
+/* ==========================================================================
+   共用 Header / Footer / 星塵粒子 / 導覽高亮 / 主題變數套用
+   ========================================================================== */
+(function (global) {
+  const NAV_ITEMS = [
+    { page: "index", href: "index.html", label: "首頁" },
+    { page: "about", href: "about.html", label: "關於我們" },
+    { page: "services", href: "services.html", label: "八大服務" },
+    { page: "pricing", href: "pricing.html", label: "價目表" },
+    { page: "testimonials", href: "testimonials.html", label: "客戶見證" },
+    { page: "articles", href: "articles.html", label: "廟宇傳訊" },
+    { page: "faq", href: "faq.html", label: "常見 Q&A" },
+    { page: "booking", href: "booking.html", label: "預約諮詢", isCta: true }
+  ];
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getCurrentPage() {
+    if (document.body && document.body.dataset.page) {
+      return document.body.dataset.page;
+    }
+    const file = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
+    return file || "index";
+  }
+
+  function applyTheme(data) {
+    if (!data || !data.theme) return;
+    const root = document.documentElement;
+    if (data.theme.bgDeep) root.style.setProperty("--bg-deep", data.theme.bgDeep);
+    if (data.theme.accentGold) root.style.setProperty("--accent-gold", data.theme.accentGold);
+    if (data.theme.accentViolet) root.style.setProperty("--accent-violet", data.theme.accentViolet);
+  }
+
+  function renderHeader(data) {
+    const headerEl = document.getElementById("site-header");
+    if (!headerEl) return;
+    const currentPage = getCurrentPage();
+    const b = data.brand;
+
+    const navLinksHtml = NAV_ITEMS.map((item) => {
+      const activeClass = item.page === currentPage ? " active" : "";
+      const ctaClass = item.isCta ? " nav-cta" : "";
+      return `<a class="nav-link${activeClass}${ctaClass}" href="${item.href}">${escapeHtml(item.label)}</a>`;
+    }).join("");
+
+    headerEl.className = "site-header";
+    headerEl.innerHTML = `
+      <div class="container header-inner">
+        <a class="brand-link" href="index.html" data-edit-target="brand" data-edit-label="品牌識別設定">
+          <span class="brand-orb">${escapeHtml(b.symbol || "✦")}</span>
+          <span class="brand-text">
+            <span class="brand-title">${escapeHtml(b.name)}</span>
+            <span class="brand-subtitle">${escapeHtml(b.englishName)}</span>
+          </span>
+        </a>
+        <nav class="main-nav" id="main-nav" aria-label="主導覽選單">
+          ${navLinksHtml}
+        </nav>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="開啟選單">☰</button>
+      </div>
+    `;
+
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const navEl = document.getElementById("main-nav");
+    if (menuBtn && navEl) {
+      menuBtn.addEventListener("click", () => {
+        navEl.classList.toggle("open");
+        menuBtn.textContent = navEl.classList.contains("open") ? "✕" : "☰";
+      });
+    }
+  }
+
+  function renderFooter(data) {
+    const footerEl = document.getElementById("site-footer");
+    if (!footerEl) return;
+    const b = data.brand;
+
+    footerEl.className = "site-footer";
+    footerEl.innerHTML = `
+      <div class="container">
+        <div class="footer-grid">
+          <div data-edit-target="brand" data-edit-label="品牌資訊">
+            <div class="brand-link" style="margin-bottom: 0.9rem;">
+              <span class="brand-orb">${escapeHtml(b.symbol || "✦")}</span>
+              <span class="brand-text">
+                <span class="brand-title">${escapeHtml(b.name)}</span>
+                <span class="brand-subtitle">${escapeHtml(b.englishName)}</span>
+              </span>
+            </div>
+            <p style="font-size:0.9rem; color: var(--text-secondary);">${escapeHtml(b.description)}</p>
+          </div>
+          <div>
+            <h4 class="footer-heading">網站導覽</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">首頁</a></li>
+              <li><a href="about.html">關於我們</a></li>
+              <li><a href="services.html">八大靈性療癒服務</a></li>
+              <li><a href="pricing.html">服務價目表</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">靈魂資源</h4>
+            <ul class="footer-links">
+              <li><a href="testimonials.html">客戶見證反饋</a></li>
+              <li><a href="articles.html">廟宇傳訊與專欄</a></li>
+              <li><a href="faq.html">療癒常見 Q&A</a></li>
+              <li><a href="booking.html">一對一預約諮詢</a></li>
+            </ul>
+          </div>
+          <div data-edit-target="brand" data-edit-label="聯絡資訊">
+            <h4 class="footer-heading">預約與聯絡</h4>
+            <ul class="footer-links">
+              <li>官方 LINE：${escapeHtml(b.lineId)}</li>
+              <li>Instagram：${escapeHtml(b.instagram)}</li>
+              <li>信箱：${escapeHtml(b.email)}</li>
+              <li>時間：${escapeHtml(b.hours)}</li>
+              <li>空間：${escapeHtml(b.location)}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>${escapeHtml(b.copyright)}</span>
+          <span>✦ 支援右下角「視覺編輯」即時修改文案與版面</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function initStardust() {
+    let canvas = document.getElementById("stardust-canvas");
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      canvas.id = "stardust-canvas";
+      document.body.prepend(canvas);
+    }
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const starCount = Math.min(95, Math.floor((width * height) / 14500));
+    const palette = ["rgba(246, 224, 181, ", "rgba(196, 181, 253, ", "rgba(255, 255, 255, "];
+
+    const stars = Array.from({ length: starCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.7 + 0.4,
+      speedY: Math.random() * 0.22 + 0.05,
+      speedX: (Math.random() - 0.5) * 0.12,
+      alpha: Math.random() * 0.65 + 0.2,
+      pulse: Math.random() * Math.PI * 2,
+      color: palette[Math.floor(Math.random() * palette.length)]
+    }));
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (const s of stars) {
+        s.y -= s.speedY;
+        s.x += s.speedX;
+        s.pulse += 0.018;
+        if (s.y < -5) {
+          s.y = height + 5;
+          s.x = Math.random() * width;
+        }
+        if (s.x < -5) s.x = width + 5;
+        if (s.x > width + 5) s.x = -5;
+
+        const currentAlpha = Math.max(0.1, Math.min(0.95, s.alpha + Math.sin(s.pulse) * 0.25));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `${s.color}${currentAlpha.toFixed(2)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  }
+
+  function initScrollHeader() {
+    const onScroll = () => {
+      const header = document.getElementById("site-header");
+      if (!header) return;
+      header.classList.toggle("scrolled", window.scrollY > 24);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  function renderLayout(data) {
+    applyTheme(data);
+    renderHeader(data);
+    renderFooter(data);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const data = global.SiteStore.load();
+    renderLayout(data);
+    initStardust();
+    initScrollHeader();
+  });
+
+  global.addEventListener("siteDataUpdated", (e) => {
+    renderLayout(e.detail || global.SiteStore.load());
+  });
+
+  global.SiteUtils = {
+    escapeHtml,
+    getCurrentPage
+  };
+})(window);

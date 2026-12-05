@@ -1,0 +1,40 @@
+{
+  "brand": {
+    "name": "宇宙之光心靈療癒",
+    "englishName": "Universe Light Soul",
+    "symbol": "✦",
+    "tagline": "連結高頻宇宙光流，喚醒內在神性與靈魂藍圖",
+    "description": "結合阿卡西紀錄、希塔療癒、靈氣能量與廟宇神聖傳訊，陪伴每位靈魂穿越迷惘、釋放深層印記，回到平靜、豐盛與清醒的生命軌道。",
+    "lineId": "@universelightsoul",
+    "lineUrl": "https://line.me/R/ti/p/@universelightsoul",
+    "instagram": "@universe.light.soul",
+    "email": "hello@universelightsoul.com",
+    "location": "台北市大安區光頻靜心空間（預約制 / 全球線上同步）",
+    "hours": "週二至週日 10:30 – 20:30（週一公休）",
+    "copyright": "© 2026 宇宙之光心靈療癒 Universe Light Soul. All Rights Reserved."
+  },
+  "theme": {
+    "bgDeep": "#070614",
+    "accentGold": "#ebc886",
+    "accentViolet": "#a78bfa"
+  },
+  "homeHero": {
+    "kicker": "✦ COSMIC LIGHT & SOUL HEALING",
+    "title": "在宇宙之光中，聽見靈魂最溫柔的指引",
+    "subtitle": "當外在世界喧囂紛亂，答案始終安住在你的光裡。透過八大靈性療癒系統與神聖傳訊，協助你清理能量淤塞、對齊靈魂使命，迎向豐盛與內在自由。",
+    "primaryCta": "立即預約一對一療癒",
+    "secondaryCta": "探索八大靈性服務",
+    "stats": [
+      { "value": "2,800+", "label": "累計一對一療癒個案" },
+      { "value": "98.6%", "label": "個案深度共鳴推薦" },
+      { "value": "8 大系統", "label": "東西方整合能量療癒" }
+    ]
+  },
+  "ctaBanner": {
+    "kicker": "✦ BEGIN YOUR JOURNEY",
+    "title": "準備好為靈魂開啟下一段光之旅程了嗎？",
+    "desc": "無論你此刻正處於迷惘、轉折或渴望突破，我們都在這裡以溫柔而穩定的光，陪伴你看見答案。",
+    "buttonText": "前往預約諮詢"
+  },
+  "note": "此檔案為外部化預設設定檔備份，可於右側「視覺化編輯器 → 匯入/匯出 JSON」直接匯入套用。"
+}
