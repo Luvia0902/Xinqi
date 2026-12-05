@@ -3,24 +3,24 @@
    ========================================================================== */
 
 :root {
-  --bg-deep: #18152B;
+  --bg-deep: #141024;
   --bg-mid: #231F3A;
-  --bg-glow-1: rgba(139, 92, 246, 0.2);
+  --bg-glow-1: rgba(167, 139, 250, 0.22);
   --bg-glow-2: rgba(200, 164, 100, 0.16);
-  --bg-glow-3: rgba(56, 189, 248, 0.1);
+  --bg-glow-3: rgba(239, 234, 246, 0.08);
 
   --surface-glass: rgba(255, 255, 255, 0.06);
   --surface-glass-hover: rgba(255, 255, 255, 0.1);
-  --surface-glass-strong: rgba(24, 21, 43, 0.86);
+  --surface-glass-strong: rgba(20, 16, 36, 0.88);
   --border-glass: rgba(200, 164, 100, 0.3);
-  --border-gold: rgba(200, 164, 100, 0.48);
+  --border-gold: rgba(200, 164, 100, 0.5);
 
-  --text-primary: #F5F2EB;
-  --text-secondary: #D4CFE2;
-  --text-muted: #9D96B8;
+  --text-primary: #F8F6F0;
+  --text-secondary: #D8D2E7;
+  --text-muted: #A49CB8;
 
   --accent-gold: #C8A464;
-  --accent-gold-soft: #E5C994;
+  --accent-gold-soft: #EFEAF6;
   --accent-violet: #a78bfa;
   --accent-rose: #f0abfc;
   --accent-teal: #7dd3fc;

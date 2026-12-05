@@ -399,8 +399,8 @@
       const colActions = colInfo
         ? `
           <div style="display:flex; gap:0.45rem; margin-top:0.45rem;">
-            <button class="le-mini-btn" id="le-add-item" type="button">＋ 複製新增</button>
-            <button class="le-mini-btn" id="le-del-item" type="button" style="color:#fca5a5;">✕ 刪除此項</button>
+            <button class="le-mini-btn" id="le-add-item" type="button">+ 複製新增一筆</button>
+            <button class="le-mini-btn" id="le-del-item" type="button" style="color:#fca5a5;">× 刪除此卡片</button>
           </div>
         `
         : "";
@@ -609,7 +609,7 @@
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.55rem;">
         <div class="le-field">
           <label>深空背景</label>
-          <input type="color" id="le-color-bg" value="${esc(t.bgDeep || "#18152B")}" style="height:36px; padding:2px;" />
+          <input type="color" id="le-color-bg" value="${esc(t.bgDeep || "#141024")}" style="height:36px; padding:2px;" />
         </div>
         <div class="le-field">
           <label>聖金主色</label>

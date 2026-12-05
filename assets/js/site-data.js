@@ -21,7 +21,7 @@
       copyright: "© 2026 心錡靈性與道醫養生美學空間 Xinqi Spiritual Sanctuary. All Rights Reserved."
     },
     theme: {
-      bgDeep: "#18152B",
+      bgDeep: "#141024",
       accentGold: "#C8A464",
       accentViolet: "#a78bfa"
     },
