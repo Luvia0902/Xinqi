@@ -3,24 +3,24 @@
    ========================================================================== */
 
 :root {
-  --bg-deep: #070614;
-  --bg-mid: #110d28;
-  --bg-glow-1: rgba(139, 92, 246, 0.22);
-  --bg-glow-2: rgba(232, 185, 117, 0.16);
-  --bg-glow-3: rgba(56, 189, 248, 0.12);
+  --bg-deep: #18152B;
+  --bg-mid: #231F3A;
+  --bg-glow-1: rgba(139, 92, 246, 0.2);
+  --bg-glow-2: rgba(200, 164, 100, 0.16);
+  --bg-glow-3: rgba(56, 189, 248, 0.1);
 
-  --surface-glass: rgba(255, 255, 255, 0.055);
-  --surface-glass-hover: rgba(255, 255, 255, 0.095);
-  --surface-glass-strong: rgba(18, 15, 42, 0.82);
-  --border-glass: rgba(255, 255, 255, 0.14);
-  --border-gold: rgba(235, 200, 134, 0.42);
+  --surface-glass: rgba(255, 255, 255, 0.06);
+  --surface-glass-hover: rgba(255, 255, 255, 0.1);
+  --surface-glass-strong: rgba(24, 21, 43, 0.86);
+  --border-glass: rgba(200, 164, 100, 0.3);
+  --border-gold: rgba(200, 164, 100, 0.48);
 
-  --text-primary: #f7f4ec;
-  --text-secondary: #cbc5dc;
-  --text-muted: #938cae;
+  --text-primary: #F5F2EB;
+  --text-secondary: #D4CFE2;
+  --text-muted: #9D96B8;
 
-  --accent-gold: #ebc886;
-  --accent-gold-soft: #f6e0b5;
+  --accent-gold: #C8A464;
+  --accent-gold-soft: #E5C994;
   --accent-violet: #a78bfa;
   --accent-rose: #f0abfc;
   --accent-teal: #7dd3fc;
@@ -376,6 +376,55 @@ main {
   border: 1px solid var(--border-gold);
   margin-top: 1.6rem;
   box-shadow: var(--shadow-card);
+}
+
+.timeline-list {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-left: 1.6rem;
+  border-left: 2px solid var(--border-gold);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "✦";
+  position: absolute;
+  left: -2.28rem;
+  top: 1.4rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold-soft);
+  font-size: 0.72rem;
+  display: grid;
+  place-items: center;
+}
+
+.timeline-step {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold);
+  margin-bottom: 0.35rem;
+}
+
+.pricing-notice {
+  margin-top: 0.4rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(200, 164, 100, 0.1);
+  border: 1px solid rgba(200, 164, 100, 0.28);
+  font-size: 0.82rem;
+  color: var(--accent-gold-soft);
 }
 
 .booking-room-media {

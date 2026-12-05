@@ -83,7 +83,8 @@
       { key: "duration", label: "時長與形式", type: "text" },
       { key: "badge", label: "推薦徽章（可留空）", type: "text" },
       { key: "desc", label: "方案簡介", type: "textarea" },
-      { key: "features", label: "包含項目（每行一項）", type: "lines" }
+      { key: "features", label: "包含項目（每行一項）", type: "lines" },
+      { key: "notice", label: "攜帶物品與健康注意事項", type: "textarea" }
     ],
     testimonialItem: [
       { key: "name", label: "個案稱呼", type: "text" },
@@ -109,6 +110,17 @@
       { key: "icon", label: "圖示符號", type: "text" },
       { key: "title", label: "理念標題", type: "text" },
       { key: "desc", label: "理念說明", type: "textarea" }
+    ],
+    domainItem: [
+      { key: "icon", label: "圖示 / Emoji", type: "text" },
+      { key: "tag", label: "領域編號", type: "text" },
+      { key: "title", label: "領域名稱", type: "text" },
+      { key: "desc", label: "領域說明", type: "textarea" }
+    ],
+    timelineItem: [
+      { key: "step", label: "階段標記", type: "text" },
+      { key: "title", label: "歷程標題", type: "text" },
+      { key: "desc", label: "歷程說明", type: "textarea" }
     ]
   };
 
@@ -143,6 +155,8 @@
     if (path.startsWith("articles.")) return FIELD_SCHEMAS.articleItem;
     if (path.startsWith("faqs.")) return FIELD_SCHEMAS.faqItem;
     if (path.startsWith("about.values.")) return FIELD_SCHEMAS.valueItem;
+    if (path.startsWith("about.timeline.")) return FIELD_SCHEMAS.timelineItem;
+    if (path.startsWith("coreDomains.")) return FIELD_SCHEMAS.domainItem;
     return null;
   }
 
@@ -595,11 +609,11 @@
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.55rem;">
         <div class="le-field">
           <label>深空背景</label>
-          <input type="color" id="le-color-bg" value="${esc(t.bgDeep || "#070614")}" style="height:36px; padding:2px;" />
+          <input type="color" id="le-color-bg" value="${esc(t.bgDeep || "#18152B")}" style="height:36px; padding:2px;" />
         </div>
         <div class="le-field">
           <label>聖金主色</label>
-          <input type="color" id="le-color-gold" value="${esc(t.accentGold || "#ebc886")}" style="height:36px; padding:2px;" />
+          <input type="color" id="le-color-gold" value="${esc(t.accentGold || "#C8A464")}" style="height:36px; padding:2px;" />
         </div>
         <div class="le-field">
           <label>星紫輔色</label>

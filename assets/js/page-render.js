@@ -3,7 +3,7 @@
    ========================================================================== */
 (function (global) {
   const state = {
-    pricingCategory: "single",
+    pricingCategory: "oneonone",
     testimonialCategory: "全部",
     articleCategory: "全部",
     bookingDraft: null
@@ -221,21 +221,51 @@
       `;
     },
 
+    coreDomains(data) {
+      return `
+        <section class="page-section compact">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-kicker">✦ FOUR CORE DOMAINS</span>
+              <h2 class="section-title">四大核心療癒與養生領域</h2>
+              <p class="section-desc">融合宇宙高維光能與東方道家生命哲學，陪伴身心回到清明、踏實的平衡狀態。</p>
+            </div>
+            <div class="grid-4">
+              ${(data.coreDomains || [])
+                .map(
+                  (d, idx) => `
+                  <article class="glass-card service-card" data-edit-target="coreDomains.${idx}" data-edit-label="核心領域：${esc(d.title)}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+                      <div class="service-icon">${esc(d.icon)}</div>
+                      <span class="service-tag">${esc(d.tag)}</span>
+                    </div>
+                    <h3 class="card-title">${esc(d.title)}</h3>
+                    <p class="card-desc">${esc(d.desc)}</p>
+                  </article>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    },
+
     featuredServices(data) {
-      const list = (data.services || []).slice(0, 4);
+      const list = (data.services || []).slice(0, 3);
       return `
         <section class="page-section">
           <div class="container">
             <div class="section-header">
               <span class="section-kicker">✦ SACRED HEALING SERVICES</span>
-              <h2 class="section-title">八大靈性療癒服務</h2>
-              <p class="section-desc">從阿卡西紀錄解讀、希塔潛意識挖掘到東方廟宇神聖傳訊，為不同階段的靈魂提供精準光頻支持。</p>
+              <h2 class="section-title">精選療癒與身心靈調理</h2>
+              <p class="section-desc">從靈氣 Scan、觀元辰、阿卡西解讀到水晶金字塔防護，提供清明而踏實的一對一陪伴。</p>
             </div>
-            <div class="grid-4">
+            <div class="grid-3">
               ${list.map((s, idx) => buildServiceCard(s, idx)).join("")}
             </div>
             <div style="text-align:center; margin-top:2.4rem;">
-              <a class="btn btn-ghost" href="services.html">查看完整八大靈性服務 →</a>
+              <a class="btn btn-ghost" href="services.html">探索完整療癒服務與課程 →</a>
             </div>
           </div>
         </section>
@@ -248,8 +278,8 @@
           <div class="container">
             <div class="section-header">
               <span class="section-kicker">✦ OUR PHILOSOPHY</span>
-              <h2 class="section-title">溫柔、純淨、落地的光頻療癒</h2>
-              <p class="section-desc">讓靈性智慧成為日常生活的穩定力量，陪伴你找回內在清明與豐盛顯化。</p>
+              <h2 class="section-title">正念引導・不製造恐懼的靜心聖殿</h2>
+              <p class="section-desc">摒除浮誇與焦慮話術，讓宇宙光能與東方道韻成為你回歸自我覺察的穩定力量。</p>
             </div>
             <div class="grid-3">
               ${(data.about.values || [])
@@ -296,9 +326,9 @@
         <section class="page-section compact">
           <div class="container">
             <div class="section-header">
-              <span class="section-kicker">✦ TEMPLE CHANNELING & JOURNAL</span>
-              <h2 class="section-title">最新廟宇傳訊與身心靈專欄</h2>
-              <p class="section-desc">記錄神聖場域的慈悲訊息與日常能量保養心法。</p>
+              <span class="section-kicker">✦ TAOIST & SPIRITUAL JOURNAL</span>
+              <h2 class="section-title">最新道韻與靈性專欄</h2>
+              <p class="section-desc">結合日常感知練習、銅鑼音波靜心與道醫生活養生智慧。</p>
             </div>
             <div class="grid-2">
               ${list.map((a, idx) => buildArticleCard(a, idx)).join("")}
@@ -355,6 +385,33 @@
       `;
     },
 
+    timeline(data) {
+      return `
+        <section class="page-section compact">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-kicker">✦ PRACTICE & LINEAGE TIMELINE</span>
+              <h2 class="section-title">修持與學習歷程時間軸</h2>
+              <p class="section-desc">從能量掃描實務到東方道醫典籍研習，一步一腳印積累沉靜而穩定的陪伴力量。</p>
+            </div>
+            <div class="timeline-list">
+              ${(data.about.timeline || [])
+                .map(
+                  (item, idx) => `
+                  <article class="glass-card timeline-item" data-edit-target="about.timeline.${idx}" data-edit-label="修持歷程：${esc(item.title)}">
+                    <div class="timeline-step">${esc(item.step)}</div>
+                    <h3 class="card-title" style="margin-bottom:0.45rem;">${esc(item.title)}</h3>
+                    <p class="card-desc">${esc(item.desc)}</p>
+                  </article>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    },
+
     values(data) {
       return SECTION_RENDERERS.philosophy(data);
     },
@@ -364,9 +421,9 @@
       return `
         <section class="page-hero">
           <div class="container">
-            <span class="section-kicker">✦ EIGHT SACRED MODALITIES</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">八大靈性療癒服務</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">點擊任一療癒卡片可展開完整介紹與適合對象；開啟右下角視覺編輯即可直接修改文案。</p>
+            <span class="section-kicker">✦ SIX CORE HEALING MODALITIES</span>
+            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">六大核心療癒服務</h1>
+            <p class="hero-subtitle" style="margin-bottom:0;">點擊任一卡片可展開完整介紹與適合對象；開啟左側「視覺化編輯」即可自由增刪改項目。</p>
           </div>
         </section>
       `;
@@ -376,7 +433,7 @@
       return `
         <section class="page-section compact">
           <div class="container">
-            <div class="grid-4">
+            <div class="grid-3">
               ${(data.services || []).map((s, idx) => buildServiceCard(s, idx)).join("")}
             </div>
           </div>
@@ -389,9 +446,9 @@
       return `
         <section class="page-hero">
           <div class="container">
-            <span class="section-kicker">✦ ENERGY EXCHANGE</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">服務價目表</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">透明清晰的能量交換方案，支援單次深度探索、21 天蛻變套組與遠距空間結界。</p>
+            <span class="section-kicker">✦ ENERGY EXCHANGE & COURSES</span>
+            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">價目與課程</h1>
+            <p class="hero-subtitle" style="margin-bottom:0;">支援「一對一能量療癒」、「工作坊與團體共修」與「道醫養生與文化講座」三大分類切換。</p>
           </div>
         </section>
       `;
@@ -441,6 +498,7 @@
                       <ul class="feature-list">
                         ${(plan.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}
                       </ul>
+                      ${plan.notice ? `<div class="pricing-notice">✦ 注意事項：${esc(plan.notice)}</div>` : ""}
                       <a class="btn ${plan.featured ? "btn-primary" : "btn-ghost"}" href="booking.html?service=${encodeURIComponent(plan.name)}">預約此方案</a>
                     </article>
                   `;
@@ -458,8 +516,8 @@
         <section class="page-hero">
           <div class="container">
             <span class="section-kicker">✦ CLIENT FEEDBACK</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">客戶見證反饋</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">每一份分享皆經個案同意匿名刊載，見證光流在事業、關係與身心靈中的真實轉化。</p>
+            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">療癒反饋</h1>
+            <p class="hero-subtitle" style="margin-bottom:0;">依服務類別篩選真實體驗心得，見證靈氣、觀元辰與銅鑼浴帶來的正向轉化。</p>
           </div>
         </section>
       `;
@@ -501,9 +559,9 @@
       return `
         <section class="page-hero">
           <div class="container">
-            <span class="section-kicker">✦ TEMPLE CHANNELING & ARTICLES</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">廟宇傳訊與身心靈專欄</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">精選東方神聖場域傳訊、潛意識覺察與日常能量淨化筆記，點擊即可閱讀全文。</p>
+            <span class="section-kicker">✦ TAOIST WELLNESS & SPIRITUAL JOURNAL</span>
+            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">道韻與靈性專欄</h1>
+            <p class="hero-subtitle" style="margin-bottom:0;">精選日常感知練習、音波與靜心、道醫與生活養生專文，支援鍵盤 Tab 聚焦閱讀完整內文。</p>
           </div>
         </section>
       `;
@@ -546,8 +604,8 @@
         <section class="page-hero">
           <div class="container">
             <span class="section-kicker">✦ FREQUENTLY ASKED QUESTIONS</span>
-            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">療癒常見 Q&A</h1>
-            <p class="hero-subtitle" style="margin-bottom:0;">預約前想了解的遠距效果、行前準備與注意事項，都在這裡為你溫柔解答。</p>
+            <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">常見 Q&A</h1>
+            <p class="hero-subtitle" style="margin-bottom:0;">關於初次體驗、遠距能量掃描、銅鑼浴健康注意事項與預約改期的完整說明。</p>
           </div>
         </section>
       `;

@@ -4,11 +4,11 @@
 (function (global) {
   const NAV_ITEMS = [
     { page: "index", href: "index.html", label: "首頁" },
-    { page: "about", href: "about.html", label: "關於我們" },
-    { page: "services", href: "services.html", label: "八大服務" },
-    { page: "pricing", href: "pricing.html", label: "價目表" },
-    { page: "testimonials", href: "testimonials.html", label: "客戶見證" },
-    { page: "articles", href: "articles.html", label: "廟宇傳訊" },
+    { page: "about", href: "about.html", label: "關於與理念" },
+    { page: "services", href: "services.html", label: "療癒服務" },
+    { page: "pricing", href: "pricing.html", label: "價目與課程" },
+    { page: "testimonials", href: "testimonials.html", label: "療癒反饋" },
+    { page: "articles", href: "articles.html", label: "道韻專欄" },
     { page: "faq", href: "faq.html", label: "常見 Q&A" },
     { page: "booking", href: "booking.html", label: "預約諮詢", isCta: true }
   ];
@@ -97,21 +97,21 @@
             <p style="font-size:0.9rem; color: var(--text-secondary);">${escapeHtml(b.description)}</p>
           </div>
           <div>
-            <h4 class="footer-heading">網站導覽</h4>
+            <h4 class="footer-heading">空間導覽</h4>
             <ul class="footer-links">
               <li><a href="index.html">首頁</a></li>
-              <li><a href="about.html">關於我們</a></li>
-              <li><a href="services.html">八大靈性療癒服務</a></li>
-              <li><a href="pricing.html">服務價目表</a></li>
+              <li><a href="about.html">關於與理念</a></li>
+              <li><a href="services.html">療癒服務</a></li>
+              <li><a href="pricing.html">價目與課程</a></li>
             </ul>
           </div>
           <div>
-            <h4 class="footer-heading">靈魂資源</h4>
+            <h4 class="footer-heading">道韻資源</h4>
             <ul class="footer-links">
-              <li><a href="testimonials.html">客戶見證反饋</a></li>
-              <li><a href="articles.html">廟宇傳訊與專欄</a></li>
-              <li><a href="faq.html">療癒常見 Q&A</a></li>
-              <li><a href="booking.html">一對一預約諮詢</a></li>
+              <li><a href="testimonials.html">療癒反饋</a></li>
+              <li><a href="articles.html">道韻與靈性專欄</a></li>
+              <li><a href="faq.html">常見 Q&A</a></li>
+              <li><a href="booking.html">預約諮詢</a></li>
             </ul>
           </div>
           <div data-edit-target="brand" data-edit-label="聯絡資訊">
