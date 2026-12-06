@@ -680,6 +680,28 @@
     return result;
   }
 
+  function migrateLegacyData(raw) {
+    if (!raw || typeof raw !== "object") return raw;
+    const migrated = deepClone(raw);
+    if (migrated.homeHero && Array.isArray(migrated.homeHero.stats)) {
+      const stats = migrated.homeHero.stats;
+      for (let i = 0; i < 3; i++) {
+        const s = stats[i];
+        if (!s || typeof s !== "object") continue;
+        const vKey = `stat${i + 1}Value`;
+        const lKey = `stat${i + 1}Label`;
+        if (migrated.homeHero[vKey] === undefined && s.value !== undefined) {
+          migrated.homeHero[vKey] = String(s.value);
+        }
+        if (migrated.homeHero[lKey] === undefined && s.label !== undefined) {
+          migrated.homeHero[lKey] = String(s.label);
+        }
+      }
+      delete migrated.homeHero.stats;
+    }
+    return migrated;
+  }
+
   const SiteStore = {
     getDefaults() {
       return deepClone(DEFAULT_SITE_DATA);
@@ -688,7 +710,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return deepClone(DEFAULT_SITE_DATA);
-        const parsed = JSON.parse(raw);
+        const parsed = migrateLegacyData(JSON.parse(raw));
         return deepMerge(DEFAULT_SITE_DATA, parsed);
       } catch (err) {
         console.warn("讀取自訂設定失敗，改用預設資料：", err);
@@ -696,12 +718,14 @@
       }
     },
     save(data, options) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      const normalized = deepMerge(DEFAULT_SITE_DATA, migrateLegacyData(data));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
       global.dispatchEvent(
         new CustomEvent("siteDataUpdated", {
-          detail: { data, source: (options && options.source) || "panel" }
+          detail: { data: normalized, source: (options && options.source) || "panel" }
         })
       );
+      return normalized;
     },
     reset() {
       localStorage.removeItem(STORAGE_KEY);

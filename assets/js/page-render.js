@@ -731,7 +731,7 @@
                   <div class="form-group">
                     <label class="form-label" data-edit-field="labelMode" for="bk-mode">${esc(b.labelMode || "進行方式")}</label>
                     <select class="form-control" id="bk-mode">
-                      ${modeOptions.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("")}
+                      ${modeOptions.map((m, idx) => `<option value="mode_${idx}">${esc(m)}</option>`).join("")}
                     </select>
                   </div>
                   <div class="form-group">
@@ -870,7 +870,10 @@
         if (nameInput && state.bookingDraft.name !== undefined) nameInput.value = state.bookingDraft.name;
         if (contactInput && state.bookingDraft.contact !== undefined) contactInput.value = state.bookingDraft.contact;
         if (serviceSelect && state.bookingDraft.service) serviceSelect.value = state.bookingDraft.service;
-        if (modeSelect && state.bookingDraft.mode) modeSelect.value = state.bookingDraft.mode;
+        if (modeSelect && state.bookingDraft.mode) {
+          const hasOption = Array.from(modeSelect.options).some((opt) => opt.value === state.bookingDraft.mode);
+          modeSelect.value = hasOption ? state.bookingDraft.mode : (modeSelect.options[0]?.value || "");
+        }
         if (timeInput && state.bookingDraft.time !== undefined) timeInput.value = state.bookingDraft.time;
         if (topicInput && state.bookingDraft.topic !== undefined) topicInput.value = state.bookingDraft.topic;
       }
@@ -912,7 +915,10 @@
         const name = (nameInput?.value || "").trim() || "（尚未填寫）";
         const contact = (contactInput?.value || "").trim() || "（尚未填寫）";
         const service = serviceSelect?.value || "";
-        const mode = modeSelect?.value || "";
+        const mode =
+          modeSelect && modeSelect.selectedIndex >= 0 && modeSelect.options[modeSelect.selectedIndex]
+            ? modeSelect.options[modeSelect.selectedIndex].textContent
+            : "";
         const time = (timeInput?.value || "").trim() || "皆可彈性安排";
         const topic = (topicInput?.value || "").trim() || "預約確認後於個案中詳談";
 
