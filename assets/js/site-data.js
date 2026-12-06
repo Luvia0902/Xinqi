@@ -640,9 +640,9 @@
       labelService: "想預約的療癒服務 *",
       labelMode: "進行方式",
       modeOptions: [
-        "線上語音 / 視訊（LINE / Zoom）",
-        "台北大安區實體光頻空間",
-        "遠距純能量傳送（免通話）"
+        { id: "mode_online", label: "線上語音 / 視訊（LINE / Zoom）" },
+        { id: "mode_inperson", label: "台北大安區實體光頻空間" },
+        { id: "mode_remote", label: "遠距純能量傳送（免通話）" }
       ],
       labelTime: "希望預約時段",
       placeholderTime: "例如：平日晚上 19:30 後 / 週六下午",
@@ -698,6 +698,20 @@
         }
       }
       delete migrated.homeHero.stats;
+    }
+    if (migrated.booking && Array.isArray(migrated.booking.modeOptions)) {
+      migrated.booking.modeOptions = migrated.booking.modeOptions.map((item, idx) => {
+        if (typeof item === "string") {
+          return { id: `mode_opt_${idx}_${item.length}`, label: item };
+        }
+        if (item && typeof item === "object") {
+          return {
+            id: item.id || `mode_opt_${idx}`,
+            label: item.label != null ? String(item.label) : ""
+          };
+        }
+        return { id: `mode_opt_${idx}`, label: String(item || "") };
+      });
     }
     return migrated;
   }

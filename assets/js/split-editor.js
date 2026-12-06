@@ -68,7 +68,7 @@
       { key: "placeholderContact", label: "聯絡方式輸入提示", type: "text" },
       { key: "labelService", label: "預約項目欄位名稱", type: "text" },
       { key: "labelMode", label: "進行方式欄位名稱", type: "text" },
-      { key: "modeOptions", label: "進行方式選項（每行一項）", type: "lines" },
+      { key: "modeOptions", label: "進行方式選項（支援調換順序與增刪）", type: "modeList" },
       { key: "labelTime", label: "希望時段欄位名稱", type: "text" },
       { key: "placeholderTime", label: "希望時段輸入提示", type: "text" },
       { key: "labelTopic", label: "課題備註欄位名稱", type: "text" },
@@ -728,6 +728,29 @@
                 </div>
               `;
             }
+            if (field.type === "modeList") {
+              const items = Array.isArray(val) ? val : [];
+              return `
+                <div class="le-field">
+                  <label>${esc(field.label)}</label>
+                  <div style="display:flex; flex-direction:column; gap:0.45rem;">
+                    ${items
+                      .map(
+                        (item, idx) => `
+                        <div style="display:flex; align-items:center; gap:0.32rem;">
+                          <input type="text" class="js-mode-label" data-mode-key="${esc(field.key)}" data-mode-idx="${idx}" value="${esc(item && typeof item === "object" ? item.label : item)}" />
+                          <button class="le-mini-btn js-mode-up" data-mode-key="${esc(field.key)}" data-mode-idx="${idx}" type="button" title="上移">↑</button>
+                          <button class="le-mini-btn js-mode-down" data-mode-key="${esc(field.key)}" data-mode-idx="${idx}" type="button" title="下移">↓</button>
+                          <button class="le-mini-btn js-mode-dup" data-mode-key="${esc(field.key)}" data-mode-idx="${idx}" type="button" title="複製新增">＋</button>
+                          <button class="le-mini-btn js-mode-del" data-mode-key="${esc(field.key)}" data-mode-idx="${idx}" type="button" title="刪除" style="color:#B91C1C;">×</button>
+                        </div>
+                      `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              `;
+            }
             if (field.type === "lines") {
               const textVal = Array.isArray(val) ? val.join("\n") : String(val || "");
               return `
@@ -778,6 +801,77 @@
       btn.addEventListener("mouseleave", clearHoverSync);
       btn.addEventListener("click", () => {
         selectTarget(path, label, true);
+      });
+    });
+
+    body.querySelectorAll(".js-mode-label").forEach((input) => {
+      input.addEventListener("input", () => {
+        const fresh = global.SiteStore.load();
+        const targetObj = global.SiteStore.getByPath(fresh, selectedPath);
+        if (!targetObj || !Array.isArray(targetObj[input.dataset.modeKey])) return;
+        const idx = Number(input.dataset.modeIdx);
+        const item = targetObj[input.dataset.modeKey][idx];
+        if (item && typeof item === "object") {
+          item.label = input.value;
+        }
+        global.SiteStore.save(fresh);
+      });
+    });
+
+    body.querySelectorAll(".js-mode-up").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.modeIdx);
+        if (idx <= 0) return;
+        const fresh = global.SiteStore.load();
+        const arr = global.SiteStore.getByPath(fresh, selectedPath)?.[btn.dataset.modeKey];
+        if (!Array.isArray(arr)) return;
+        [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+        global.SiteStore.save(fresh);
+        renderPanelBody();
+      });
+    });
+
+    body.querySelectorAll(".js-mode-down").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.modeIdx);
+        const fresh = global.SiteStore.load();
+        const arr = global.SiteStore.getByPath(fresh, selectedPath)?.[btn.dataset.modeKey];
+        if (!Array.isArray(arr) || idx >= arr.length - 1) return;
+        [arr[idx], arr[idx + 1]] = [arr[idx + 1], arr[idx]];
+        global.SiteStore.save(fresh);
+        renderPanelBody();
+      });
+    });
+
+    body.querySelectorAll(".js-mode-dup").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.modeIdx);
+        const fresh = global.SiteStore.load();
+        const arr = global.SiteStore.getByPath(fresh, selectedPath)?.[btn.dataset.modeKey];
+        if (!Array.isArray(arr) || !arr[idx]) return;
+        const src = arr[idx];
+        const newId = `mode_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        arr.splice(idx + 1, 0, {
+          id: newId,
+          label: `${src.label || ""}（新選項）`
+        });
+        global.SiteStore.save(fresh);
+        renderPanelBody();
+      });
+    });
+
+    body.querySelectorAll(".js-mode-del").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.modeIdx);
+        const fresh = global.SiteStore.load();
+        const arr = global.SiteStore.getByPath(fresh, selectedPath)?.[btn.dataset.modeKey];
+        if (!Array.isArray(arr) || arr.length <= 1) {
+          showToast("至少需保留一個進行方式選項");
+          return;
+        }
+        arr.splice(idx, 1);
+        global.SiteStore.save(fresh);
+        renderPanelBody();
       });
     });
 

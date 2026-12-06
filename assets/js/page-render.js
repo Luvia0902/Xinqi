@@ -695,9 +695,18 @@
         ...(data.pricingPlans || []).map((p) => p.name)
       ];
       const uniqueOptions = Array.from(new Set(options));
-      const modeOptions = Array.isArray(b.modeOptions) && b.modeOptions.length
+      const rawModes = Array.isArray(b.modeOptions) && b.modeOptions.length
         ? b.modeOptions
-        : ["線上語音 / 視訊（LINE / Zoom）", "台北大安區實體光頻空間", "遠距純能量傳送（免通話）"];
+        : [
+            { id: "mode_online", label: "線上語音 / 視訊（LINE / Zoom）" },
+            { id: "mode_inperson", label: "台北大安區實體光頻空間" },
+            { id: "mode_remote", label: "遠距純能量傳送（免通話）" }
+          ];
+      const modeOptions = rawModes.map((m, idx) =>
+        m && typeof m === "object"
+          ? { id: m.id || `mode_opt_${idx}`, label: m.label != null ? String(m.label) : "" }
+          : { id: `mode_opt_${idx}`, label: String(m || "") }
+      );
 
       return `
         <section class="page-section compact">
@@ -731,7 +740,7 @@
                   <div class="form-group">
                     <label class="form-label" data-edit-field="labelMode" for="bk-mode">${esc(b.labelMode || "進行方式")}</label>
                     <select class="form-control" id="bk-mode">
-                      ${modeOptions.map((m, idx) => `<option value="mode_${idx}">${esc(m)}</option>`).join("")}
+                      ${modeOptions.map((m) => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join("")}
                     </select>
                   </div>
                   <div class="form-group">
