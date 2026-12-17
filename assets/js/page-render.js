@@ -273,7 +273,7 @@
           <div class="container">
             <div class="section-header" data-edit-target="homeSections.featuredServices" data-edit-label="首頁區塊：精選療癒服務">
               <span class="section-kicker" data-edit-field="kicker">${esc(hs.kicker || "✦ SACRED HEALING SERVICES")}</span>
-              <h2 class="section-title" data-edit-field="title">${esc(hs.title || "精選療癒與身心靈調理")}</h2>
+              <h2 class="section-title" data-edit-field="title">${esc(hs.title || "精選靜心與身心靈體驗")}</h2>
               <p class="section-desc" data-edit-field="desc">${esc(hs.desc || "")}</p>
             </div>
             <div class="grid-3">
@@ -329,9 +329,9 @@
       return `
         <section class="page-section">
           <div class="container">
-            <div class="section-header" data-edit-target="homeSections.featuredTestimonials" data-edit-label="首頁區塊：來自靈魂的真實見證">
+            <div class="section-header" data-edit-target="homeSections.featuredTestimonials" data-edit-label="首頁區塊：參與者的體驗分享">
               <span class="section-kicker" data-edit-field="kicker">${esc(hs.kicker || "✦ SOUL TESTIMONIALS")}</span>
-              <h2 class="section-title" data-edit-field="title">${esc(hs.title || "來自靈魂的真實見證")}</h2>
+              <h2 class="section-title" data-edit-field="title">${esc(hs.title || "參與者的體驗分享")}</h2>
               <p class="section-desc" data-edit-field="desc">${esc(hs.desc || "")}</p>
             </div>
             <div class="grid-3">
@@ -749,7 +749,7 @@
                   </div>
                   <div class="form-group full">
                     <label class="form-label" data-edit-field="labelTopic" for="bk-topic">${esc(b.labelTopic || "目前想釐清的課題或備註")}</label>
-                    <textarea class="form-control" id="bk-topic" rows="4" placeholder="${esc(b.placeholderTopic || "可簡述目前在感情、事業、金錢或身心上的狀態（皆嚴格保密）")}"></textarea>
+                    <textarea class="form-control" id="bk-topic" rows="4" placeholder="${esc(b.placeholderTopic || "可簡述想了解的活動或希望討論的主題；不必填寫病史或其他敏感資料")}"></textarea>
                   </div>
                 </div>
                 <p data-edit-field="notice" style="font-size:0.84rem; color:var(--text-muted); margin-top:1rem;">${esc(b.notice)}</p>
