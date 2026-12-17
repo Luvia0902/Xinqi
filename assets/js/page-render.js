@@ -758,7 +758,7 @@
               <div class="glass-card" data-edit-target="booking" data-edit-label="預約表單與預覽文案">
                 <h2 class="card-title" data-edit-field="previewTitle">${esc(b.previewTitle || "✦ LINE 預約訊息預覽")}</h2>
                 <p data-edit-field="previewDesc" style="font-size:0.88rem; color:var(--text-secondary); margin-top:0.4rem;">
-                  ${esc(b.previewDesc || "填寫左側表單後會即時生成，點選下方按鈕一鍵複製並貼上至官方 LINE：")}
+                  ${esc(b.previewDesc || "填寫預約表單後會即時生成。點選下方按鈕即可複製，再貼到官方 LINE：")}
                 </p>
                 <div class="line-preview-box" id="line-preview-box"></div>
                 <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">

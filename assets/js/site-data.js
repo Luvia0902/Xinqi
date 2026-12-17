@@ -596,7 +596,7 @@
       notice: "※ 採預約制。請將摘要貼到官方 LINE 並送出，由老師回覆確認可預約時段。首次聯絡不必提供病史或其他敏感資料。",
       formTitle: "✦ 填寫預約資訊",
       previewTitle: "✦ LINE 預約訊息預覽",
-      previewDesc: "填寫左側表單後會即時生成，點選下方按鈕一鍵複製並貼上至官方 LINE：",
+      previewDesc: "填寫預約表單後會即時生成。點選下方按鈕即可複製，再貼到官方 LINE：",
       labelName: "您的稱呼 *",
       placeholderName: "例如：林小姐 / Amy",
       labelContact: "聯絡方式（LINE 名稱 / 手機）*",
@@ -676,6 +676,9 @@
         }
         return { id: `mode_opt_${idx}`, label: String(item || "") };
       });
+    }
+    if (migrated.booking?.previewDesc === "填寫左側表單後會即時生成，點選下方按鈕一鍵複製並貼上至官方 LINE：") {
+      migrated.booking.previewDesc = DEFAULT_SITE_DATA.booking.previewDesc;
     }
     return refreshDefaultCopy(migrated);
   }

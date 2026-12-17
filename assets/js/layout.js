@@ -67,16 +67,26 @@
         <nav class="main-nav" id="main-nav" aria-label="主導覽選單">
           ${navLinksHtml}
         </nav>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="開啟選單">☰</button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="開啟選單" aria-controls="main-nav" aria-expanded="false">☰</button>
       </div>
     `;
 
     const menuBtn = document.getElementById("mobile-menu-btn");
     const navEl = document.getElementById("main-nav");
     if (menuBtn && navEl) {
-      menuBtn.addEventListener("click", () => {
-        navEl.classList.toggle("open");
-        menuBtn.textContent = navEl.classList.contains("open") ? "✕" : "☰";
+      const setMenu = (open) => {
+        navEl.classList.toggle("open", open);
+        menuBtn.textContent = open ? "✕" : "☰";
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "關閉選單" : "開啟選單");
+        if (!open) navEl.scrollTop = 0;
+      };
+      menuBtn.addEventListener("click", () => setMenu(!navEl.classList.contains("open")));
+      headerEl.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && navEl.classList.contains("open") && menuBtn.getClientRects().length) {
+          setMenu(false);
+          menuBtn.focus();
+        }
       });
     }
   }
