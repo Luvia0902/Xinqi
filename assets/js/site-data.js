@@ -2,7 +2,7 @@
    全站預設資料（心錡靈性與道醫養生美學空間：品牌、各頁區塊、六大服務、三大價目分類、反饋、專欄、Q&A）
    ========================================================================== */
 (function (global) {
-  const STORAGE_KEY = "xinqi_daoist_warm_v3";
+  const STORAGE_KEY = "xinqi_sacred_light_v1";
 
   const DEFAULT_SITE_DATA = {
     brand: {
@@ -12,8 +12,8 @@
       tagline: "宇宙光能 × 東方道韻養生：沉靜、正念、身心合一的療癒聖殿",
       description:
         "融合宇宙高維光能（靈氣、阿卡西、水晶金字塔）與東方道家生命觀（道醫養生、觀元辰、銅鑼音波療癒），摒除浮誇與恐懼行銷，陪伴每位旅人回到清明、踏實的自我覺察。",
-      lineId: "@xinqi.sanctuary",
-      lineUrl: "https://line.me/R/ti/p/@xinqi.sanctuary",
+      lineId: "@heart-light",
+      lineUrl: "https://line.me/R/ti/p/@heart-light",
       instagram: "@xinqi.sanctuary",
       email: "hello@xinqisanctuary.com",
       location: "台北市大安區靜心療癒空間（一對一預約制 / 全球線上同步）",
@@ -21,25 +21,25 @@
       copyright: "© 2026 心錡靈性與道醫養生美學空間 Xinqi Spiritual Sanctuary. All Rights Reserved."
     },
     theme: {
-      bgDeep: "#F5EFE4",
-      accentGold: "#B6893B",
-      accentViolet: "#6D5998"
+      bgDeep: "#FAF9F5",
+      accentGold: "#987A56",
+      accentViolet: "#786398"
     },
     homeHero: {
       kicker: "✦ COSMIC LIGHT × EASTERN TAOIST WELLNESS",
-      title: "宇宙光能與東方道韻交會，安頓身心的清明聖殿",
+      title: "在神聖光裡，回到內在的寧靜",
       subtitle:
         "在這裡，你可以體驗靈氣、阿卡西解讀、觀元辰與道家呼吸練習。我們提供放鬆與自我覺察的體驗，尊重每個人的感受與步調。",
-      primaryCta: "預約一對一諮詢",
-      secondaryCta: "探索療癒與課程",
+      primaryCta: "閱讀文章與學習",
+      secondaryCta: "探索服務與活動",
       image: "./assets/images/sanctuary-hero.jpg",
       imageCaption: "✦ 聖殿頌缽、天然水晶與靜心養生空間",
-      stat1Value: "2,800+",
-      stat1Label: "一對一能量與覺察陪伴",
-      stat2Value: "4 大領域",
-      stat2Label: "宇宙光能 × 東方道醫整合",
-      stat3Value: "100% 預約制",
-      stat3Label: "純淨安全結界與隱私守護"
+      stat1Value: "靜心閱讀",
+      stat1Label: "從一篇文章開始",
+      stat2Value: "探索活動",
+      stat2Label: "課程、共修與公益",
+      stat3Value: "溫柔連結",
+      stat3Label: "透過 LINE 與我們聯繫"
     },
     homeSections: {
       coreDomains: {
@@ -159,11 +159,11 @@
     pageSections: {
       index: [
         { id: "hero", label: "首頁主視覺 Hero", visible: true },
+        { id: "featuredArticles", label: "最新道韻與靈性專欄", visible: true },
         { id: "coreDomains", label: "四大核心領域概覽", visible: true },
         { id: "featuredServices", label: "精選服務與課程卡片", visible: true },
         { id: "philosophy", label: "OUR PHILOSOPHY 理念區塊", visible: true },
-        { id: "featuredTestimonials", label: "精選個案反饋", visible: true },
-        { id: "featuredArticles", label: "最新道韻與靈性專欄", visible: true },
+        { id: "featuredTestimonials", label: "精選個案反饋", visible: false },
         { id: "cta", label: "底部預約行動呼籲", visible: true }
       ],
       about: [
@@ -275,6 +275,20 @@
       ]
     },
     services: [
+      {
+        id: "qimen", icon: "✧", tag: "道家文化", image: "",
+        title: "奇門遁甲燈陣與道家小法",
+        shortDesc: "認識東方道家文化與相關活動，詳細內容歡迎聯繫詢問。",
+        fullDesc: "關於奇門遁甲燈陣、收驚與道家小法的服務方式及安排，請先透過 LINE 聯繫確認。",
+        duration: "請洽詢", price: "請洽詢", suitableFor: "對道家文化與相關活動有興趣的朋友。"
+      },
+      {
+        id: "animal", icon: "✦", tag: "生命連結", image: "",
+        title: "寵物溝通與公益活動",
+        shortDesc: "透過陪伴與交流，探索人與動物的連結，也關注公益活動。",
+        fullDesc: "寵物溝通與公益活動的進行方式、時間及費用，請先透過 LINE 聯繫確認。",
+        duration: "請洽詢", price: "請洽詢", suitableFor: "希望了解寵物溝通或參與公益活動的朋友。"
+      },
       {
         id: "reiki-scan",
         icon: "✨",
@@ -647,6 +661,10 @@
   function migrateLegacyData(raw) {
     if (!raw || typeof raw !== "object") return raw;
     const migrated = deepClone(raw);
+    if (migrated.brand) {
+      if (migrated.brand.lineId === "@xinqi.sanctuary") migrated.brand.lineId = "@heart-light";
+      if (migrated.brand.lineUrl === "https://line.me/R/ti/p/@xinqi.sanctuary") migrated.brand.lineUrl = "https://line.me/R/ti/p/@heart-light";
+    }
     if (migrated.homeHero && Array.isArray(migrated.homeHero.stats)) {
       const stats = migrated.homeHero.stats;
       for (let i = 0; i < 3; i++) {

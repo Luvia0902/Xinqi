@@ -3,18 +3,18 @@
    ========================================================================== */
 
 :root {
-  --bg-page: #F5EFE4;
-  --bg-surface: #EBE2D1;
-  --bg-surface-elevated: #FAF6EE;
+  --bg-page: #FAF9F5;
+  --bg-surface: #F0EDF5;
+  --bg-surface-elevated: #FFFEFC;
 
   --text-primary: #2E2344;
   --text-secondary: #5C526E;
   --text-muted: #7C728F;
 
-  --accent-gold: #B6893B;
+  --accent-gold: #987A56;
   --accent-gold-hover: #966D26;
   --accent-gold-soft: #855F1F;
-  --accent-violet: #6D5998;
+  --accent-violet: #786398;
   --border-soft: rgba(182, 137, 59, 0.32);
 
   /* Compatibility aliases for theme editor */
@@ -301,9 +301,10 @@ main {
    Hero & Page Banner
    ========================================================================== */
 .hero-section {
-  padding: 5rem 0 4rem;
+  padding: 6rem 0 4.5rem;
   text-align: center;
   position: relative;
+  background: radial-gradient(ellipse at 50% 0%, #fffefa 0%, #f0ebf7 53%, #faf9f5 100%);
 }
 
 .hero-aura {
@@ -314,7 +315,7 @@ main {
   width: min(680px, 92vw);
   height: min(680px, 92vw);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(182, 137, 59, 0.12) 0%, rgba(109, 89, 152, 0.06) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(170, 148, 201, 0.23) 45%, transparent 72%);
   filter: blur(22px);
   pointer-events: none;
   z-index: -1;
@@ -323,7 +324,7 @@ main {
 .hero-media-frame {
   max-width: 900px;
   margin: 2.4rem auto 0;
-  border-radius: var(--radius-lg);
+  border-radius: 45% 45% 18px 18px;
   overflow: hidden;
   border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-card), var(--shadow-glow);
@@ -486,7 +487,7 @@ body.le-open .booking-room-media:hover::before {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 4.6vw, 3.65rem);
+  font-size: clamp(2.3rem, 5vw, 4.3rem);
   font-weight: 700;
   line-height: 1.26;
   letter-spacing: 0.04em;

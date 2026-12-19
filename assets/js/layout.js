@@ -113,6 +113,7 @@
     footerEl.className = "site-footer";
     footerEl.innerHTML = `
       <div class="container">
+        <p style="padding:1rem; margin-bottom:1.5rem; border:1px solid #c9bad6; border-radius:12px; background:#f6f1f9; color:#493a59;">網站預覽版本：服務介紹、價格、見證、地址與聯絡方式沿用示意資料，正式使用前請與老師確認。</p>
         <div class="footer-grid">
           <div data-edit-target="brand" data-edit-label="品牌資訊">
             <div class="brand-link" style="margin-bottom: 0.9rem;">

@@ -204,7 +204,7 @@
             <h1 class="hero-title" data-edit-field="title">${esc(h.title)}</h1>
             <p class="hero-subtitle" data-edit-field="subtitle">${esc(h.subtitle)}</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" data-edit-field="primaryCta" href="booking.html">${esc(h.primaryCta)}</a>
+              <a class="btn btn-primary" data-edit-field="primaryCta" href="articles.html">${esc(h.primaryCta)}</a>
               <a class="btn btn-ghost" data-edit-field="secondaryCta" href="services.html">${esc(h.secondaryCta)}</a>
             </div>
             <div class="hero-stats">
