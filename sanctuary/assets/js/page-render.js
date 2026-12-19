@@ -306,8 +306,8 @@
           <div class="container">
             <div class="section-header">
               <span class="section-kicker">✦ SOUL TESTIMONIALS</span>
-              <h2 class="section-title">來自靈魂的真實見證</h2>
-              <p class="section-desc">每一次真實的淚水與釋放，都是生命重新展開的起點。</p>
+              <h2 class="section-title">體驗分享示意</h2>
+              <p class="section-desc">以下為版面示例，實際參與者分享尚待老師確認。</p>
             </div>
             <div class="grid-3">
               ${list.map((t, idx) => buildTestimonialCard(t, idx)).join("")}
