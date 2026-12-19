@@ -246,6 +246,28 @@
     }
   };
 
+  // Start only on a visitor gesture; do not preload audio or persist playback across pages.
+  function installSiteMusic() {
+    const main = document.getElementById("page-root");
+    if (!main || document.getElementById("site-music")) return;
+    const section = document.createElement("section");
+    section.id = "site-music";
+    section.setAttribute("aria-labelledby", "site-music-title");
+    section.style.cssText = "width:min(100%, 72rem);margin:0 auto;padding:.75rem 1rem;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1rem;";
+    const title = document.createElement("span");
+    title.id = "site-music-title";
+    title.textContent = "沉靜配樂 · 夜燈靜心｜古琴獨奏";
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "none";
+    audio.loop = true;
+    audio.setAttribute("aria-label", title.textContent);
+    audio.style.cssText = "display:block;width:min(100%, 320px);height:42px;";
+    audio.src = new URL("assets/audio/site-music.mp3", document.baseURI).href;
+    section.append(title, audio);
+    main.before(section);
+  }
+
   function renderLayout(data) {
     applyTheme(data);
     renderHeader(data);
@@ -253,6 +275,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    installSiteMusic();
     const data = global.SiteStore.load();
     renderLayout(data);
     initStardust();
